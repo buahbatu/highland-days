@@ -29,6 +29,7 @@
 | `npc_kucing_oren` | Si Oren | Kucing liar yang bisa diadopsi | Berpindah |
 | `npc_mamah_pemain` | Mamah Pemain B | Ibu Pemain B; kasih tugas rumah, resep keluarga, restu | Buahbatu ⭐ |
 | `npc_papah_pemain` | Papah Pemain B | Ayah Pemain B; "ujian" calon menantu yang lucu, restu | Buahbatu ⭐ |
+| `npc_sepupu` | Sepupu | Sepupu Pemain B (permintaan user, 2026-11-24); peran, sifat & jadwal menyusul | Buahbatu ⭐ |
 | `npc_family_*` | (keluarga asli) | Saudara/keluarga Pemain B (opsional) | Buahbatu ⭐ |
 | `npc_friend_*` | (teman asli) | Teman kalian | Sesuai isi |
 
