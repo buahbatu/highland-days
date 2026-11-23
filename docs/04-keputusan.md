@@ -1,0 +1,93 @@
+# 04 · Catatan Keputusan (ADR)
+
+Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatkan ulang. Tambah ADR baru di bagian bawah dengan template yang ada di akhir file.
+
+---
+
+### ADR-001 · 2D pixel top-down, bukan 3D
+- **Status**: Diterima
+- **Konteks**: Ingin nuansa Harvest Moon, banyak sistem (farming grid, dekor, NPC). 3D jauh lebih berat dikerjakan.
+- **Keputusan**: 2D pixel top-down dengan Phaser.
+- **Konsekuensi**: Aset gratis berlimpah, grid farming/dekor sederhana. Visual "mirip wajah" dicapai lewat potret dialog.
+
+### ADR-002 · TypeScript strict
+- **Keputusan**: Seluruh kode TS strict.
+- **Alasan**: Proyek jangka panjang, banyak sistem, dikerjakan bareng AI, jadi tipe mencegah banyak bug.
+
+### ADR-003 · Supabase (bukan Firebase) + keep-alive cron
+- **Konteks**: Butuh Auth, DB, Realtime (multiplayer + presence), Storage (voice note). Supabase free tier mem-*pause* project yang tidak aktif ±7 hari.
+- **Keputusan**: Supabase + Vercel Cron harian yang melakukan query ringan.
+- **Konsekuensi**: Dashboard tabel enak dipakai, Realtime Presence/Broadcast cocok untuk multiplayer. Perlu dipantau kalau kebijakan pause berubah.
+
+### ADR-004 · Art direction LPC 32px
+- **Konteks**: Butuh karakter berlapis (ganti baju) gratis dan konsisten. Aset 16px (Sprout Lands) tidak cocok dengan karakter LPC.
+- **Keputusan**: Seluruh aset mengikuti gaya **LPC, tile 32×32**. Landmark Bandung digambar sendiri mengikuti palet LPC.
+- **Konsekuensi**: Wajib mematuhi lisensi LPC (CC-BY-SA/GPL/OGA-BY) dan mencatat kredit di `CREDITS.md`. Alternatif berbayar: Mana Seed (16px), hanya kalau seluruh gaya ikut diganti.
+
+### ADR-005 · UI menu memakai Preact DOM overlay
+- **Keputusan**: Dunia game di canvas Phaser; HUD, HP, menu, dan dialog di Preact.
+- **Alasan**: Menu kompleks (grid inventory, toko, lemari, bank) jauh lebih mudah, responsif, dan aksesibel di DOM.
+- **Konsekuensi**: Komunikasi Phaser ↔ UI hanya lewat EventBus + store.
+
+### ADR-006 · Host-authoritative tanpa server sendiri
+- **Konteks**: Hanya 2 pemain, tanpa VPS.
+- **Keputusan**: Pemain yang online duluan menjadi **host**: menjalankan jam, cuaca, NPC, dan memvalidasi Command. Pemain lain mengirim Command ke host. Host menyimpan ke DB.
+- **Konsekuensi**: Perlu mekanisme handover saat host keluar (`30-multiplayer.md`).
+
+### ADR-007 · Empat musim fantasi
+- **Konteks**: Bandung aslinya punya musim hujan/kemarau, tapi gameplay Harvest Moon butuh 4 musim.
+- **Keputusan**: Pakai Semi/Panas/Gugur/Dingin versi "Bandung fantasi" (salju tipis di musim dingin).
+- **Konsekuensi**: Nama musim bisa di-rename lewat i18n kalau nanti mau diganti.
+
+### ADR-008 · Semua mutasi state lewat Command
+- **Alasan**: Testable, bisa di-replay, siap jaringan. Lihat `02-arsitektur.md` §4.
+
+### ADR-009 · Tanpa hukuman berat
+- **Keputusan**: Tidak ada kematian, penyitaan, atau game over. Kegagalan = konsekuensi kecil yang lucu (surat teguran, pingsan lalu bangun di rumah, mood turun).
+
+### ADR-010 · Konten personal privat
+- **Status**: Diubah 2026-11-23 (keputusan user di P0-00)
+- **Keputusan awal**: Repo GitHub **private**. Foto/audio personal disimpan di folder `src/content/personal/` (gitignore) atau bucket Supabase **privat**.
+- **Perubahan**: Repo GitHub **public selama masa development** supaya menit GitHub Actions tidak terbatas. Saat game final/stabil, repo diubah ke **private**. Docs desain (termasuk nama Pemain B) di-commit apa adanya atas persetujuan user.
+- **Tetap berlaku**: foto, audio, kuesioner, dan isi `src/content/personal/` **tidak pernah** di-commit (gitignore + gitleaks). Media personal hanya dari bucket Supabase privat setelah login.
+- **Konsekuensi**: Isi repo selama public bisa sudah di-clone/fork/cache pihak lain. Mengubah ke private nanti tidak menariknya kembali.
+
+### ADR-011 · IndexedDB untuk save lokal
+- **Alasan**: Batas localStorage ±5MB dan sinkron (blocking). IndexedDB lebih besar dan async.
+
+### ADR-012 · Dunia bersama wajib online
+- **Keputusan**: Mutasi dunia bersama membutuhkan koneksi. Saat koneksi putus ada *grace period*: Command diantrekan maks. 60 detik, setelah itu game di-pause dengan layar "Menyambung ulang…".
+- **Alasan**: Menghindari konflik save yang rumit.
+
+### ADR-013 · Tes dijalankan AI, deploy hanya lewat CI
+- **Keputusan**: Semua verifikasi (unit, E2E, multiplayer 2 browser, visual, performa) ditulis dan dijalankan AI agent. Deploy production hanya dari CI yang hijau.
+- **Alasan**: User tidak perlu ngetes manual; bug tertangkap sebelum sampai ke Pemain B.
+- **Konsekuensi**: Game wajib punya test hook (`window.__BB__`) dan mode deterministik (seed + freeze). Playtest manusia hanya untuk "rasa main".
+
+### ADR-014 · Akun per folder (multi-proyek di satu perangkat)
+- **Status**: Diterima (P0-00, 2026-11-23)
+- **Konteks**: Satu perangkat dipakai banyak proyek dengan akun berbeda; push/deploy tidak boleh nyasar ke akun lain. Hasil pemeriksaan proyek lain (tanpa membaca nilai rahasia):
+  - **Semua (kelola, prins, shaflow, kis)**: remote HTTPS, identitas + credential helper per akun lewat `includeIf "gitdir:…"` di `~/.gitconfig` → `~/.gitconfig-<proyek>`. Tidak ada SSH alias.
+  - **gh**: keempat akun login bersamaan di keyring `gh` (akun aktif global: `satuteknologi-id`).
+  - **shaflow** (paling rapi): wrapper `scripts/platform.mjs` → `gh` diberi `GH_TOKEN` dari `gh auth token -u <akun>`, Vercel memakai `--global-config .vercel-cli` (login per folder), Supabase memakai `SUPABASE_ACCESS_TOKEN` dari file env lokal + CLI sebagai devDependency.
+  - **kis**: deploy lewat GitHub Actions, `vercel.json` → `git.deploymentEnabled: false`.
+- **Keputusan**: Pakai pola **shaflow**, dengan akun GitHub **`buahbatu`** (email commit dari user):
+  1. Git: identitas & credential helper di **`git config --local`** repo ini (bukan `includeIf` di `~/.gitconfig`, supaya file global tidak disentuh). Helper meminta token **dinamis** dari `gh auth token -u buahbatu`, jadi tidak ada token tertulis di file config.
+  2. `gh`: akun `buahbatu` ditambahkan ke keyring `gh` lewat device login, lalu akun aktif global dikembalikan ke semula (`gh auth switch`). Perintah proyek memakai `node scripts/platform.mjs gh …`.
+  3. Vercel: `node scripts/platform.mjs vercel …` (`--global-config .vercel-cli`, plus `--token`/`--scope` dari `.env.local` kalau diisi).
+  4. Supabase: `node scripts/platform.mjs supabase …` dengan `SUPABASE_ACCESS_TOKEN` dari `.env.local`; CLI dipasang sebagai devDependency saat dibutuhkan (P5-01).
+  5. Login browser dibuka di Chrome profil **Kelola POS** (`--profile-directory="Profile 2"`); user cukup klik.
+  6. Deploy hanya lewat CI (`git.deploymentEnabled: false`), sama seperti kis.
+- **Konsekuensi**: `GH_TOKEN` di `.env.local` tidak wajib (opsional untuk CI/mesin lain). Folder `.vercel-cli/` wajib di-`.gitignore`. Kalau repo dipindah folder, config lokal ikut karena tersimpan di `.git/config`.
+
+---
+
+## Template ADR Baru
+```
+### ADR-0XX · Judul singkat
+- **Status**: Diusulkan / Diterima / Diganti oleh ADR-0YY
+- **Konteks**: masalah apa
+- **Keputusan**: pilih apa
+- **Alasan**: kenapa
+- **Konsekuensi**: dampaknya
+```
