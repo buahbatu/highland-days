@@ -21,7 +21,7 @@
 | Fase | Nama | Versi | Selesai | Total | Status |
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
-| P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 4 | 14 | 🟡 |
+| P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 5 | 14 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -37,7 +37,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 10 | ⬜ |
-| **Total** | | | **19** | **187** | |
+| **Total** | | | **20** | **187** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -67,7 +67,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** —
-**Task berikutnya:** P1-02b
+**Task berikutnya:** P1-03
 
 ---
 
@@ -97,7 +97,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 - [x] **P1-01a** Format peta: konvensi layer 3D (Ground, Height, Farmable, Collision, Objects + prop), skema zod, logika murni pembaca peta + test, atlas tekstur tanah placeholder 16px, peta uji `sandbox` · Ref: 10, 42 · ✅ 2026-11-24 · skema zod + parseArea, semua peta divalidasi tes, atlas 16px & sandbox 40×30
 - [x] **P1-01b** Pembangun dunia 3D: lantai bertekstur, tebing ketinggian, prop low-poly, `WorldScene`, test hook masuk area, E2E + snapshot · Ref: 10, 02 · ✅ 2026-11-24 · tanah atlas + tebing + prop dari peta, WorldScene, enterArea, ?area=, snapshot dinilai
 - [x] **P1-02a** Peta prototipe luar ruang `lembang` & `buahbatu` (kecil) + kit bangunan bervariasi & prop jalanan, daftar area (`AREA_IDS`), generator peta di `scripts/maps/` · Ref: 10 · ✅ 2026-11-24 · kit bangunan + 14 prop, lembang & buahbatu, papan terbaca, AREA_IDS, npm run maps
-- [ ] **P1-02b** Interior `kos_a` & rumah Pemain B: mode interior (latar gelap, tanpa tanah lanjutan), dinding ruangan, perabot · Ref: 10
+- [x] **P1-02b** Interior `kos_a` & rumah Pemain B: mode interior (latar gelap, tanpa tanah lanjutan), dinding ruangan, perabot · Ref: 10 · ✅ 2026-11-24 · mode interior, 17 perabot, kos_a & rumah_pemain, keramik/karpet
 - [ ] **P1-03** Abstraksi input → Action (keyboard dulu) · Ref: 40
 - [ ] **P1-04** Entity Player: sprite chibi billboard 8 arah, lari, animasi idle/walk (placeholder) · Ref: 15
 - [ ] **P1-05** Collision berbasis grid & objek + urutan gambar sprite vs bangunan · Ref: 02, 10
@@ -281,9 +281,9 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 ---
 
 ## P12 · Kendaraan & Peta Bandung
-- [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas · Ref: 10, 42
-- [ ] **P12-02** Art & map final: Gedung Sate, Alun-alun, Pasar Baru · Ref: 10, 42
-- [ ] **P12-03** Art & map final: **Buahbatu ⭐** (rumah keluarga Pemain B, Jl. Buahbatu, tempat masa kecil dari kuesioner) · Ref: 10, 43
+- [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42
+- [ ] **P12-02** Art & map final: Gedung Sate, Alun-alun, Pasar Baru + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42
+- [ ] **P12-03** Art & map final: **Buahbatu ⭐** (rumah keluarga Pemain B, Jl. Buahbatu, tempat masa kecil dari kuesioner) + nama tempat asli dari OSM (ADR-023) · Ref: 10, 43
 - [ ] **P12-04** Angkot + halte (fast travel berbayar, jam operasi, Mang Oleh) · Ref: 14
 - [ ] **P12-05** Sistem kendaraan: naik/turun, tile `road`, kecepatan, bensin, parkir · Ref: 14
 - [ ] **P12-06** Sepeda & motor + dealer · Ref: 14
