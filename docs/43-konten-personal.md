@@ -60,6 +60,7 @@ Teman/keluarga asli → NPC dengan sifat, kesukaan, dan gaya bicara mereka. **Mi
 **✅ Sudah diketahui**
 - Judul game: **Highland Days**
 - Pemain B: **Pemain B**, asal **Buahbatu**, Bandung (area spesial `buahbatu`, lihat `10`)
+- Kucing Pemain B (dari user, 2026-11-24): **Mochi** (putih) & **Kopi** (putih-abu bercorak). Tinggal di rumah Pemain B (`rumah_pemain`); bisa dielus & jadi peliharaan bersama (P3-11).
 
 **Tentang Buahbatu & keluarga Pemain B**
 - Tempat-tempat Buahbatu yang berarti buat Pemain B (rumah, sekolah, jajanan & kafe langganan, taman)
