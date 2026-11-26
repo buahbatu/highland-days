@@ -22,11 +22,11 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 4 | 14 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 4 | 15 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
-| P5 | Backend & Cloud Save | v0.3 | 0 | 10 | ⬜ |
+| P5 | Backend & Cloud Save | v0.3 | 0 | 11 | ⬜ |
 | P6 | Multiplayer Berdua | v0.3 | 0 | 12 | ⬜ |
 | P7 | Karakter & Outfit | v0.4 | 0 | 9 | ⬜ |
 | P8 | HP, NPC, Dialog & Quest | v0.5 | 0 | 14 | ⬜ |
@@ -37,8 +37,8 @@
 | P13 | Properti, Kredit & Pernikahan | v0.10 | 0 | 15 | ⬜ |
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
-| P16 | Polish & Rilis v1.0 | v1.0 | 0 | 10 | ⬜ |
-| **Total** | | | **46** | **217** | |
+| P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
+| **Total** | | | **46** | **220** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -69,7 +69,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** —
-**Task berikutnya:** chore percepatan CI (sharding), lalu P1B-02d (sistem audio + pengaturan suara)
+**Task berikutnya:** P1B-02d (sistem audio + tab Suara), lalu P1B-02e (musik bawaan bernuansa BTN)
 
 ---
 
@@ -134,7 +134,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-02a** Renderer inti: resolusi penuh + AA, tingkat kualitas otomatis (Rendah/Seimbang/Tinggi; mode Retro dihapus atas keputusan user), resolusi dinamis, filter tekstur halus, bayangan PCF, penggabungan geometri statis (Buahbatu 1.092 → 266 draw call) · Ref: 04 (ADR-030) · ✅ 2026-11-26 · resolusi penuh + AA, tingkat Rendah/Seimbang/Tinggi + resolusi dinamis, filter halus, penggabungan geometri (Buahbatu 1.092→266 draw call); E2E tahan FPS rendah, CI 1 worker
 - [x] **P1B-02b** Cahaya & efek: langit gradasi, kabut atmosferik, bayangan lembut, SSAO, bloom, tilt-shift, color grading per jam · Ref: 04 (ADR-030) · ✅ 2026-11-26 · cahaya 7 titik kunci per jam, kubah langit, kabut menyatu cakrawala, PCF lembut, pipeline lazy (MSAA+SSAO n8ao+tilt-shift+bloom+grading) per tingkat; jam dari `?hour=` sampai P2-03
 - [x] **P1B-02c** Lengkung dunia Kuat/Halus/Mati (3 render pembanding, default Halus) + pengaturan grafis di UI · Ref: 04 (ADR-030) · ✅ 2026-11-26 · user pilih Halus; shader lengkung (bayangan & logika datar, interior datar), geometri panjang dipecah 2 m, menu ⚙ Kualitas/Efek/Lengkung tersimpan & langsung berlaku; + perbaikan logo judul saat animasi
-- [ ] **P1B-02d** Sistem audio dasar + pengaturan suara (permintaan user): WebAudio dengan saluran Musik / Efek suara / Suasana, tab **Suara** di menu ⚙ (on/off + volume, tersimpan), suara pertama CC0 (gemericik air & air terjun, langkah kaki, klik UI); **musik dari daftar lagu user** (user akan mengirim daftarnya; saluran Musik disiapkan dulu); audio lengkap tetap P16-01 · Ref: 40, 41
+- [~] **P1B-02d** Sistem audio dasar + pengaturan suara (permintaan user): WebAudio dengan saluran Musik / Efek suara / Suasana, tab **Suara** di menu ⚙ (on/off + volume, tersimpan), efek suara & suasana CC0 (gemericik air & air terjun, langkah kaki, klik UI); audio lengkap tetap P16-01 · Ref: 40, 41 · 🚧 2026-11-27
+- [ ] **P1B-02e** Musik bawaan bernuansa Harvest Moon BTN (permintaan user): musik bebas lisensi (CC0/CC-BY) gaya game bertani jadul yang hangat untuk layar judul, siang, malam & tiap musim, crossfade antar suasana; contoh didengar & disetujui user dulu, kredit di CREDITS.md. Lagu asli BTN (berhak cipta) tidak dimasukkan ke repo/build · Ref: 41
 - [ ] **P1B-03** Material & tekstur baru (user: "grafik bagus, tekstur bagus, bump, map, bukan game burik"): tekstur resolusi tinggi bergaya lukis (tanah, rumput, jalan, batu, kayu, atap, kain, air) + **normal/bump map** (serat kayu, nat batu, genteng, kerikil) + **roughness** per bahan, material toon lembut + rim light, filter linear + mipmap; font UI bersih (pixel hanya aksen) · Ref: 42, 40
 - [ ] **P1B-04** Medan mulus (user: **tidak boleh ada yang flat/datar**, termasuk tanah, dataran, rumput): **kontur campuran bisa/tidak dilewati** (user: jangan semua tidak bisa dilewati = cacat): sebagian besar lereng bisa didaki (melambat saat menanjak), tebing batu curam hanya di spot tertentu sebagai pembatas alami, setiap dataran punya akses naik (lereng/setapak/tangga/jalan), undakan rendah bisa dilompati, tes otomatis semua dataran terjangkau dari titik awal; gelombang alami kecil & besar di seluruh tanah (ladang & pondasi hanya dilandaikan, tidak rata licin); format dunia vektor (`scripts/world/`), pemanggang chunk (heightfield 0,5 m, splat, grid logika 1 m), runtime API logika di atas heightfield, tebing jadi lereng batu alami, grid hanya tampil saat pegang alat · Ref: 04 (ADR-031), 10
 - [ ] **P1B-05** Air lengkung: sungai berkelok (lebar & kedalaman per titik, mengalir, tidak buntu), danau/kolam bentuk bebas dengan tepian landai, shader air ACNH (pantulan langit, kilau, buih tepi, riak), curug & jembatan di atas sistem baru · Ref: 04 (ADR-031), 10
@@ -203,6 +204,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P5-08** Vercel Cron keep-alive (`api/keepalive.ts`) + `CRON_SECRET` di-generate & disinkron ke Vercel otomatis · Ref: 32, 51
 - [ ] **P5-09** Bucket Storage privat `media` + policy (dibuat lewat script) · Ref: 32
 - [ ] **P5-10** Akun & household tes A/B dibuat otomatis + fixture login Playwright + pembersihan data tes · Ref: 50, 51
+- [ ] **P5-11** Musik privat pilihan user: lagu disimpan di Supabase Storage bucket **privat** (tidak pernah masuk git; repo boleh tetap publik), hanya akun Pemain A & Pemain B yang bisa memutar (signed URL setelah login), dipasang per suasana (judul/musim/malam/festival); pemain lain & tanpa login tetap musik bebas lisensi (P1B-02e). User yang meng-upload lagunya sendiri · Ref: 41, 30
 
 **Kriteria selesai P5:** login di device lain → progres sama; project tidak ter-pause.
 
@@ -395,6 +397,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P16-07** Layar Kredit (dari `CREDITS.md`) · Ref: 42
 - [ ] **P16-08** Perluas E2E: playthrough tahun 1 dipercepat (solo & berdua) + perf test di CI · Ref: 50
 - [ ] **P16-09** Playtest 2 minggu berdua + perbaikan bug · Ref: 50
+- [ ] **P16-09b** **Repo GitHub diubah ke private** (wajib, keputusan user: repo publik hanya sementara demi CI gratis tak terbatas) + sesuaikan CI dengan kuota repo privat (kurangi shard/jalankan E2E penuh hanya di `main`), pastikan secret & deploy tetap jalan. Opsi (putuskan bersama user saat itu): pindahkan lagu dari Supabase (P5-11) ke git **hanya jika deploy juga dikunci**, karena repo privat tidak membuat link vercel.app privat; saran AI: lagu tetap di Supabase (terkunci login, gratis) · Ref: 51
 - [ ] **P16-10** Checklist rilis + tag `v1.0.0` 🎉 · Ref: 50
 
 ---
