@@ -51,6 +51,12 @@ Sumber (.ase/.png per frame)
 - Ukuran atlas maksimal 2048×2048.
 - Gambar besar (potret, foto) → WebP.
 
+### 5b. Tekstur material (P1B-03a)
+- **Dibuat lewat kode, bukan diunduh**: `npm run textures` menjalankan `scripts/textures/build.ts`. Pelukis murni TypeScript (`scripts/textures/paint.ts`, noise periodik `noise.ts`) menghasilkan per lapisan: **albedo** bergaya lukis, **peta tinggi → normal map** (Sobel, bisa diulang), dan **roughness**; Chromium headless hanya meng-encode ke WebP.
+- Hasil: `public/assets/textures/ground/{albedo,normal,rough}.webp` (strip vertikal 512 px × jumlah lapisan, urutan = `GROUND_LAYERS` di `src/config/ground.ts`). Di game dimuat sebagai `DataArrayTexture` (`src/render/ground.ts`).
+- **Tanah tidak memakai atlas per petak lagi**: UV = posisi dunia ÷ `GROUND.worldScale`, setiap sudut petak membawa campuran jenis tanah organik di sekitarnya (`src/world/map/blend.ts`), shader memadukan ≤ 4 lapisan dengan tepi alami (bobot × kecerahan, dipertajam). Permukaan buatan (aspal, paving, keramik, kayu, karpet, batu) bertepi tegas. Atlas `tilesets/ground.png` tinggal untuk editor peta.
+- Tes: tekstur wajib bisa diulang tanpa sambungan (`tests/textures.test.ts`).
+
 ## 6. Daftar Aset Custom Prioritas
 1. Potret pemain A & B (8 ekspresi)
 2. Landmark: Gedung Sate, fasad Braga, Gedung Merdeka, kebun teh, Kawah Putih
