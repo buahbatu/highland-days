@@ -2,9 +2,11 @@
 
 ## 1. Gaya Visual UI
 - **Pixel UI hangat**: panel krem/kayu, border pixel 2px, bayangan keras 1 tingkat, aksen warna stroberi & hijau daun.
-- **Font**:
-  - Judul: font pixel tebal (misal *Press Start 2P*, pakai hemat, ukuran kecil).
-  - Teks/dialog: font pixel yang **mudah dibaca** (misal *Pixelify Sans* atau *VT323*).
+- **Font (P1B-03e, pilihan user: bersih & bulat ala ACNH, pixel hanya aksen)**:
+  - Teks/dialog/menu: **Nunito** (400/700/800), `--font-body`. Dirender halus (antialias), bukan tajam pixel.
+  - Judul panel, nama di dialog, nama tempat, tombol besar: **Fredoka** (500–700), `--font-title`, umumnya tebal 600.
+  - Aksen pixel: `--font-pixel` (*Pixelify Sans*) untuk huruf logo "Buahbatu", `--font-pixel-title` (*Press Start 2P*) untuk papan "STORY" & tutup tombol (E, Q, …). Jangan dipakai untuk paragraf.
+  - Tulisan pada papan 3D di dunia (nama toko/tempat) masih tekstur lama; diganti bersama papan baru di P1B-07b.
 - **Scaling integer** untuk semua elemen pixel (tidak blur).
 - Animasi UI cepat (120–200 ms), menghormati `prefers-reduced-motion`.
 
