@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 12 | 24 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 13 | 24 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **54** | **229** | |
+| **Total** | | | **55** | **229** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-04a (heightfield & API logika)
-**Task berikutnya:** P1B-04b (mesh medan halus)
+**Sedang dikerjakan:** —
+**Task berikutnya:** P1B-04b (tebing batu alami, tepi air & pinggir peta, anggaran performa)
 
 ---
 
@@ -142,7 +142,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-03c** Air hidup (masukan user 2026-11-29: "air sungai dibikin seperti ngalir, ga diem"): material air PBR ber-**normal map** & **kilau** matahari, **sungai mengalir searah arus** (medan arus per kotak dari hulu/curug ke hilir, riak & buih terbawa arus), kolam/kubangan tetap tenang (riak pelan); bentuk sungai baru tetap P1B-05 · Ref: 42, 10 · ✅ 2026-11-29 · medan arus per petak (hulu/curug → muara), flow map riak + buih memanjang searah arus, kolam diam beriak pelan, air PBR normal map + kilau + pantulan langit
 - [x] **P1B-03d** Shading lembut + rim light (pendar tepi ala ACNH) pada bangunan, prop & karakter · Ref: 42 · ✅ 2026-11-29 · wrap lighting difus (spekular tetap fisik) + rim light warna cakrawala/matahari per jam, redup malam & interior; tanah & air tanpa rim; pantulan langit air dikurangi
 - [x] **P1B-03e** Font UI bersih & mudah dibaca (pixel hanya aksen/logo) · Ref: 40 · ✅ 2026-11-30 · user pilih Nunito (teks) + Fredoka (judul), teks dirender halus & ±12% lebih besar; pixel hanya logo, papan STORY & tutup tombol
-- [~] **P1B-04a** Medan mulus (1/4) · heightfield & API logika: medan = **heightfield sel 0,5 m** (tinggi + jenis tepi), sampling halus & kemiringan; `elevation`/`standHeight`/`walkLevel`/`bodyBlocked` membaca heightfield; **lereng bisa didaki (melambat saat menanjak)**, terlalu curam = tidak bisa; **gelombang alami kecil & besar di seluruh tanah** (user: tidak boleh ada yang flat), ladang & tapak bangunan hanya dilandaikan; sementara dibangkitkan dari peta `.tmj` (undakan petak → lereng rumput, petak tebing → tebing batu) · Ref: 04 (ADR-031), 10 · 🕐 2026-11-30
+- [x] **P1B-04a** Medan mulus (1/4) · heightfield & API logika: medan = **heightfield sel 0,5 m** (tinggi + jenis tepi), sampling halus & kemiringan; `elevation`/`standHeight`/`walkLevel`/`bodyBlocked` membaca heightfield; **lereng bisa didaki (melambat saat menanjak)**, terlalu curam = tidak bisa; **gelombang alami kecil & besar di seluruh tanah** (user: tidak boleh ada yang flat), ladang & tapak bangunan hanya dilandaikan; sementara dibangkitkan dari peta `.tmj` (undakan petak → lereng rumput, petak tebing → tebing batu) · Ref: 04 (ADR-031), 10 · ✅ 2026-11-30 · heightfield 0,5 m dari .tmj (tepi dataran utuh, lereng ke petak bawah, tebing curam bertekstur batu), gelombang 2 skala diredam di ladang/jalan/bangunan/air/tepi peta, `relief` per peta, menanjak melambat; aturan lewat belum diubah (04d)
 - [ ] **P1B-04b** Medan mulus (2/4) · mesh medan halus dari heightfield (tanpa undakan kotak), perpaduan material (shader P1B-03a), lereng curam otomatis jadi **tebing batu alami**, tepi air & pinggir peta menyatu, tetap dalam anggaran draw call/segitiga · Ref: 04 (ADR-030/031), 42
 - [ ] **P1B-04c** Medan mulus (3/4) · **format dunia vektor** (`scripts/world/`, zod): dataran poligon + tinggi + jenis tepi, bukit/lembah, zona landai, setapak; **pemanggang chunk** `npm run world` → heightfield 0,5 m, splat, grid logika 1 m; runtime memuat hasil panggang; sandbox dipindah ke format vektor sebagai contoh (Buahbatu/Lembang menyusul P1B-10) · Ref: 04 (ADR-031), 10
 - [ ] **P1B-04d** Medan mulus (4/4) · **kontur campuran bisa/tidak dilewati** (user: jangan semua tidak bisa dilewati = cacat): sebagian besar lereng bisa didaki, tebing batu curam hanya di spot tertentu sebagai pembatas alami, setiap dataran punya akses naik (lereng/setapak/tangga/jalan), undakan rendah bisa dilompati, **tes otomatis semua dataran terjangkau dari titik awal**; grid hanya tampil (overlay halus) saat pegang alat · Ref: 04 (ADR-031), 10
