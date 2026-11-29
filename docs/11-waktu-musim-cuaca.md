@@ -41,6 +41,8 @@
 
 Implementasi (P1B-02b, ADR-030): titik kunci cahaya per jam di `src/config/lighting.ts` (warna langit atas/cakrawala, kabut, matahari/bulan + arah, ambient, grading exposure/tint/saturasi/kontras/vignette, kekuatan bloom), diinterpolasi halus oleh `lightingAt(jam)` (`src/render/lighting/logic.ts`). Warna atmosfer area (mis. kabut Lembang) dicampur sesuai terang siang. Interior memakai cahaya tetap. Jam diambil dari jam game mulai P2-03 (sebelumnya default 10:00, bisa diatur `?hour=`); lampu jalan/jendela menyusul di P2-03.
 
+**Shading lembut + rim light (P1B-03d):** semua material berpencahayaan (Standard/Lambert) di-patch sekali oleh `softShading` (`src/render/shading.ts`, mirip lengkung dunia): (1) **wrap lighting** pada cahaya difus saja (`SHADING.wrap`) sehingga sisi bayangan tidak gelap tajam, spekular tetap fisik (supaya tidak berkilau di sisi belakang); (2) **rim light** di tepi objek (`SHADING.rim`: kekuatan, lebar, campuran warna objek) dengan warna = campuran cakrawala + matahari jam itu (`rimLight()`), redup saat malam & di dalam ruangan. Tanah & air hanya mendapat shading lembut tanpa rim (`shadingRole()`); material bisa menolak rim lewat `userData.rim = false`. Unit test memastikan potongan shader three.js yang diganti masih ada saat upgrade.
+
 ## 5. Musim
 | Musim | Nuansa | Tanaman unggulan | Festival (lihat `19`) |
 |---|---|---|---|
