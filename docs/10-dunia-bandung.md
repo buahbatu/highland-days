@@ -166,6 +166,7 @@ Peta digambar di **Tiled** sebagai denah 2D, lalu dibangun jadi dunia 3D low-pol
 - Petak tinggi di tepi peta diberi dinding batu di sisi luarnya supaya tidak tembus ke langit.
 - Lembang punya **dua sungai**: sungai curug (ke barat) dan sungai di sisi jalan setapak utara yang memotong jalan utama di bawah **jembatan kayu**, masuk kolam selatan lalu keluar peta lewat sisi selatan. Sandbox: contoh **jembatan beton** di atas kolam.
 - Lembang: **curug dua tingkat** (dataran 2 → 1 → kolam di samping Toko Bibit), sungainya mengalir ke barat keluar peta; zona `fishing:curug`.
+- **Arah arus (P1B-03c)**: dihitung otomatis dari bentuk air (`flowField`): hulu = petak air tertinggi (atau, kalau datar, petak pertama dari kiri atas), muara = tepi peta terendah yang paling jauh dari hulu. Sungai Lembang mengalir utara → selatan, sungai curug ke barat; kolam tanpa muara tetap tenang. Pengecualian arah per peta belum dibutuhkan (sungai vektor P1B-05 akan membawa arah sendiri).
 
 ## Kontur Tanah (P1-12, ADR-026)
 - **Campuran**: undakan/tebing (`Height`) + bukit & lembah landai (objek `hill`). Tinggi lereng dihitung per **sudut petak** (`hillGrid`, cache per area) lalu diinterpolasi persis mengikuti 2 segitiga mesh (`elevation`), jadi kolisi, tinggi pemain, prop, rumput, & overlay debug ikut lereng tanpa celah.
