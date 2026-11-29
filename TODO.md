@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 11 | 21 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 12 | 21 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **53** | **226** | |
+| **Total** | | | **54** | **226** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,7 +68,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-03e (font UI bersih)
+**Sedang dikerjakan:** —
 **Task berikutnya:** P1B-04 (medan mulus)
 
 ---
@@ -141,7 +141,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-03b** Material prop & bangunan resolusi tinggi + normal/roughness (kayu berserat, bata, plester, genteng, seng, bambu, kulit pohon, daun, batu, trotoar, dll.) tanpa menambah draw call · Ref: 42 · ✅ 2026-11-29 · 15 permukaan lukis 512 px (albedo+normal+roughness) dimuat sekali, TEX.* otomatis PBR, merge ikut normal/roughness (draw call tetap); detail kecil → P1B-07
 - [x] **P1B-03c** Air hidup (masukan user 2026-11-29: "air sungai dibikin seperti ngalir, ga diem"): material air PBR ber-**normal map** & **kilau** matahari, **sungai mengalir searah arus** (medan arus per kotak dari hulu/curug ke hilir, riak & buih terbawa arus), kolam/kubangan tetap tenang (riak pelan); bentuk sungai baru tetap P1B-05 · Ref: 42, 10 · ✅ 2026-11-29 · medan arus per petak (hulu/curug → muara), flow map riak + buih memanjang searah arus, kolam diam beriak pelan, air PBR normal map + kilau + pantulan langit
 - [x] **P1B-03d** Shading lembut + rim light (pendar tepi ala ACNH) pada bangunan, prop & karakter · Ref: 42 · ✅ 2026-11-29 · wrap lighting difus (spekular tetap fisik) + rim light warna cakrawala/matahari per jam, redup malam & interior; tanah & air tanpa rim; pantulan langit air dikurangi
-- [~] **P1B-03e** Font UI bersih & mudah dibaca (pixel hanya aksen/logo) · Ref: 40 · 🕐 2026-11-29 · user pilih Nunito (teks) + Fredoka (judul)
+- [x] **P1B-03e** Font UI bersih & mudah dibaca (pixel hanya aksen/logo) · Ref: 40 · ✅ 2026-11-30 · user pilih Nunito (teks) + Fredoka (judul), teks dirender halus & ±12% lebih besar; pixel hanya logo, papan STORY & tutup tombol
 - [ ] **P1B-04** Medan mulus (user: **tidak boleh ada yang flat/datar**, termasuk tanah, dataran, rumput): **kontur campuran bisa/tidak dilewati** (user: jangan semua tidak bisa dilewati = cacat): sebagian besar lereng bisa didaki (melambat saat menanjak), tebing batu curam hanya di spot tertentu sebagai pembatas alami, setiap dataran punya akses naik (lereng/setapak/tangga/jalan), undakan rendah bisa dilompati, tes otomatis semua dataran terjangkau dari titik awal; gelombang alami kecil & besar di seluruh tanah (ladang & pondasi hanya dilandaikan, tidak rata licin); format dunia vektor (`scripts/world/`), pemanggang chunk (heightfield 0,5 m, splat, grid logika 1 m), runtime API logika di atas heightfield, tebing jadi lereng batu alami, grid hanya tampil saat pegang alat · Ref: 04 (ADR-031), 10
 - [ ] **P1B-05** Air lengkung: sungai berkelok (lebar & kedalaman per titik, mengalir, tidak buntu), danau/kolam bentuk bebas dengan tepian landai, shader air ACNH (pantulan langit, kilau, buih tepi, riak), curug & jembatan di atas sistem baru; **jembatan kayu melengkung** ke atas (permintaan user, mis. jembatan Lembang): dek berbentuk busur, tinggi pijakan pemain ikut lengkungan · Ref: 04 (ADR-031), 10
 - [ ] **P1B-06** Vegetasi & hiasan alam (padang rumput lebat bertekstur, bukan bidang hijau polos; user: **rumput = aset 3D sungguhan, bukan garis/bidang tipis**: gerumbul rumput stylized bervolume beberapa variasi, instancing, bergoyang angin, menyibak saat dilewati): rumput lebat bergoyang angin (instancing), bunga, alang-alang, teratai, batu di spot alami (aturan otomatis + manual) · Ref: 42, 10
