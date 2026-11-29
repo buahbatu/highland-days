@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 9 | 21 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 10 | 21 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **51** | **226** | |
+| **Total** | | | **52** | **226** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,7 +68,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-03c (air hidup: normal map, kilau, sungai mengalir)
+**Sedang dikerjakan:** —
 **Task berikutnya:** P1B-03d (shading lembut + rim light)
 
 ---
@@ -139,7 +139,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-02f** Kamera & petunjuk kontrol (masukan user 2026-11-27: "kamera gabisa di-rotate"): **putar kamera dengan mouse** (seret tombol tengah / Ctrl + seret kiri), **petunjuk kontrol** singkat yang muncul sekilas saat masuk dunia & bisa dibuka lagi (Q/R putar, scroll zoom, seret geser, Spasi lompat, E aksi; versi sentuh: dua jari putar/zoom); interior tetap terkunci + petunjuknya menyesuaikan · Ref: 40 · ✅ 2026-11-28 · putar mouse (tengah / Ctrl+seret), petunjuk kontrol sekali per sesi + tombol ? (keyboard/sentuh, interior terkunci); + layar penuh HP tanpa peringatan
 - [x] **P1B-03a** Pipeline tekstur + tanah: generator tekstur lukis tileable 512 px + **normal map** + **roughness** untuk semua jenis tanah; shader tanah PBR dengan UV dunia (tidak berulang per kotak) & perpaduan halus antar jenis (dipakai lagi P1B-04) · Ref: 42 · ✅ 2026-11-29 · 14 lapisan tanah lukis 512 px (albedo+normal+roughness, WebP ±1,3 MB) dari kode, texture array + UV dunia + perpaduan halus organik; atlas tanah pensiun
 - [x] **P1B-03b** Material prop & bangunan resolusi tinggi + normal/roughness (kayu berserat, bata, plester, genteng, seng, bambu, kulit pohon, daun, batu, trotoar, dll.) tanpa menambah draw call · Ref: 42 · ✅ 2026-11-29 · 15 permukaan lukis 512 px (albedo+normal+roughness) dimuat sekali, TEX.* otomatis PBR, merge ikut normal/roughness (draw call tetap); detail kecil → P1B-07
-- [~] **P1B-03c** Air hidup (masukan user 2026-11-29: "air sungai dibikin seperti ngalir, ga diem"): material air PBR ber-**normal map** & **kilau** matahari, **sungai mengalir searah arus** (medan arus per kotak dari hulu/curug ke hilir, riak & buih terbawa arus), kolam/kubangan tetap tenang (riak pelan); bentuk sungai baru tetap P1B-05 · Ref: 42, 10 · 🕐 2026-11-29
+- [x] **P1B-03c** Air hidup (masukan user 2026-11-29: "air sungai dibikin seperti ngalir, ga diem"): material air PBR ber-**normal map** & **kilau** matahari, **sungai mengalir searah arus** (medan arus per kotak dari hulu/curug ke hilir, riak & buih terbawa arus), kolam/kubangan tetap tenang (riak pelan); bentuk sungai baru tetap P1B-05 · Ref: 42, 10 · ✅ 2026-11-29 · medan arus per petak (hulu/curug → muara), flow map riak + buih memanjang searah arus, kolam diam beriak pelan, air PBR normal map + kilau + pantulan langit
 - [ ] **P1B-03d** Shading lembut + rim light (pendar tepi ala ACNH) pada bangunan, prop & karakter · Ref: 42
 - [ ] **P1B-03e** Font UI bersih & mudah dibaca (pixel hanya aksen/logo) · Ref: 40
 - [ ] **P1B-04** Medan mulus (user: **tidak boleh ada yang flat/datar**, termasuk tanah, dataran, rumput): **kontur campuran bisa/tidak dilewati** (user: jangan semua tidak bisa dilewati = cacat): sebagian besar lereng bisa didaki (melambat saat menanjak), tebing batu curam hanya di spot tertentu sebagai pembatas alami, setiap dataran punya akses naik (lereng/setapak/tangga/jalan), undakan rendah bisa dilompati, tes otomatis semua dataran terjangkau dari titik awal; gelombang alami kecil & besar di seluruh tanah (ladang & pondasi hanya dilandaikan, tidak rata licin); format dunia vektor (`scripts/world/`), pemanggang chunk (heightfield 0,5 m, splat, grid logika 1 m), runtime API logika di atas heightfield, tebing jadi lereng batu alami, grid hanya tampil saat pegang alat · Ref: 04 (ADR-031), 10
