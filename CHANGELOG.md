@@ -17,6 +17,7 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 - **Hemat Vercel** (ADR-029): aset game (peta, atlas, model 3D) dimuat dengan versi `?v=<hash isi aset>` dan di-cache `immutable` 1 tahun: hanya diunduh ulang kalau berubah, dan tidak bisa basi lagi (kasus jalan hitam/biru). CI otomatis menghapus deploy lama setelah deploy sukses (simpan 3 production + 2 preview). Unit test pemilihan deploy & URL berversi, E2E semua request aset berversi, smoke test deploy memeriksa header cache.
 
 ### Diperbaiki
+- Tes E2E tanjakan menunggu pemain benar-benar diam sebelum memeriksa faktor tanjakan = 1 (sebelumnya kadang gagal di CI karena pemain masih melambat beberapa frame).
 - **P1B-04b** Air sungai yang keluar peta tidak lagi hilang di bawah dasar alurnya (kuad 40 m dipecah per langkah lengkung dunia). Mata air di tepi peta tidak lagi tampak seperti parit kosong. Tes E2E kecepatan jalan/lari kini mengukur dengan jam permainan (tidak NaN di renderer lambat), dan tes zoom tombol +/- cukup membuktikan arah zoom dari batas minimum (di CI, satu frame dari jarak terdekat bisa ±7 detik, sama di main).
 - Shader tanah lebih hemat: normal map & roughness diambil dari jenis tanah yang dominan dan perbatasan 2 jenis memakai jalur cepat (maks. 6 pengambilan tekstur per piksel, sebelumnya 12), sehingga lebih ringan di HP lemah & renderer tanpa GPU.
 - Layar penuh otomatis di HP hanya diminta saat browser masih mengizinkan gesture pengguna, sehingga tidak muncul peringatan `requestFullscreen` di console saat perangkat lambat.
