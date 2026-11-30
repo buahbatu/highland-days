@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** -
-**Task berikutnya:** P1B-04d2 (grid overlay saat pegang alat)
+**Sedang dikerjakan:** P1B-04d2 (mulai 2026-12-01)
+**Task berikutnya:** P1B-05 (air lengkung, jembatan kayu melengkung)
 
 ---
 
@@ -147,7 +147,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-04c1** Medan mulus (3a/4) · **format dunia vektor** (zod, `src/world/vector/`): dataran poligon + tinggi + jenis tepi (lereng/tebing), bukit/lembah, kolam poligon bertepian landai, jalan/setapak (garis + lebar + material), ladang, zona bunga, tabrakan & objek; geometri (jarak bertanda poligon/garis); **pemanggang murni** → heightfield 0,5 m (gelombang alami tetap), splat per titik 0,5 m, grid logika 1 m (jenis tanah, tingkat, bisa ditanami), potongan chunk 64 m + serialisasi ringkas; unit test · Ref: 04 (ADR-031), 10 · ✅ 2026-11-30 · skema zod 7 bentuk + objek, pemanggang murni (heightfield via bakeHeights, splat 2 lapis/titik, grid logika 1 m, chunk 64 m base64) + loadBaked; 20 unit test; belum dipakai peta (04c2)
 - [x] **P1B-04c2** Medan mulus (3b/4) · `npm run world` (`scripts/world/`) + sumber **sandbox** vektor (posisi fitur tetap, bentuk organik); runtime memuat hasil panggang (heightfield & mesh membaca splat), `.tmj` sandbox pensiun; Buahbatu/Lembang menyusul P1B-10; semua E2E sandbox hijau · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · sandbox vektor (`scripts/world/`), runtime baca `world/<id>.json` (heightfield + splat), air kolam ikut lengkung, `.tmj` sandbox dihapus; E2E desktop 124 hijau + snapshot Win/Linux diperbarui
 - [x] **P1B-04d1** Medan mulus (4a/4) · **kontur campuran bisa/tidak dilewati** (user: jangan semua tidak bisa dilewati = cacat): aturan gerak jelas (lereng landai didaki, undakan rendah ≤0,85 m (dipakai 0,7 m) hanya bisa dilompati, tebing batu ≥1 m tidak bisa dipanjat walau melompat), dataran vektor bertepi campuran (lereng rumput + tebing batu di spot tertentu), sandbox memakai kontur campuran, **tes otomatis semua dataran terjangkau dari titik awal** (semua peta) · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · pita tebing dipanggang (`grid.ledges`) + aturan lompat (`bodyBlocked` lift), tepi dataran campuran (`edges`), `reach.ts` + tes semua peta terjangkau; sandbox lereng/tebing/teras 0,7 m, Lembang +4 tangga & jembatan curug
-- [ ] **P1B-04d2** Medan mulus (4b/4) · grid hanya tampil (overlay halus mengikuti medan) saat pegang alat/benih/mode dekor · Ref: 04 (ADR-031), 10
+- [~] **P1B-04d2** (mulai 2026-12-01) Medan mulus (4b/4) · grid hanya tampil (overlay halus mengikuti medan) saat pegang alat/benih/mode dekor · Ref: 04 (ADR-031), 10
 - [ ] **P1B-05** Air lengkung: sungai berkelok (lebar & kedalaman per titik, mengalir, tidak buntu), danau/kolam bentuk bebas dengan tepian landai, shader air ACNH (pantulan langit, kilau, buih tepi, riak), curug & jembatan di atas sistem baru; **jembatan kayu melengkung** ke atas (permintaan user, mis. jembatan Lembang): dek berbentuk busur, tinggi pijakan pemain ikut lengkungan · Ref: 04 (ADR-031), 10
 - [ ] **P1B-06** Vegetasi & hiasan alam (padang rumput lebat bertekstur, bukan bidang hijau polos; user: **rumput = aset 3D sungguhan, bukan garis/bidang tipis**: gerumbul rumput stylized bervolume beberapa variasi, instancing, bergoyang angin, menyibak saat dilewati): rumput lebat bergoyang angin (instancing), bunga, alang-alang, teratai, batu di spot alami (aturan otomatis + manual) · Ref: 42, 10
 - [ ] **P1B-07** Aset bulat stylized: pohon, semak, batu, pagar, lampu, prop & bangunan bergaya ACNH (paket CC0 + model khas Bandung buatan sendiri), catat `CREDITS.md` · Ref: 42
