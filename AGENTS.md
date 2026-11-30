@@ -27,7 +27,8 @@ PILIH → TANDAI [~] → RENCANA → KERJAKAN + TULIS TES → VERIFIKASI → UPD
 3. **Rencana**: tulis rencana singkat (3–7 poin) ke user, termasuk file yang akan dibuat/diubah.
 4. **Kerjakan** dalam perubahan kecil. Ikuti `docs/03-standar-kode.md`. **Tulis tesnya sendiri**: unit test untuk logic + skenario E2E (`e2e/*.spec.ts`) untuk gameplay/UI (`docs/50`).
 5. **Verifikasi**: AI sendiri yang menjalankan semua tes, user tidak disuruh ngetes. Semua harus hijau:
-   - `npm run verify` = lint + typecheck + test + build + E2E
+   - `npm run verify` = lint + typecheck + test + build + E2E desktop (lokal). Keempat perangkat (desktop, Android, iPhone, HP tegak) diuji penuh di CI (8 bagian paralel) dan **CI wajib hijau** (ADR-034)
+   - `npm run verify:full` (E2E semua perangkat di lokal) wajib kalau task menyentuh UI/HUD, kontrol sentuh, atau tata letak layar HP
    - E2E multiplayer (`npm run e2e:mp`) kalau task menyentuh sinkronisasi (fase P6 ke atas)
    - Perubahan tampilan → **buka screenshot hasil E2E dan nilai sendiri secara visual** (`docs/50` §5)
    - Kriteria Selesai fase dibuktikan dengan E2E, bukan dengan meminta user mengecek

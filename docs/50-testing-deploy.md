@@ -22,7 +22,9 @@ Perintah:
 | `npm run e2e` | Semua E2E (butuh `npm run build` + preview server otomatis) |
 | `npm run e2e:mp` | E2E multiplayer saja |
 | `npm run e2e:update` | Perbarui snapshot visual (hanya kalau perubahan tampilan memang disengaja) |
-| `npm run verify` | lint + typecheck + test + build + e2e (dipakai sebelum task ditandai selesai) |
+| `npm run verify` | lint + typecheck + test + build + E2E **desktop** (dipakai sebelum task ditandai selesai; ADR-034) |
+| `npm run verify:full` | sama, tapi E2E **semua perangkat** (desktop, Android, iPhone, HP tegak); wajib untuk task yang menyentuh UI/HUD, kontrol sentuh, atau tata letak layar HP |
+| `npm run e2e:desktop` | E2E proyek desktop saja |
 
 ## 2. Test Hook (supaya AI bisa "main" game)
 Saat build mode `test` (atau `?test=1` di non-production), game mengekspos API kecil di `window.__BB__`:
@@ -108,7 +110,7 @@ URL `?debug=1` mengaktifkan: overlay FPS, collision, grid, tombol cheat (tambah 
 
 ## 8. CI & Deploy
 Otomatis penuh, lihat **`51-otomasi-akun-env.md` §6**. Ringkasnya:
-- Push → GitHub Actions menjalankan `verify`.
+- Push → GitHub Actions menjalankan `verify` lengkap: cek (gitleaks, lint, typecheck, unit, build) + E2E **semua perangkat** dibagi **8 mesin paralel** (`--shard`, ADR-034). CI adalah gerbang resmi: task belum selesai sebelum CI hijau.
 - Branch fitur → deploy **Preview** + E2E ke URL preview.
 - `main` → deploy **Production** hanya kalau semua hijau, lalu smoke test production (gagal → rollback otomatis).
 - Cron keep-alive di `vercel.json` (`32` §8).

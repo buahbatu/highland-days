@@ -239,6 +239,13 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 
 ## Template ADR Baru
 ```
+### ADR-034 · Verifikasi lebih cepat: E2E lokal desktop, CI 8 bagian (keputusan user, 2026-11-30)
+- **Status**: Diterima. Mengubah alur verifikasi di AGENTS.md §3 langkah 5 dan `docs/50`.
+- **Konteks**: Satu task (P1B-04b) memakan beberapa jam hanya untuk verifikasi: E2E lokal 394 tes di 1 worker ±1 jam, CI 4 bagian ±30 menit per run. Semua kegagalan di task itu juga terjadi di desktop.
+- **Keputusan**: (1) `npm run verify` lokal menjalankan E2E **desktop** saja (`e2e:desktop`); `npm run verify:full` (semua perangkat) wajib untuk task yang menyentuh UI/HUD, kontrol sentuh, atau tata letak layar HP. (2) CI membagi E2E semua perangkat ke **8 mesin paralel** (sebelumnya 4). CI tetap gerbang resmi: task tidak boleh `[x]` sebelum CI hijau.
+- **Alasan**: Mutu sama (semua tes semua perangkat tetap jalan di CI sebelum deploy), umpan balik lokal ±3× lebih cepat, CI ±2× lebih cepat. Praktik standar Playwright (sharding).
+- **Konsekuensi**: Masalah khusus HP baru ketahuan di CI (±15 menit) kalau task tidak memakai `verify:full`. Baseline snapshot Windows untuk proyek HP hanya diperbarui saat `verify:full`; baseline Linux (CI) adalah pembanding resmi. Menit CI per run sedikit lebih boros (8× setup); gratis selama repo publik, ditinjau lagi saat repo jadi private (P16-09b): bisa kembali ke 4 bagian kalau kuota menit mepet.
+
 ### ADR-0XX · Judul singkat
 - **Status**: Diusulkan / Diterima / Diganti oleh ADR-0YY
 - **Konteks**: masalah apa
