@@ -174,3 +174,26 @@ Peta digambar di **Tiled** sebagai denah 2D, lalu dibangun jadi dunia 3D low-pol
 - **Aturan peta (dites `tests/maps.test.ts`)**: petak ladang datar, air & tepi peta tanpa lereng, tapak bangunan/benda besar (≥1,5 petak) datar, beda tinggi antar sudut ≤ `HILL.maxGrade` (0,9) supaya lereng tetap bisa didaki. Lereng yang lebih curam dari batas langkah pemain otomatis tidak bisa didaki.
 - **Heightfield halus (P1B-04a, ADR-031)**: tinggi tanah tidak lagi berundak per petak. `heightfieldOf(area)` (`src/world/map/logic.ts` + logika murni `height.ts`) memanggang **heightfield sel 0,5 m** dari peta: tingkat petak (sisi atas dataran utuh sampai tepi petak, lerengnya turun ke petak bawah dalam 0,5 m → curam = tebing batu), bukit (rumus kontinu), tangga (ramp), lalu **gelombang alami** dua skala (`TERRAIN_SHAPE.relief`: besar ±0,32 m per ±12 m, kecil ±0,07 m per ±2,6 m) yang meredam sampai nol dalam `falloff` 2 m dari petak landai: ladang, jalan/trotoar/batu/lantai, air, serta jalan, jembatan, pintu, spawn, tangga & semua kotak tabrakan (bangunan, pagar, pohon) + margin 0,6 m. `elevation`/`standHeight` membaca heightfield (interpolasi dua segitiga = sama persis dengan mesh); `walkLevel` di petak air tetap setinggi daratan petaknya supaya masuk air tetap mulus. Batas langkah `PLAYER.maxStep` tetap menentukan bisa/tidaknya lewat; **menanjak melambat** (`climbFactor`, `PLAYER.climbSlow`, kecuali di atas jembatan). Mesh tanah = 2×2 sub-petak per petak dengan normal halus; sub-petak dengan kemiringan > `TERRAIN_SHAPE.rockGrade` bertekstur batu. **Tebing batu alami (P1B-04b)**: sub-petak curam dipecah `TERRAIN_SHAPE.rock.subdiv`² dan titik di dalamnya digeser mendatar tak beraturan (`rockPoint`, noise ±`rock.amp`) tanpa retak (titik di tepi peta & tepi yang bersebelahan dengan sub-petak landai tidak digeser); bobot batu per vertex memudar ke lapisan tanah di sekitarnya (rumput menjuntai di bibir tebing); shader tanah memproyeksikan tekstur batu **triplanar** sehingga garis lapisan batu mendatar di dinding tebing. **Tepi air**: vertex dekat permukaan air digelapkan (pasir basah) dan dasar air makin gelap makin dalam (`TERRAIN_SHAPE.shore`). **Anggaran**: medan + skirt ≤ `TERRAIN_SHAPE.budget.triangles` segitiga & 2 mesh per area (diuji unit untuk semua peta & E2E). Sumber data masih `.tmj` sampai format vektor P1B-04c.
 - Pembuat peta: `MapBuilder.hill(cx, cy, rx, ry, height, flat?)` (`scripts/maps/lib.ts`).
+
+## Format Dunia Vektor (P1B-04c1, ADR-031)
+Pengganti `.tmj` untuk dunia luar (sandbox dipindah di P1B-04c2, Buahbatu/Lembang di P1B-10). Sumber ditulis sebagai data TypeScript (`scripts/world/`, P1B-04c2) dan divalidasi skema zod `vectorAreaSchema` (`src/world/vector/schema.ts`). Satuan meter, sumbu `x` ke timur & `z`/`y` ke selatan (sama dengan petak lama).
+
+| Bentuk (`shapes[].kind`) | Isi | Hasil |
+|---|---|---|
+| `plateau` | poligon + `height` (tingkat) + `edge` `cliff`/`slope` (+ `width`) | puncak rata sampai tepi poligon; di luar tepi turun ke tingkat di bawahnya: tebing 0,5 m (`WORLD_VECTOR.edge.cliff`, jadi batu otomatis) atau lereng rumput halus 3 m. Dataran bertingkat memakai tinggi absolut. |
+| `hill` | pusat `x`,`z`, jari-jari `rx`,`rz`, `height` (negatif = lembah), `flat` | sama dengan bukit lama (`hillShape`) |
+| `pond` | poligon garis air + `shore` (material, bawaan pasir), `shoreWidth`, `depth` | tepian landai ke garis air lalu dasar sedalam `depth`; petak yang titik tengahnya di dalam poligon = air |
+| `path` | garis + `width` + `material` | jalan/setapak bertepi lembut |
+| `patch` | poligon + `material` | tambalan material (teras batu, pasir, dsb.) |
+| `field` | kotak `x,y,w,h` (petak bulat) | ladang `tilled` & bisa ditanami |
+| `flowers` | `density` 0–1 (+ poligon opsional) | bunga tersebar alami (noise deterministik) |
+
+Selain bentuk: `base` (material dasar, bawaan rumput), `settings` (sama seperti properti peta lama, termasuk `relief`), `collisions` (kotak), `objects` (jenis & properti wajib sama dengan `OBJECT_RULES`; `id` otomatis kalau kosong; bukit ditulis sebagai bentuk, bukan objek).
+
+**Pemanggang** (`bakeVector`, `src/world/vector/bake.ts`, logika murni) menghasilkan `BakedArea` (skema `bakedAreaSchema`):
+- **heightfield 0,5 m** lewat `bakeHeights` yang sama (gelombang alami tetap, dilandaikan di ladang, jalan aspal/paving/batu, air, tapak tabrakan & objek datar), plus tangga (ramp);
+- **splat** per titik 0,5 m: dua lapisan teratas + bobot (3 byte), jadi tepi material mengikuti bentuk vektor, bukan petak;
+- **grid logika 1 m**: jenis tanah (lapisan dominan di tengah petak, air dari poligon kolam), tingkat dataran, bisa ditanami;
+- dipotong per **chunk 64 m** (`WORLD_VECTOR.chunk`), data biner di-base64 di JSON.
+
+`loadBaked` memvalidasi & merakit lagi heightfield, splat & `AreaData` (API gameplay lama tetap jalan). Tes: `src/world/vector/{geometry,bake}.test.ts`.
