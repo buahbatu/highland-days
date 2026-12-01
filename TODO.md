@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 18 | 28 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 19 | 28 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **60** | **233** | |
+| **Total** | | | **61** | **233** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -69,7 +69,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** -
-**Task berikutnya:** P1B-05a (sungai vektor)
+**Task berikutnya:** P1B-05b (mesh & shader air ACNH)
 
 ---
 
@@ -148,7 +148,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-04c2** Medan mulus (3b/4) · `npm run world` (`scripts/world/`) + sumber **sandbox** vektor (posisi fitur tetap, bentuk organik); runtime memuat hasil panggang (heightfield & mesh membaca splat), `.tmj` sandbox pensiun; Buahbatu/Lembang menyusul P1B-10; semua E2E sandbox hijau · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · sandbox vektor (`scripts/world/`), runtime baca `world/<id>.json` (heightfield + splat), air kolam ikut lengkung, `.tmj` sandbox dihapus; E2E desktop 124 hijau + snapshot Win/Linux diperbarui
 - [x] **P1B-04d1** Medan mulus (4a/4) · **kontur campuran bisa/tidak dilewati** (user: jangan semua tidak bisa dilewati = cacat): aturan gerak jelas (lereng landai didaki, undakan rendah ≤0,85 m (dipakai 0,7 m) hanya bisa dilompati, tebing batu ≥1 m tidak bisa dipanjat walau melompat), dataran vektor bertepi campuran (lereng rumput + tebing batu di spot tertentu), sandbox memakai kontur campuran, **tes otomatis semua dataran terjangkau dari titik awal** (semua peta) · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · pita tebing dipanggang (`grid.ledges`) + aturan lompat (`bodyBlocked` lift), tepi dataran campuran (`edges`), `reach.ts` + tes semua peta terjangkau; sandbox lereng/tebing/teras 0,7 m, Lembang +4 tangga & jembatan curug
 - [x] **P1B-04d2** Medan mulus (4b/4) · grid hanya tampil (overlay halus mengikuti medan) saat pegang alat/benih/mode dekor · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · overlay shader 1 mesh menempel heightfield (garis AA, pudar radius 4 m), petak sasaran hijau/merah per alat/benih/dekor, tombol G = mode dekor; alat & benih disambung P3-03/04
-- [~] **P1B-05a** Air lengkung (1/3) · **sungai vektor**: bentuk `river` (garis lengkung halus, lebar & kedalaman per titik, urutan hulu → hilir), dipanggang jadi alur bertepian landai + grid logika air + **arus per petak mengikuti kelokan**; validasi **tidak buntu** (hilir berakhir di tepi peta, kolam/danau, atau sungai lain); kolam/danau bentuk bebas tetap `pond`; sandbox diberi sungai berkelok · Ref: 04 (ADR-031), 10 · 🟡 2026-12-01
+- [x] **P1B-05a** Air lengkung (1/3) · **sungai vektor**: bentuk `river` (garis lengkung halus, lebar & kedalaman per titik, urutan hulu → hilir), dipanggang jadi alur bertepian landai + grid logika air + **arus per petak mengikuti kelokan**; validasi **tidak buntu** (hilir berakhir di tepi peta, kolam/danau, atau sungai lain); kolam/danau bentuk bebas tetap `pond`; sandbox diberi sungai berkelok · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · bentuk `river` (Catmull-Rom, lebar/dalam per titik), alur & arus per petak dipanggang, hilir buntu ditolak, dalam/dangkal dari kedalaman sungguhan (`WATER.deep`); sandbox sungai timur → jembatan → kolam → selatan
 - [ ] **P1B-05b** Air lengkung (2/3) · **mesh & shader air ACNH**: permukaan air mengikuti bentuk (sel 0,5 m, bukan petak), warna dangkal toska → dalam biru dari kedalaman, buih tepi garis air, kilau, pantulan langit, riak · Ref: 42, 10
 - [ ] **P1B-05c** Air lengkung (3/3) · **curug & jembatan di sistem baru** + **jembatan kayu melengkung** ke atas (permintaan user, mis. jembatan Lembang): curug otomatis di titik sungai yang turun di tebing, jembatan di jalan yang memotong sungai, dek busur & tinggi pijakan pemain ikut lengkungan · Ref: 04 (ADR-031), 10
 - [ ] **P1B-06** Vegetasi & hiasan alam (padang rumput lebat bertekstur, bukan bidang hijau polos; user: **rumput = aset 3D sungguhan, bukan garis/bidang tipis**: gerumbul rumput stylized bervolume beberapa variasi, instancing, bergoyang angin, menyibak saat dilewati): rumput lebat bergoyang angin (instancing), bunga, alang-alang, teratai, batu di spot alami (aturan otomatis + manual) · Ref: 42, 10
