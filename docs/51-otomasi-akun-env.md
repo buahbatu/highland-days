@@ -129,23 +129,25 @@ Perintah lain:
 ## 6. Alur Push & Deploy Otomatis
 ```
 AI selesai task
-  → npm run verify   (lint, typecheck, unit, e2e lokal)
+  → npm run verify   (lint, typecheck, unit, build, e2e desktop terdampak)
   → git commit + push (pakai akun proyek)
   → GitHub Actions: CI (lint, typecheck, unit, build, e2e)
        ├─ branch fitur → deploy PREVIEW (vercel deploy) → e2e ke URL preview
        └─ main         → deploy PRODUCTION (vercel deploy --prod) HANYA kalau CI hijau
+                         (commit identik yang sudah hijau di branch tidak dites ulang)
   → AI cek status CI via `gh run watch` → laporan + URL
 ```
 - Deploy production **hanya** jika semua tes lolos.
 - Auto-deploy bawaan Vercel dari Git dimatikan (`vercel.json`: `"git": { "deploymentEnabled": false }`) supaya deploy hanya lewat CI yang sudah dites. *(Alternatif: tetap pakai Git integration bawaan Vercel kalau proyek lain begitu; ikuti P0-00.)*
 
 **Implementasi (P0-12)** `.github/workflows/ci.yml`:
-- Job `checks` (gitleaks seluruh riwayat → lint → typecheck → unit → build) berjalan **paralel** dengan job `e2e` yang dibagi **4 mesin** (`playwright test --shard=n/4`, semua tes tetap jalan; runner tanpa GPU lambat merender resolusi penuh, jadi dibagi supaya ±15 menit). Job `verify` (nama tetap) hanya hijau kalau `checks` & keempat bagian E2E hijau. Job `deploy` jalan hanya kalau `verify` hijau dan bukan PR: `vercel pull/build/deploy --prebuilt` (production untuk `main`, preview untuk branch lain).
+- Job `reuse` (ADR-035) jalan pertama: kalau commit yang sama persis sudah punya run CI hijau (mis. merge fast-forward ke `main`), atau commit ini hanya menambah snapshot Linux yang isinya identik (hash) dengan hasil run hijau commit sebelumnya, `checks` & `e2e` dilewati dan `verify` hijau. Ragu/gagal cek → CI lengkap.
+- Job `checks` (gitleaks seluruh riwayat → lint → typecheck → unit → build) berjalan **paralel** dengan job `e2e` yang dibagi **16 mesin** (`playwright test --shard=n/16`, semua tes semua perangkat tetap jalan; ADR-034 → ADR-035). Job `recheck` merender ulang snapshot Linux baru dari awal di mesin lain. Job `verify` (nama tetap) hanya hijau kalau `checks`, semua bagian E2E & `recheck` hijau (atau run ini memakai ulang run hijau). Job `deploy` jalan hanya kalau `verify` hijau dan bukan PR: `vercel pull/build/deploy --prebuilt` (production untuk `main`, preview untuk branch lain).
 - Smoke test `playwright.deploy.config.ts` + `e2e-deploy/` ke URL hasil deploy, dengan header `x-vercel-protection-bypass` (secret `VERCEL_AUTOMATION_BYPASS_SECRET`) supaya bisa membuka Preview yang dilindungi login Vercel.
 - Setelah smoke lolos, `node scripts/vercel-prune.ts` menghapus deploy lama: simpan 3 production & 2 preview READY terbaru (ADR-029). Bisa dijalankan manual dengan `VERCEL_TOKEN`/`VERCEL_PROJECT_ID`/`VERCEL_ORG_ID` di env.
 - Rollback: sebelum deploy production, ID production aktif dicatat; kalau smoke gagal → `vercel rollback <id>`.
 - Action pihak ketiga dipin ke **commit SHA** (repo public). Versi saat P0-12: `actions/checkout` v7.0.1, `actions/setup-node` v7.1.0, `actions/upload-artifact` v7.0.2. Vercel CLI dipin `59.5.0`.
-- Baseline snapshot Linux: kalau belum ada, CI membuatnya dan mengunggah artifact `snapshots-linux`. AI mengunduh, menilai gambarnya, lalu meng-commit-nya. Workflow manual `snapshots.yml` melakukan hal yang sama untuk pembaruan tampilan berikutnya: hanya spec yang memakai `toHaveScreenshot`, dibagi 3 mesin, dan tiap bagian mengunggah **hanya snapshot yang berubah/baru** sebagai artifact `snapshots-linux-<n>` (unduh semua: `gh run download <id> -p 'snapshots-linux-*'`). Bot CI tidak pernah push ke repo.
+- Snapshot Linux (ADR-035, menggantikan workflow terpisah `snapshots.yml`): di branch, `scripts/ci/snapshots.ts stale` menghapus snapshot Linux yang versi Windows-nya berubah dibanding `main`, E2E jalan dengan `--update-snapshots=missing` (di `main`: `none`, snapshot hilang = gagal), tiap bagian mengunggah snapshot Linux baru sebagai artifact `snapshots-linux-<n>`, lalu job `recheck` merender ulang spec terkait dari awal di mesin lain dan membandingkannya. AI menjalankan `npm run snapshots:pull <run-id>`, menilai gambarnya, lalu meng-commit-nya **tanpa perubahan lain** supaya job `reuse` mengenalinya. Bot CI tidak pernah push ke repo.
 - GitHub Secrets (diset oleh `npm run setup`, nilai lewat stdin): `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `VERCEL_AUTOMATION_BYPASS_SECRET`.
 - Kalau deploy production gagal smoke test → AI melakukan rollback (`vercel rollback`) lalu lapor.
 

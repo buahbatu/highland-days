@@ -27,7 +27,8 @@ PILIH → TANDAI [~] → RENCANA → KERJAKAN + TULIS TES → VERIFIKASI → UPD
 3. **Rencana**: tulis rencana singkat (3–7 poin) ke user, termasuk file yang akan dibuat/diubah.
 4. **Kerjakan** dalam perubahan kecil. Ikuti `docs/03-standar-kode.md`. **Tulis tesnya sendiri**: unit test untuk logic + skenario E2E (`e2e/*.spec.ts`) untuk gameplay/UI (`docs/50`).
 5. **Verifikasi**: AI sendiri yang menjalankan semua tes, user tidak disuruh ngetes. Semua harus hijau:
-   - `npm run verify` = lint + typecheck + test + build + E2E desktop (lokal). Keempat perangkat (desktop, Android, iPhone, HP tegak) diuji penuh di CI (8 bagian paralel) dan **CI wajib hijau** (ADR-034)
+   - `npm run verify` = lint + typecheck + test + build + E2E desktop **yang terdampak** (lokal; perubahan infrastruktur tes → E2E desktop lengkap). Semua E2E keempat perangkat (desktop, Android, iPhone, HP tegak) diuji penuh di CI (16 bagian paralel) dan **CI wajib hijau** (ADR-035)
+   - Snapshot Linux dibuat oleh CI branch: unduh dengan `npm run snapshots:pull <run-id>`, nilai gambarnya, commit **tanpa perubahan lain** (`docs/51` §6)
    - `npm run verify:full` (E2E semua perangkat di lokal) wajib kalau task menyentuh UI/HUD, kontrol sentuh, atau tata letak layar HP
    - E2E multiplayer (`npm run e2e:mp`) kalau task menyentuh sinkronisasi (fase P6 ke atas)
    - Perubahan tampilan → **buka screenshot hasil E2E dan nilai sendiri secara visual** (`docs/50` §5)
@@ -36,7 +37,7 @@ PILIH → TANDAI [~] → RENCANA → KERJAKAN + TULIS TES → VERIFIKASI → UPD
    - `TODO.md`: ubah `[~]` → `[x]`, isi tanggal selesai + catatan singkat (≤1 baris), update tabel progres fase.
    - `CHANGELOG.md`: tambah entri di `## [Unreleased]` dengan ID task.
    - Jika implementasi menyimpang dari docs → **update docs terkait** + tambah ADR di `docs/04-keputusan.md`.
-7. **Commit + push** memakai **akun proyek ini** (`docs/51`): `feat(P3-05): tanaman tumbuh per hari`. Lalu pantau CI (`gh run watch`) sampai hijau dan pastikan deploy Preview/Production berhasil. CI merah → perbaiki dulu, task belum selesai.
+7. **Commit + push** memakai **akun proyek ini** (`docs/51`): `feat(P3-05): tanaman tumbuh per hari`. Lalu pantau CI (`gh run watch`) sampai hijau dan pastikan deploy Preview/Production berhasil. CI merah → perbaiki dulu, task belum selesai. Merge ke `main` secara **fast-forward** setelah CI branch hijau, supaya `main` memakai ulang hasilnya dan langsung deploy Production (ADR-035).
 8. **Lapor** ke user dengan format:
    ```
    ✅ Selesai: P3-05 — <judul>

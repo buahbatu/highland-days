@@ -22,9 +22,11 @@ Perintah:
 | `npm run e2e` | Semua E2E (butuh `npm run build` + preview server otomatis) |
 | `npm run e2e:mp` | E2E multiplayer saja |
 | `npm run e2e:update` | Perbarui snapshot visual (hanya kalau perubahan tampilan memang disengaja) |
-| `npm run verify` | lint + typecheck + test + build + E2E **desktop** (dipakai sebelum task ditandai selesai; ADR-034) |
+| `npm run verify` | lint + typecheck + test + build + E2E desktop **yang terdampak** (dipakai sebelum task ditandai selesai; ADR-035): spec yang diubah, spec yang snapshot-nya berubah, spec yang mengimpor file yang berubah (`--only-changed`), plus `smoke.spec.ts`; perubahan infrastruktur tes (`playwright.config.ts`, `e2e/fixtures.ts`/`clock.ts`/`chromium-args.ts`, `src/testing/`, `vite.config.ts`, `package.json`) → E2E desktop lengkap. E2E lengkap semua perangkat tetap wajib hijau di CI |
 | `npm run verify:full` | sama, tapi E2E **semua perangkat** (desktop, Android, iPhone, HP tegak); wajib untuk task yang menyentuh UI/HUD, kontrol sentuh, atau tata letak layar HP |
 | `npm run e2e:desktop` | E2E proyek desktop saja |
+| `npm run verify:desktop` | seperti `verify`, tapi E2E desktop lengkap (perilaku lama ADR-034) |
+| `npm run snapshots:pull <run-id>` | Salin snapshot Linux baru hasil CI branch ke `e2e/__screenshots__/` (lewat akun proyek) |
 
 ## 2. Test Hook (supaya AI bisa "main" game)
 Saat build mode `test` (atau `?test=1` di non-production), game mengekspos API kecil di `window.__BB__`:
@@ -51,7 +53,8 @@ interface TestApi {
 - **Efek pasca-proses (SSAO, bloom, tilt-shift, grading) mati bawaan di build mode test** supaya ratusan tes tetap cepat di runner tanpa GPU; tampilan lengkapnya diuji di `e2e/lighting.spec.ts` lewat `setFx(true)` (snapshot pagi/siang/sore/malam). Di game asli efek aktif; `?fx=on|off` memaksa.
 - Hook dimuat lewat dynamic import hanya kalau `MODE === 'test'` (`npm run build:test` → `dist-test/`) atau dev + `?test=1`. E2E berjalan di **build produksi mode test**, bukan dev server.
 - Project Playwright: `desktop` (1280×720), `android-landscape` (Galaxy S24, 780×360 DPR 3), `iphone-landscape` (iPhone 15 734×343, diemulasikan di Chromium). Plus `android-portrait` (Galaxy S24 tegak) khusus `e2e/orientation.spec.ts`: game tersembunyi, ajakan putar HP tampil, lalu diputar → game jalan.
-- Snapshot: `e2e/__screenshots__/<spec>/<nama>-<project>-<os>.png`, dengan `reducedMotion: 'reduce'` + `freeze(true)`. Baseline Windows dibuat lokal; baseline Linux dibuat oleh CI (P0-12) karena render font beda antar OS.
+- Snapshot: `e2e/__screenshots__/<spec>/<nama>-<project>-<os>.png`, dengan `reducedMotion: 'reduce'` + `freeze(true)`. Baseline Windows dibuat lokal; baseline Linux dibuat oleh **CI branch itu sendiri** (ADR-035) karena render font beda antar OS: snapshot Windows yang berubah di branch → versi Linux-nya (semua perangkat) dibuat ulang saat E2E, dirender ulang dari awal di mesin lain (job `recheck`), lalu AI menyalinnya (`npm run snapshots:pull <run-id>`), menilai gambarnya, dan meng-commit-nya tanpa perubahan lain.
+- **Satu halaman baru per tes** (isolasi penuh, standar Playwright): game tidak dipakai bersama antar tes. Opsi berbagi halaman per file (P1B-05e2) dibatalkan karena state yang tertinggal (±30 state dunia, audio yang sudah 'unlock') bisa membuat hasil tes bergantung urutan.
 - **Nol error & warning** (prinsip proyek): fixture E2E & smoke deploy menggagalkan tes kalau console browser berisi `error` **atau** `warning`. Chromium dijalankan dengan `e2e/chromium-args.ts`: Windows `--use-angle=d3d11` (GPU asli, cepat), Linux/CI `--use-angle=swiftshader` (tanpa GPU), karena jalur render software default memunculkan warning driver "GPU stall due to ReadPixels" bahkan di halaman WebGL kosong tanpa Phaser (dibuktikan saat P0-13). Vercel CLI di CI dipin `65.12.1` dengan `--allow-scripts=esbuild` (versi lama memunculkan `npm warn deprecated`), `engines.node` = `24.x` dan Node project Vercel diselaraskan oleh `npm run setup`.
 - Lokal 1 worker & trace hanya saat retry: WebGL headless dirender CPU (SwiftShader) dan perangkat dev hanya 2 core / 4 GB.
 
@@ -111,7 +114,8 @@ URL `?debug=1` mengaktifkan: overlay FPS, collision, grid, tombol cheat (tambah 
 
 ## 8. CI & Deploy
 Otomatis penuh, lihat **`51-otomasi-akun-env.md` §6**. Ringkasnya:
-- Push → GitHub Actions menjalankan `verify` lengkap: cek (gitleaks, lint, typecheck, unit, build) + E2E **semua perangkat** dibagi **8 mesin paralel** (`--shard`, ADR-034). CI adalah gerbang resmi: task belum selesai sebelum CI hijau.
+- Push → GitHub Actions menjalankan `verify` lengkap: cek (gitleaks, lint, typecheck, unit, build) + E2E **semua perangkat** dibagi **16 mesin paralel** (`--shard`, ADR-035). CI adalah gerbang resmi: task belum selesai sebelum CI hijau.
+- Commit yang **identik** (SHA sama, mis. merge fast-forward ke `main`) dengan commit yang sudah hijau penuh di branch tidak dites ulang: job `reuse` menemukan run hijaunya lalu langsung lanjut deploy. Begitu juga commit yang **hanya** berisi snapshot Linux yang isinya persis hasil run hijau commit sebelumnya. Selain itu (atau kalau pengecekan gagal) → CI lengkap.
 - Branch fitur → deploy **Preview** + E2E ke URL preview.
 - `main` → deploy **Production** hanya kalau semua hijau, lalu smoke test production (gagal → rollback otomatis).
 - Cron keep-alive di `vercel.json` (`32` §8).
