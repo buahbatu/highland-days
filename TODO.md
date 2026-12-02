@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 22 | 31 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 23 | 32 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **64** | **236** | |
+| **Total** | | | **65** | **237** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -69,7 +69,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** -
-**Task berikutnya:** P1B-05d (percepat alur tes → deploy 1/2)
+**Task berikutnya:** P1B-05e2 (game dibuka sekali per file tes)
 
 ---
 
@@ -152,8 +152,9 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-05b** Air lengkung (2/3) · **mesh & shader air ACNH**: permukaan air mengikuti bentuk (sel 0,5 m, bukan petak), warna dangkal toska → dalam biru dari kedalaman, buih tepi garis air, kilau, pantulan langit, riak · Ref: 42, 10 · ✅ 2026-12-01 · mesh air 2×2 sel/petak + muara dipecah melintang, `aDepth` & arus halus bilinear; shader toska→biru, dangkal bening, bibir & pita buih bergerak, kilau berkelip (redup malam); perbaiki alur muara barat/timur yang tak tergambar
 - [x] **P1B-05c1** Air lengkung (3a/3) · **jembatan di sistem baru** + **jembatan kayu melengkung** ke atas (permintaan user, mis. jembatan Lembang): dek berbentuk busur & tinggi pijakan pemain ikut lengkungan (tetap bisa didaki), model papan/pagar/tiang mengikuti busur; jembatan **otomatis** di jalan vektor yang memotong sungai · Ref: 04 (ADR-031), 10 · ✅ 2026-12-02 · `deckAt` busur sin, `archOf` dibatasi `maxSlope`, model papan/pagar/tiang mengikuti busur (juga Lembang); `autoBridges` di pemanggang (kayu/beton + pagar), sandbox pakai jembatan otomatis
 - [x] **P1B-05c2** Air lengkung (3b/3) · **curug di sistem baru**: curug otomatis di titik sungai vektor yang turun lewat tebing (sungai yang melewati lereng ditolak), contoh di sandbox · Ref: 04 (ADR-031), 10 · ✅ 2026-12-02 · `autoWaterfalls` di pemanggang (arah & lebar dari sungai, batas petak), turunan lewat lereng ditolak, petak tepian air hanya dari tingkat yang sama (air atas tak melayang); sandbox dataran timur + curug kecil
-- [ ] **P1B-05d** Percepat alur tes → deploy (1/2, permintaan user 2026-12-01: **tanpa menurunkan kualitas sama sekali**; gerbang tetap: semua E2E 4 perangkat hijau di CI sebelum Production): (1) main **tidak mengulang CI** untuk commit yang sama persis dengan yang sudah hijau di branch (merge fast-forward) → langsung deploy Production; (2) verify lokal = lint/typecheck/unit/build + **E2E yang terdampak** (spec yang disentuh + snapshot berubah), E2E lengkap tetap di CI; (3) **snapshot Linux dibuat & dipakai oleh CI branch** sendiri (tanpa workflow terpisah & unduhan manual); (4) bagian paralel E2E 8 → 12–16; ADR revisi ADR-034 + `docs/50`/`51`/AGENTS diperbarui; target ±40–45 menit per task · Ref: 50, 51, 04 (ADR-034)
-- [ ] **P1B-05e** Percepat alur tes → deploy (2/2): (5) game dibuka **sekali per file tes** (fixture per worker + reset state lewat test hook, tetap terisolasi), tes berbasis waktu nyata diganti **langkah waktu yang dikendalikan tes** (deterministik, tanpa `waitForTimeout`) → E2E ±40–50% lebih cepat & tanpa tes goyah; bukti kualitas: jumlah tes & cakupan sama, snapshot identik, 3× jalan berturut-turut hijau; target ±25–30 menit per task · Ref: 50
+- [x] **P1B-05e1** Percepat & stabilkan tes (1/2, urutan ditukar sebelum 05d atas keputusan user 2026-12-02: tes goyah karena bergantung waktu nyata menggagalkan CI bergantian) · **jam tes yang dikendalikan**: mode jam manual di engine + `advance(detik)` (langkah dt tetap, tanpa menunggu render), helper E2E `hold`/`step`; semua tes yang menahan tombol lalu menunggu/poll waktu nyata diubah ke langkah waktu terkendali; bukti: jumlah tes & isi pengecekan sama, snapshot identik, E2E lengkap hijau 3× berturut-turut + CI hijau tanpa jalan ulang · Ref: 50 · ✅ 2026-12-02 · engine.setManual+advance, helper e2e/clock.ts, 15 spec dikonversi; tes 445 sama, snapshot identik, unit 989 + E2E desktop hijau
+- [ ] **P1B-05e2** Percepat & stabilkan tes (2/2) · game dibuka **sekali per file tes** (fixture per worker + reset state lewat test hook, tetap terisolasi), E2E ±40–50% lebih cepat; bukti sama seperti 05e1 · Ref: 50
+- [ ] **P1B-05d** Percepat alur tes → deploy (permintaan user 2026-12-01: **tanpa menurunkan kualitas sama sekali**; gerbang tetap: semua E2E 4 perangkat hijau di CI sebelum Production): (1) main **tidak mengulang CI** untuk commit yang sama persis dengan yang sudah hijau di branch (merge fast-forward) → langsung deploy Production; (2) verify lokal = lint/typecheck/unit/build + **E2E yang terdampak** (spec yang disentuh + snapshot berubah), E2E lengkap tetap di CI; (3) **snapshot Linux dibuat & dipakai oleh CI branch** sendiri (tanpa workflow terpisah & unduhan manual); (4) bagian paralel E2E 8 → 12–16; ADR revisi ADR-034 + `docs/50`/`51`/AGENTS diperbarui; target ±40–45 menit per task · Ref: 50, 51, 04 (ADR-034)
 - [ ] **P1B-06** Vegetasi & hiasan alam (padang rumput lebat bertekstur, bukan bidang hijau polos; user: **rumput = aset 3D sungguhan, bukan garis/bidang tipis**: gerumbul rumput stylized bervolume beberapa variasi, instancing, bergoyang angin, menyibak saat dilewati): rumput lebat bergoyang angin (instancing), bunga, alang-alang, teratai, batu di spot alami (aturan otomatis + manual) · Ref: 42, 10
 - [ ] **P1B-07** Aset bulat stylized: pohon, semak, batu, pagar, lampu, prop & bangunan bergaya ACNH (paket CC0 + model khas Bandung buatan sendiri), catat `CREDITS.md` · Ref: 42
 - [ ] **P1B-07b** Semua papan sekaligus (masukan user 2026-11-27, dikerjakan berurutan): **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan"; **papan nama tempat** kayu kecil & rapi, **nama jalan** ala plang hijau Bandung di tiang, **papan toko beda-beda sesuai jenisnya** seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.); bukan lagi papan datar memanjang · Ref: 42, 10
