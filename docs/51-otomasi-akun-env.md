@@ -166,3 +166,29 @@ Hal-hal yang memang tidak bisa diwakilkan (kebijakan penyedia layanan):
 2. Membuat token (§4) dan mengisinya di `.env.local`.
 3. Mengonfirmasi akun mana yang dipakai proyek ini (pertanyaan dari P0-00).
 4. Verifikasi email/2FA kalau diminta penyedia.
+
+## 9. Kerja di 2 Perangkat (P1B-05f, ADR-036)
+User bekerja **bergantian** di laptop (saat di luar) dan PC (saat di rumah), **tidak bersamaan**. GitHub adalah titik temu; tiap perangkat punya salinan lokal lengkap.
+
+| Yang disinkron | Ke mana | Kapan |
+|---|---|---|
+| Kode, TODO, docs | repo game `buahbatu/highland-days` | awal sesi: `npm run sync` (hook `SessionStart`); sebelum pindah: `npm run sync:save` (hook `SessionEnd` + manual) |
+| Memori Claude (`~/.claude/projects/<folder>/memory`) | repo **private** `buahbatu/highland-days-memori` | awal sesi, saat simpan, dan **tiap file memori ditulis** (hook `PostToolUse` Write/Edit) |
+| `.env.local` | repo **private** `buahbatu/highland-days-rahasia` (salinan di `~/.highland-days/rahasia/env.local`) | awal sesi & saat simpan |
+
+Aturan `npm run sync` (`scripts/sync.ts`, logika murni `scripts/lib/sync.ts`):
+- Tidak pernah menimpa: ada perubahan lokal belum di-commit, atau lokal & GitHub sama-sama maju → hanya melapor.
+- Bersih & tertinggal → fast-forward. Branch fitur yang sudah masuk `main` → kembali ke `main` terbaru. Di `main` dan ada **satu** branch kerja belum selesai di GitHub (mis. disimpan dari perangkat lain) → pindah ke branch itu; lebih dari satu → lapor.
+- Melapor task `[~]` di TODO.
+- `.env.local`: ikut sisi yang berubah sejak sinkron terakhir (hash disimpan lokal); dua-duanya berubah → lapor bentrok, tidak ada yang ditimpa. Sebelum push memori/rahasia, script memastikan repo tujuan **private** (`gh api … .private`); kalau tidak → push ditolak.
+- `npm run sync:save`: commit semua perubahan sebagai `wip: … [skip ci]` (di `main` → otomatis pindah ke `feat/<task [~]>`), lalu push. CI tidak jalan untuk commit WIP; commit berikutnya yang menjalankan CI.
+
+Snapshot Windows **per perangkat**: nama file `…-win32-<hostname>.png` (GPU beda → piksel beda). `npm run verify`/`verify:desktop`/`verify:full` lebih dulu menjalankan `node scripts/ci/snapshots.ts device`: baseline perangkat ini yang lebih tua dari snapshot Linux-nya (tampilan sudah diterima di perangkat lain/CI) dihapus lalu dibuat ulang saat E2E. Pembanding resmi tetap Linux di CI.
+
+### Checklist perangkat kedua (sekali saja)
+1. Pasang **Node.js 24**, **Git for Windows**, **GitHub CLI**, **VS Code** + ekstensi **Claude Code**.
+2. `gh auth login` → akun **buahbatu** (lewat browser).
+3. `git clone https://github.com/highlanddays/highland-days` ke `Desktop\it\Highland Days` (path sama dengan laptop memudahkan, tapi tidak wajib).
+4. Di folder proyek: `npm ci` → `npm run sync` (mengambil `.env.local` & memori) → `npm run setup` (git config lokal, gitleaks, login Vercel per folder, cek) → `npm run doctor`.
+5. Buka folder proyek di VS Code, buka Claude Code, ketik "lanjut". Hook berjalan otomatis mulai sesi ini (memori aktif mulai sesi kedua kalau baru diambil).
+6. Baseline snapshot Windows perangkat ini dibuat otomatis saat E2E pertama (`missing`), lalu ikut di-commit bersama task berikutnya.

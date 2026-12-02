@@ -11,6 +11,7 @@ Dokumen ini **mengikat**. Baca seluruhnya sebelum menulis kode apa pun.
 - Arsitektur **wajib** diikuti: `docs/02-arsitektur.md`.
 
 ## 2. Urutan Baca di Awal Setiap Sesi
+0. **Sinkron 2 perangkat** (ADR-036): hook awal sesi menjalankan `npm run sync` otomatis (lihat laporannya di awal percakapan; kalau tidak ada, jalankan sendiri). Kalau melapor perubahan belum di-commit/di-push di perangkat lain, bentrok, atau gagal → selesaikan dulu sebelum lanjut task.
 1. `AGENTS.md` (file ini)
 2. `TODO.md` → cari task `[~]` (sedang dikerjakan) atau task `[ ]` pertama
 3. Dokumen yang dirujuk di kolom **Ref** task tersebut
@@ -56,6 +57,7 @@ PILIH → TANDAI [~] → RENCANA → KERJAKAN + TULIS TES → VERIFIKASI → UPD
 - **Jangan menyuruh user melakukan langkah yang bisa dikerjakan lewat CLI/script** (bikin repo, bikin project Supabase, isi env Vercel, set GitHub secrets, push, deploy).
 - Butuh kredensial? Jalankan `npm run doctor`, lalu sebutkan **persis** nama variabel yang kurang + link tempat membuatnya (`docs/51` §4). User mengisinya sendiri di `.env.local`.
 - **Jangan pernah** menampilkan, menyalin ke chat, mencatat di log, atau meng-commit nilai rahasia. Selalu samarkan (`ghp_****abcd`).
+- **Kerja di 2 perangkat** (laptop & PC, bergantian, tidak bersamaan; `docs/51` §9): sebelum user pindah perangkat atau berhenti di tengah task, jalankan `npm run sync:save` (commit WIP `[skip ci]` ke branch fitur + push; juga otomatis saat sesi ditutup). Memori Claude & `.env.local` disinkron otomatis lewat repo **private** terpisah (`highland-days-memori`, `highland-days-rahasia`); `.env.local` **tidak pernah** masuk repo game.
 - Jangan menyentuh/mengubah file di proyek lain (kelola, prins, shaflow, kis). Proyek-proyek itu **hanya dibaca** saat P0-00, dan nilai rahasianya tidak dibaca.
 
 ## 4. Aturan Status di TODO.md

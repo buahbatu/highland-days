@@ -253,6 +253,13 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Alasan**: Isi tes, perangkat yang diuji, dan gerbang "semua E2E 4 perangkat hijau sebelum Production" tidak berubah; yang dihapus hanya pengulangan pekerjaan yang hasilnya pasti sama (commit identik) dan penantian berurutan. Snapshot Linux baru malah dicek lebih ketat (render ulang di mesin lain sebelum dipakai).
 - **Konsekuensi**: Target ±40–45 menit dari push sampai Production. Commit snapshot Linux wajib tanpa perubahan lain. Masalah di spec yang tidak terdampak baru ketahuan di CI (tetap sebelum deploy). 16 bagian × setup memakai lebih banyak menit CI; gratis selama repo publik, ditinjau lagi di P16-09b (bisa kembali ke 8).
 
+### ADR-036 · Kerja di 2 perangkat: sinkron otomatis, memori & .env.local di repo private (keputusan user, 2026-12-02; P1B-05f)
+- **Status**: Diterima. Pengecualian terbatas atas aturan "jangan commit rahasia" (AGENTS §3a) untuk `.env.local`.
+- **Konteks**: User bekerja bergantian di laptop (di luar) & PC (di rumah). Repo lokal, memori Claude, dan `.env.local` harus selalu sama tanpa langkah manual, dan tetap ada cadangan kalau repo lokal di kedua perangkat terhapus.
+- **Keputusan**: (1) Hook Claude Code di `.claude/settings.json`: `SessionStart` → `npm run sync`, `SessionEnd` → `npm run sync:save`, `PostToolUse` (Write/Edit di folder memori) → simpan memori. (2) Sinkron repo hanya fast-forward/pindah branch saat bersih; tidak pernah menimpa. (3) Memori Claude di repo private `highland-days-memori`. (4) `.env.local` **apa adanya** (tanpa enkripsi, pilihan user setelah diberi opsi terenkripsi) di repo private **terpisah** `highland-days-rahasia`, bukan di folder memori (yang dibaca ke konteks Claude) dan **tidak pernah** di repo game; push memori/rahasia ditolak kalau repo tujuan tidak terbukti private. (5) Baseline snapshot Windows per perangkat (`win32-<hostname>`), diperbarui otomatis kalau snapshot Linux-nya lebih baru.
+- **Alasan**: Satu sumber kebenaran (GitHub) untuk semua yang dibutuhkan bekerja; otomatis lewat hook, bukan ingatan; perubahan lokal tidak pernah hilang.
+- **Konsekuensi**: Siapa pun yang bisa membuka repo `highland-days-rahasia` mendapat semua kunci: repo itu **wajib tetap private**, dan kalau akun GitHub/token bocor, semua kunci di `.env.local` harus diganti. Jangan bekerja di 2 perangkat bersamaan. Commit WIP `[skip ci]` muncul di riwayat branch fitur. Saat repo game dijadikan private (P16-09b) tidak ada yang berubah.
+
 ### ADR-0XX · Judul singkat
 - **Status**: Diusulkan / Diterima / Diganti oleh ADR-0YY
 - **Konteks**: masalah apa
