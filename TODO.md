@@ -422,6 +422,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## 💡 Backlog Ide
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
+- *(teknis, temuan 2026-12-03)* Tes E2E kadang tersangkut 60 dtk saat **membuka browser/halaman** ("setting up context"/`ready()`), selalu tes yang **sesudah tes berat** pada urutan yang sama (mis. `terrain.spec.ts:103` di bagian 4/16 tiga run berturut-turut, `jembatan-kayu` di main, `lighting` lokal); lolos saat retry otomatis. Dugaan: halaman sebelumnya belum selesai melepas WebGL/SwiftShader. Selidiki (tutup halaman eksplisit + `WEBGL_lose_context`, atau ukur waktu teardown) supaya CI nol retry
 - Kalender event musiman tahunan (Ramadan/Lebaran, Natal) yang bisa diaktifkan di pengaturan
 - Mode "surat masa depan" (tulis surat yang baru bisa dibuka 1 tahun nyata kemudian)
 - Hewan langka di Tahura (lutung)
