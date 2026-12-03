@@ -260,6 +260,13 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Alasan**: Satu sumber kebenaran (GitHub) untuk semua yang dibutuhkan bekerja; otomatis lewat hook, bukan ingatan; perubahan lokal tidak pernah hilang.
 - **Konsekuensi**: Siapa pun yang bisa membuka repo `highland-days-rahasia` mendapat semua kunci: repo itu **wajib tetap private**, dan kalau akun GitHub/token bocor, semua kunci di `.env.local` harus diganti. Jangan bekerja di 2 perangkat bersamaan. Commit WIP `[skip ci]` muncul di riwayat branch fitur. Saat repo game dijadikan private (P16-09b) tidak ada yang berubah.
 
+### ADR-037 · Tes lebih cepat tahap 2: bagian CI menurut durasi, 3 worker lokal, render sesuai kebutuhan (keputusan user, 2026-12-03; P1B-05i)
+- **Status**: Diterima. Melengkapi ADR-034/035; isi tes, perangkat, isolasi (halaman baru per tes), retry 1× di CI, dan gerbang CI sebelum Production **tidak berubah**.
+- **Konteks**: Bagian E2E CI timpang 5,3–15,4 menit karena dibagi menurut jumlah tes, bukan durasi; E2E lokal satu worker (6,4 menit desktop); ±9 tes per run lolos hanya setelah retry (tersangkut membuka browser, snapshot Lembang/sungai/dialog lambat).
+- **Keputusan**: (1) Tiap bagian CI membagi semua tes menurut `e2e/durations.json` (durasi nyata run CI sebelumnya; tes terlama dulu ke bagian teringan; tes baru = median) lalu menjalankannya dengan `--test-list`; data diperbarui AI lewat `npm run durations:pull <run-id>`. (2) E2E lokal 3 worker (diuji: 424 tes semua perangkat tanpa satu pun snapshot berubah; 4 worker tidak lebih cepat). (3) Saat jam manual, mesin hanya merender kalau ada perubahan (+ detak 0,5 dtk) dan tiap tes diakhiri dengan menghentikan loop render (`shutdown()`, dibatasi 2 dtk; melepas konteks WebGL paksa justru tersangkut di SwiftShader). (4) `build:test` memakai ulang `dist-test/` bila hash sumber sama.
+- **Alasan**: Waktu tunggu terbesar ada di bagian terlambat dan di render yang tidak perlu; keduanya bisa dipangkas tanpa mengurangi apa yang dites.
+- **Konsekuensi**: Sebelum → sesudah: E2E desktop lokal 6,4 → 3,2–3,6 menit; langkah tes per bagian CI 5,3–15,4 → 3,3–6,8 menit (perkiraan rata 4,6); tes goyah per run 9 → 2. Durasi total run belum turun (18,6 → 18,5 menit) karena satu mesin tertahan mirror apt 8 menit saat memasang Chromium (di luar kendali; ide cache paket apt di Backlog). Tes baru tanpa data durasi memakai median sampai `durations:pull` berikutnya.
+
 ### ADR-0XX · Judul singkat
 - **Status**: Diusulkan / Diterima / Diganti oleh ADR-0YY
 - **Konteks**: masalah apa

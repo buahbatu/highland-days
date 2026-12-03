@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 27 | 38 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 28 | 38 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **69** | **243** | |
+| **Total** | | | **70** | **243** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,7 +68,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-05i
+**Sedang dikerjakan:** -
 **Task berikutnya:** P1B-04e
 
 ---
@@ -149,7 +149,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-04d1** Medan mulus (4a/4) · **kontur campuran bisa/tidak dilewati** (user: jangan semua tidak bisa dilewati = cacat): aturan gerak jelas (lereng landai didaki, undakan rendah ≤0,85 m (dipakai 0,7 m) hanya bisa dilompati, tebing batu ≥1 m tidak bisa dipanjat walau melompat), dataran vektor bertepi campuran (lereng rumput + tebing batu di spot tertentu), sandbox memakai kontur campuran, **tes otomatis semua dataran terjangkau dari titik awal** (semua peta) · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · pita tebing dipanggang (`grid.ledges`) + aturan lompat (`bodyBlocked` lift), tepi dataran campuran (`edges`), `reach.ts` + tes semua peta terjangkau; sandbox lereng/tebing/teras 0,7 m, Lembang +4 tangga & jembatan curug
 - [x] **P1B-04d2** Medan mulus (4b/4) · grid hanya tampil (overlay halus mengikuti medan) saat pegang alat/benih/mode dekor · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · overlay shader 1 mesh menempel heightfield (garis AA, pudar radius 4 m), petak sasaran hijau/merah per alat/benih/dekor, tombol G = mode dekor; alat & benih disambung P3-03/04
 - [x] **P1B-05h** Tes sekali jalan hijau (keputusan user 2026-12-03, urutan dimajukan sebelum P1B-04e; tanpa menurunkan kualitas tes): tidak ada kegagalan "palsu" dari alur tes. (1) baseline snapshot yang baru dibuat di perangkat ini dilaporkan "dibuat", bukan gagal; (2) `verify` merapikan format (Prettier) otomatis sebelum lint; (3) perubahan kode render/dunia ikut menjalankan snapshot khusus HP (mis. kontrol sentuh) di lokal, sehingga CI selalu tahu tampilan mana yang sengaja berubah; (4) tes goyah yang ditemukan dicari akar masalahnya (contoh: `sync.int` di P1B-05f); bukti: `verify` lalu CI hijau sekali jalan pada perubahan tampilan · Ref: 50, 51 · ✅ 2026-12-03 · `scripts/e2e.ts` (baseline baru "dibuat" + cek ulang), format otomatis, snapshot HP saat tampilan berubah, aturan basi per perangkat diperbaiki (dulu 114 baseline terhapus), toast ikut jam game; verify 1× hijau, CI 47020959459 hijau (sisa retry → P1B-05i)
-- [~] **P1B-05i** Percepat tes & deploy tahap 2 (keputusan user 2026-12-03, sesudah P1B-05h & sebelum P1B-04e; **tanpa mengurangi tes, perangkat, isolasi, atau gerbang CI sebelum Production**): (1) bagian E2E CI dibagi menurut **durasi nyata** run sebelumnya (sekarang timpang 5,5–14,7 menit) → target CI ±9–10 menit; (2) E2E lokal **3–4 worker paralel** (aman karena jam tes dikendalikan, kestabilan snapshot dibuktikan dulu); (3) build tes dipakai ulang bila sumber tidak berubah (hash); (4) akar masalah tes tersangkut 60 dtk saat membuka browser (Backlog 2026-12-03) diperbaiki, termasuk temuan P1B-05h di run 47007002760: tangkapan snapshot Lembang >60 dtk, `river` habis waktu 60 dtk, `dialog` (jam dinding, bukan jam manual) habis 20 dtk di bagian CI yang lambat (run 47020959459, 14,3 menit); dugaan: saat jam manual, loop rAF tetap merender tiap frame di SwiftShader dan merebut thread utama dari perintah tes; bukti: durasi sebelum/sesudah dicatat di laporan · Ref: 50, 51, 04 (ADR-034/035) · 🟡 2026-12-03
+- [x] **P1B-05i** Percepat tes & deploy tahap 2 (keputusan user 2026-12-03, sesudah P1B-05h & sebelum P1B-04e; **tanpa mengurangi tes, perangkat, isolasi, atau gerbang CI sebelum Production**): (1) bagian E2E CI dibagi menurut **durasi nyata** run sebelumnya (sekarang timpang 5,5–14,7 menit) → target CI ±9–10 menit; (2) E2E lokal **3–4 worker paralel** (aman karena jam tes dikendalikan, kestabilan snapshot dibuktikan dulu); (3) build tes dipakai ulang bila sumber tidak berubah (hash); (4) akar masalah tes tersangkut 60 dtk saat membuka browser (Backlog 2026-12-03) diperbaiki, termasuk temuan P1B-05h di run 47007002760: tangkapan snapshot Lembang >60 dtk, `river` habis waktu 60 dtk, `dialog` (jam dinding, bukan jam manual) habis 20 dtk di bagian CI yang lambat (run 47020959459, 14,3 menit); dugaan: saat jam manual, loop rAF tetap merender tiap frame di SwiftShader dan merebut thread utama dari perintah tes; bukti: durasi sebelum/sesudah dicatat di laporan · Ref: 50, 51, 04 (ADR-034/035) · ✅ 2026-12-03 · ADR-037: E2E desktop lokal 6,4→3,4 mnt, langkah tes/bagian CI 5,3–15,4→3,3–6,8 mnt, tes goyah 9→2/run; total run belum turun (mirror apt macet 8 mnt di 1 mesin)
 - [ ] **P1B-04e** Ladang rapi (masukan user 2026-12-03: "ini tuh cacat"): tepi tanah olah **tegas & rapi** (bukan luntur buram ke rumput), tanpa **lempengan/undakan cokelat** yang menyembul di luar ladang (perataan petak ladang menyatu mulus dengan relief sekitar), rumput & pagar pas di tepi; tes E2E + snapshot · Ref: 10, 12
 - [x] **P1B-05a** Air lengkung (1/3) · **sungai vektor**: bentuk `river` (garis lengkung halus, lebar & kedalaman per titik, urutan hulu → hilir), dipanggang jadi alur bertepian landai + grid logika air + **arus per petak mengikuti kelokan**; validasi **tidak buntu** (hilir berakhir di tepi peta, kolam/danau, atau sungai lain); kolam/danau bentuk bebas tetap `pond`; sandbox diberi sungai berkelok · Ref: 04 (ADR-031), 10 · ✅ 2026-12-01 · bentuk `river` (Catmull-Rom, lebar/dalam per titik), alur & arus per petak dipanggang, hilir buntu ditolak, dalam/dangkal dari kedalaman sungguhan (`WATER.deep`); sandbox sungai timur → jembatan → kolam → selatan
 - [x] **P1B-05b** Air lengkung (2/3) · **mesh & shader air ACNH**: permukaan air mengikuti bentuk (sel 0,5 m, bukan petak), warna dangkal toska → dalam biru dari kedalaman, buih tepi garis air, kilau, pantulan langit, riak · Ref: 42, 10 · ✅ 2026-12-01 · mesh air 2×2 sel/petak + muara dipecah melintang, `aDepth` & arus halus bilinear; shader toska→biru, dangkal bening, bibir & pita buih bergerak, kilau berkelip (redup malam); perbaiki alur muara barat/timur yang tak tergambar
@@ -428,7 +428,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## 💡 Backlog Ide
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
-- *(teknis, temuan 2026-12-03 · dijadwalkan di **P1B-05i**)* Tes E2E kadang tersangkut 60 dtk saat **membuka browser/halaman** ("setting up context"/`ready()`), selalu tes yang **sesudah tes berat** pada urutan yang sama (mis. `terrain.spec.ts:103` di bagian 4/16 tiga run berturut-turut, `jembatan-kayu` di main, `lighting` lokal); lolos saat retry otomatis. Dugaan: halaman sebelumnya belum selesai melepas WebGL/SwiftShader. Selidiki (tutup halaman eksplisit + `WEBGL_lose_context`, atau ukur waktu teardown) supaya CI nol retry
+- *(teknis, 2026-12-03, sisa P1B-05i)* Masih ±2 tes per run CI tersangkut 60 dtk saat **membuka konteks browser** (`Failed to find browser context`, lolos saat retry; dulu ±9). Render tak perlu & teardown sudah dibereskan di P1B-05i; selidiki sisi Chromium/SwiftShader (mis. satu browser per bagian dibuka ulang berkala) supaya CI nol retry
+- *(teknis, 2026-12-03)* Pemasangan Chromium di CI kadang tertahan mirror apt Azure ±8 menit (run 47034728026 bagian 15): pertimbangkan cache paket apt / image dengan dependensi terpasang **tanpa** mengubah font yang dipakai snapshot Linux
 - Kalender event musiman tahunan (Ramadan/Lebaran, Natal) yang bisa diaktifkan di pengaturan
 - Mode "surat masa depan" (tulis surat yang baru bisa dibuka 1 tahun nyata kemudian)
 - Hewan langka di Tahura (lutung)
