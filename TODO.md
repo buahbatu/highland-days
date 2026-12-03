@@ -428,6 +428,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## 💡 Backlog Ide
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
+- *(teknis, 2026-12-03, dari P1B-05g)* Di SwiftShader, **tangkapan layar pertama** sesudah jam manual masih makan ±0,8 dtk per frame yang digambar selama jam manual (skenario cipratan 16–24 dtk; tangkapan berikutnya 0,3 dtk). Bukan audio/kamera, dan jam nyata sebentar sebelum freeze tidak membantu. Selidiki compositor Chromium headless (mis. `--disable-gpu-compositing`, `--enable-begin-frame-control`, atau tangkap langsung dari kanvas) supaya batas tangkap 60 dtk tidak perlu.
 - *(teknis, 2026-12-03, pantau)* Tes tersangkut 60 dtk saat **membuka konteks browser** (`Failed to find browser context`) tidak muncul lagi sejak `advance()` menunggu GPU (run 47043978463 & 47048878840, 0 retry). Kalau muncul lagi, selidiki sisi Chromium/SwiftShader
 - *(teknis, 2026-12-03)* Mesin CI kadang tertahan di luar kendali saat **checkout** (hingga 7,8 menit, `fetch-depth: 0`) atau **pemasangan Chromium** (mirror apt Azure hingga 8 menit): pertimbangkan checkout dangkal + ambil `main` saja untuk `stale`, dan cache paket apt **tanpa** mengubah font yang dipakai snapshot Linux
 - Kalender event musiman tahunan (Ramadan/Lebaran, Natal) yang bisa diaktifkan di pengaturan
