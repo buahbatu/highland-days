@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 29 | 38 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 30 | 38 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -69,7 +69,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** —
-**Task berikutnya:** P1B-05g
+**Task berikutnya:** P1B-06b
 
 ---
 
@@ -159,7 +159,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [-] **P1B-05e2** Percepat & stabilkan tes (2/2) · game dibuka **sekali per file tes** (fixture per worker + reset state lewat test hook, tetap terisolasi), E2E ±40–50% lebih cepat; bukti sama seperti 05e1 · Ref: 50 · ❌ 2026-12-02 · dibatalkan atas keputusan user: berbagi halaman antar tes mewarisi state (±30 state WorldScene, audio unlock) → isolasi tidak terjamin; kecepatan dikejar lewat 05d
 - [x] **P1B-05d** Percepat alur tes → deploy (permintaan user 2026-12-01: **tanpa menurunkan kualitas sama sekali**; gerbang tetap: semua E2E 4 perangkat hijau di CI sebelum Production): (1) main **tidak mengulang CI** untuk commit yang sama persis dengan yang sudah hijau di branch (merge fast-forward) → langsung deploy Production; (2) verify lokal = lint/typecheck/unit/build + **E2E yang terdampak** (spec yang disentuh + snapshot berubah), E2E lengkap tetap di CI; (3) **snapshot Linux dibuat & dipakai oleh CI branch** sendiri (tanpa workflow terpisah & unduhan manual); (4) bagian paralel E2E 8 → 12–16; ADR revisi ADR-034 + `docs/50`/`51`/AGENTS diperbarui; target ±40–45 menit per task · Ref: 50, 51, 04 (ADR-034) · ✅ 2026-12-02 · job reuse (SHA identik / commit snapshot-only), 16 bagian, snapshot Linux dibuat+dicek ulang CI branch, verify = E2E terdampak; push→Preview ±17 menit (dulu ±80), ADR-035
 - [x] **P1B-05f** Kerja di 2 perangkat (permintaan user 2026-12-02: laptop untuk di luar, PC untuk di rumah, bergantian): hook Claude Code awal sesi `npm run sync` (fetch, pull fast-forward kalau aman, pindah ke branch kerja dari perangkat lain, lapor task `[~]` & perubahan belum di-push; tidak pernah menimpa), simpan cepat sebelum pindah (`npm run sync:save`: commit WIP `[skip ci]` ke branch fitur + push); **memori Claude** di repo GitHub private terpisah, diambil otomatis di awal sesi & disimpan otomatis tiap berubah; baseline snapshot Windows **per perangkat** (GPU beda) + baseline perangkat ini dibuat ulang otomatis kalau tampilan diterima di perangkat lain; checklist setup perangkat kedua di `docs/51`; **paket Desktop** (tutorial lengkap, prompt siap tempel, salinan `.env.local` & memori) · Ref: 51, 50 · ✅ 2026-12-02 · scripts/sync.ts + hook SessionStart/SessionEnd/PostToolUse, repo private memori & rahasia (cek private sebelum push), snapshot win32-<hostname>, uji integrasi 2 perangkat (repo bare lokal), paket Desktop; ADR-036
-- [ ] **P1B-05g** Cipratan air bulat (temuan AI 2026-12-03): partikel cipratan saat pemain di sungai tampil sebagai **kotak putih** → tetes bulat lembut bergaya ACNH (sprite bulat/mesh kecil, memudar), tes E2E + snapshot · Ref: 42
+- [x] **P1B-05g** Cipratan air bulat (temuan AI 2026-12-03): partikel cipratan saat pemain di sungai tampil sebagai **kotak putih** → tetes bulat lembut bergaya ACNH (sprite bulat/mesh kecil, memudar), tes E2E + snapshot · Ref: 42 · ✅ 2026-12-03 · tetes ikosahedron bening beragam ukuran, mengecil lalu hilang (`dropScale`); E2E + snapshot `cipratan-bulat`
 - [x] **P1B-06a** Vegetasi (1/2) · **rumput 3D sungguhan** (user: bukan garis/bidang tipis): gerumbul rumput stylized bervolume buatan kode (beberapa variasi, bilah lebar meruncing & melengkung, gradasi warna pangkal → ujung), padang rumput lebat menurut jenis tanah, **instancing** (draw call tetap dalam anggaran, kerapatan per tingkat kualitas), **bergoyang angin** & **menyibak saat dilewati** (shader, tetap ikut lengkung dunia); ganti rumput bidang lama · Ref: 42, 10 · ✅ 2026-12-03 · gerumbul 8 bilah berpunggung buatan kode, InstancedMesh per blok 16 m, angin & menyibak di shader, ikut ke tanah luar peta, kerapatan per kualitas + LOD jarak (≤ 400 rb segitiga Seimbang)
 - [ ] **P1B-06b** Vegetasi (2/2) · hiasan alam: bunga 3D (zona bunga & tanah berbunga), alang-alang (tepi air), teratai (air tenang), batu (kaki tebing & padang) disebar **aturan otomatis** deterministik + bisa **diletakkan manual** di format dunia vektor; ikut angin & instancing · Ref: 42, 10
 - [ ] **P1B-07** Aset bulat stylized: pohon, semak, batu, pagar, lampu, prop & bangunan bergaya ACNH (masukan user 2026-12-03: "tanaman, tumbuhan & pohon masih kurang realistis": pohon/semak/tanaman lebih kaya detail: tajuk bergerumbul berlapis, batang & cabang alami, variasi bentuk/ukuran/warna, bergoyang angin seperti rumput P1B-06a; contoh render pembanding dinilai user dulu sebelum dipakai semua) (paket CC0 + model khas Bandung buatan sendiri), catat `CREDITS.md` · Ref: 42
