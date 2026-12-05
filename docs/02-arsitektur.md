@@ -41,7 +41,7 @@ highland-days/
 │  │  ├─ shops/ careers/  bank/  housing/  vehicles/  outfits/
 │  │  ├─ needs/ relationship/  family/  npc/  dialog/  quests/
 │  │  ├─ cutscene/  events/  fishing/  cooking/  crafting/  exploration/
-│  │  ├─ photo/ collections/  progression/  audio/
+│  │  ├─ photo/ collections/  progression/  audio/  download/
 │  │  └─ <sistem>/
 │  │     ├─ types.ts           # tipe data sistem
 │  │     ├─ logic.ts           # fungsi MURNI (wajib di-test)
@@ -52,6 +52,7 @@ highland-days/
 │  │  ├─ BootScene.ts  PreloadScene.ts  TitleScene.ts
 │  │  ├─ CharacterCreatorScene.ts
 │  │  └─ WorldScene.ts         # memuat area aktif, entity, kamera
+│  ├─ sw/                      # service worker (dibangun jadi /sw.js): sajikan /assets/ dari cache
 │  ├─ entities/                # Player, RemotePlayer, Npc, Crop, Animal, Vehicle, Interactable
 │  ├─ input/                   # abstraksi input (keyboard/touch/gamepad → Action)
 │  ├─ ui/                      # Preact
@@ -173,7 +174,7 @@ interface GameState {
 | Scene | Tugas |
 |---|---|
 | `BootScene` | Load config minimal, font |
-| `PreloadScene` | Loading bar, load atlas umum & konten JSON |
+| `PreloadScene` | Layar "Mengunduh aset game": unduh semua aset inti ke cache (progres, coba ulang), daftarkan service worker, tunggu font, lalu layar judul; aset tambahan diunduh di latar (docs/42 §5c) |
 | `TitleScene` | Login, pilih lanjut/baru, status pasangan |
 | `CharacterCreatorScene` | Bikin karakter (sekali di awal) |
 | `WorldScene` | Area aktif: tilemap, entity, kamera, efek cuaca/cahaya |
