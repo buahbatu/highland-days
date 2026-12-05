@@ -1,7 +1,7 @@
 # 42 · Aset, Art Direction & Lisensi
 
 ## 1. Art Direction
-- **Gaya (ADR-030)**: **bergaya Animal Crossing: New Horizons**: model low-poly **bulat & empuk**, material toon lembut + rim light, tekstur halus bergaya lukis (filter linear), cahaya hangat per jam, karakter **chibi bulat ekspresif**. Bukan pixel kasar, bukan kotak ala Minecraft. Inspirasi gaya saja: tanpa aset/desain Nintendo. *(Gaya PS1 lama: ADR-022/024/025, sedang diganti lewat fase P1B.)*
+- **Gaya (ADR-039, mengganti gaya ACNH ADR-030)**: **realistis PBR**: material & tumbuhan tampak nyata (tekstur foto/scan: albedo, normal, ORM), cahaya HDRI & air natural, tanpa shading toon/rim light/tilt-shift, dunia datar (lengkung opsional); karakter **karikatur semi-realistis bertubuh lengkap**. Ringan di HP lewat glTF + meshopt + tekstur KTX2, LOD 3 tingkat, instancing, dan anggaran per tingkat kualitas (tabel ADR-039). Bukan pixel kasar, bukan kotak ala Minecraft. *(Aset bergaya bulat/ACNH & PS1 yang masih ada diganti bertahap: P1B-06f/06g/07/07d/08.)*
 - **Konsistensi > kemewahan**: semua aset harus terlihat dari "dunia yang sama". Jangan campur aset 16px dan 32px.
 - **Palet utama**: hijau daun Lembang, krem kolonial Braga, merah stroberi, biru langit Bandung, oranye senja.
 - Landmark & bangunan Bandung dibentuk **custom** (model low-poly modular + tekstur), setiap bangunan berbeda (`10` §5).
@@ -9,8 +9,9 @@
 ## 2. Sumber Aset Gratis
 | Kebutuhan | Sumber | Lisensi umum |
 |---|---|---|
-| Karakter 3D bertulang + animasi | **Kenney Mini Characters** (sementara); target P1B-08 karakter chibi bulat (KayKit / Quaternius / buatan sendiri) | CC0 |
-| Bangunan, prop, alam 3D | **Target P1B-07: paket stylized bulat** (Quaternius Stylized Nature, KayKit, dll., CC0) + model khas Bandung buatan sendiri. Saat ini paket 3D Kenney: **Nature Kit** (alam, dipakai), **City Kit Roads** (lampu jalan, dipakai), **Furniture Kit** (perabot interior, dipakai), City Kit Suburban/Commercial sudah dicoba untuk bangunan tetapi **tidak dipakai** (keputusan user, ADR-025: bangunan tetap rakitan kode); alternatif Quaternius, KayKit | CC0 |
+| Karakter 3D bertulang + animasi | **Kenney Mini Characters** (sementara); target P1B-08 karakter **karikatur semi-realistis bertubuh lengkap** (gaya dipilih user dari render pembanding; model & animasi CC0/buatan sendiri, Mixamo dihindari) | CC0 |
+| HDRI, tekstur PBR, model realistis | **Poly Haven** (HDRI, tekstur, model) & **ambientCG** (tekstur) — sumber utama ADR-039 | CC0 |
+| Bangunan, prop, alam 3D | **Target P1B-07: aset realistis PBR** (Poly Haven/ambientCG + model khas Bandung buatan sendiri bertekstur CC0, LOD 3 tingkat). Saat ini paket 3D Kenney: **Nature Kit** (alam, dipakai), **City Kit Roads** (lampu jalan, dipakai), **Furniture Kit** (perabot interior, dipakai), City Kit Suburban/Commercial sudah dicoba untuk bangunan tetapi **tidak dipakai** (keputusan user, ADR-025: bangunan tetap rakitan kode); alternatif Quaternius, KayKit | CC0 |
 | Landmark Bandung | Dirakit custom dari potongan aset / AI text-to-3D lalu dirapikan | Milik proyek (cek ketentuan tool AI) |
 | Ikon item | OpenGameArt, aset LPC item | Beragam |
 | UI pixel | Kenney (pixel UI), OpenGameArt | CC0 |

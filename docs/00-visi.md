@@ -1,15 +1,15 @@
 # 00 · Visi & Pilar Desain
 
 ## 1. Pitch
-**Highland Days** adalah life-sim 3D untuk dua orang dengan **gameplay dasar Harvest Moon: Back to Nature**, dipadu **The Sims** (rumah, dekor, hubungan) dan **GTA** (satu pulau terbuka tanpa loading, kendaraan, kota hidup), dengan **grafik bergaya Animal Crossing: New Horizons** (bulat, empuk, hangat, halus; tidak kotak & tidak pixel kasar; ADR-030/031/032). Judulnya diambil dari **Buahbatu**, kampung halaman Pemain B (Pemain B). Kalian mulai sebagai **dua orang lajang**: Pemain A ngekos di Dago, sedangkan Pemain B tinggal di rumah keluarganya di Buahbatu. Dari situ kalian bertani di Lembang, kerja di Braga, belanja di Cihampelas, dan pelan-pelan **kenal → PDKT → pacaran → nikah → punya rumah → punya anak**. Semua dimainkan **berdua secara online**, dan saat dua-duanya online kalian bisa saling ketemu, ngobrol pakai suara, dan bikin kenangan bareng.
+**Highland Days** adalah life-sim 3D untuk dua orang dengan **gameplay dasar Harvest Moon: Back to Nature**, dipadu **The Sims** (rumah, dekor, hubungan) dan **GTA** (satu pulau terbuka tanpa loading, kendaraan, kota hidup), dengan **grafik realistis (PBR)** yang rapi & hangat namun tetap ringan di HP (tidak kotak & tidak pixel kasar; ADR-039, ADR-031/032). Judulnya diambil dari **Buahbatu**, kampung halaman Pemain B (Pemain B). Kalian mulai sebagai **dua orang lajang**: Pemain A ngekos di Dago, sedangkan Pemain B tinggal di rumah keluarganya di Buahbatu. Dari situ kalian bertani di Lembang, kerja di Braga, belanja di Cihampelas, dan pelan-pelan **kenal → PDKT → pacaran → nikah → punya rumah → punya anak**. Semua dimainkan **berdua secara online**, dan saat dua-duanya online kalian bisa saling ketemu, ngobrol pakai suara, dan bikin kenangan bareng.
 
-> Gameplay **Harvest Moon: Back to Nature** × **The Sims** × **GTA**, digambar seperti **Animal Crossing: New Horizons**, dalam pulau Bandung yang hangat.
+> Gameplay **Harvest Moon: Back to Nature** × **The Sims** × **GTA**, digambar **realistis & nyata**, dalam pulau Bandung yang hangat.
 
-| Aspek | Acuan (keputusan user 2026-11-26) |
+| Aspek | Acuan (keputusan user 2026-11-26; grafik direvisi 2026-12-05) |
 |---|---|
 | Gameplay dasar | Harvest Moon: Back to Nature |
 | Perpaduan | The Sims (rumah, dekor, build mode, hubungan) + GTA (dunia pulau terbuka, kendaraan, kota hidup) |
-| Grafik | Animal Crossing: New Horizons (dunia melengkung halus, bentuk bulat, cahaya hangat, air berkilau, vegetasi rimbun, karakter chibi ekspresif) |
+| Grafik | **Realistis penuh (PBR)** (ADR-039): material & tumbuhan tampak nyata, cahaya & air natural, dunia datar (lengkung opsional), karakter **karikatur semi-realistis bertubuh lengkap**; ringan di HP, aset diunduh dulu di layar "Mengunduh aset game" |
 | Isi | Bandung & kisah kalian berdua |
 
 Semuanya **inspirasi**: tanpa menyalin aset, karakter, peta, atau desain game mana pun.

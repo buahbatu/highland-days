@@ -4,8 +4,9 @@
 | Lapisan | Teknologi | Alasan |
 |---|---|---|
 | Bahasa | **TypeScript** (strict) | Game besar dan jangka panjang butuh tipe yang aman |
-| Engine 3D | **Three.js** (WebGL) | Render dunia 3D bergaya Animal Crossing (ADR-030), jalan di browser & HP |
-| Efek pasca-proses | **postprocessing** + **n8ao** *(ditambahkan di P1B-02)* | Bloom, SSAO, tilt-shift, color grading yang efisien (ADR-030) |
+| Engine 3D | **Three.js** (WebGL) | Render dunia 3D realistis PBR (ADR-039), jalan di browser & HP |
+| Efek pasca-proses | **postprocessing** + **n8ao** *(ditambahkan di P1B-02)* | Bloom, SSAO, color grading yang efisien (ADR-030; tilt-shift dihapus ADR-039) |
+| Aset 3D | **glTF** + **meshopt** + tekstur **KTX2/Basis** *(rencana P1B-06g)* | Tekstur terkompresi di GPU & unduhan kecil untuk grafik PBR di HP (ADR-039); alat bangun `gltf-transform` + `toktx` |
 | Bundler | **Vite** | Dev server cepat, hot reload |
 | UI menu | **Preact** + CSS | Menu kompleks (inventory, toko, lemari, HP) jauh lebih gampang dibuat dengan DOM |
 | Validasi data | **zod** | Konten JSON & save divalidasi saat load |
