@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 31 | 43 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 32 | 43 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **73** | **248** | |
+| **Total** | | | **74** | **248** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,7 +68,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-06b2
+**Sedang dikerjakan:** —
 **Task berikutnya:** P1B-06c
 
 ---
@@ -162,7 +162,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-05g** Cipratan air bulat (temuan AI 2026-12-03): partikel cipratan saat pemain di sungai tampil sebagai **kotak putih** → tetes bulat lembut bergaya ACNH (sprite bulat/mesh kecil, memudar), tes E2E + snapshot · Ref: 42 · ✅ 2026-12-03 · tetes ikosahedron bening beragam ukuran, mengecil lalu hilang (`dropScale`); E2E + snapshot `cipratan-bulat`
 - [x] **P1B-06a** Vegetasi (1/2) · **rumput 3D sungguhan** (user: bukan garis/bidang tipis): gerumbul rumput stylized bervolume buatan kode (beberapa variasi, bilah lebar meruncing & melengkung, gradasi warna pangkal → ujung), padang rumput lebat menurut jenis tanah, **instancing** (draw call tetap dalam anggaran, kerapatan per tingkat kualitas), **bergoyang angin** & **menyibak saat dilewati** (shader, tetap ikut lengkung dunia); ganti rumput bidang lama · Ref: 42, 10 · ✅ 2026-12-03 · gerumbul 8 bilah berpunggung buatan kode, InstancedMesh per blok 16 m, angin & menyibak di shader, ikut ke tanah luar peta, kerapatan per kualitas + LOD jarak (≤ 400 rb segitiga Seimbang)
 - [x] **P1B-06b1** Vegetasi (2a/2) · hiasan darat (dipecah dari P1B-06b karena >400 baris): **bunga 3D** di zona bunga & tanah berbunga, **batu kecil** di kaki tebing & padang; disebar aturan otomatis deterministik + bisa **diletakkan manual** di format dunia vektor; bunga ikut angin, instancing per blok; unit test + E2E + snapshot · Ref: 42, 10 · ✅ 2026-12-05 · bunga 3D 5 warna (material angin rumput, 1 InstancedMesh/blok) & batu kaki tebing (1/area), otomatis + objek `decor` manual; E2E + 2 snapshot
-- [~] **P1B-06b2** Vegetasi (2b/2) · hiasan air: **alang-alang** (tepi air) & **teratai** (air tenang) memakai jalur yang sama dengan P1B-06b1 (aturan otomatis + manual, angin, instancing) · Ref: 42, 10 · 🟡 2026-12-05
+- [x] **P1B-06b2** Vegetasi (2b/2) · hiasan air: **alang-alang** (tepi air) & **teratai** (air tenang) memakai jalur yang sama dengan P1B-06b1 (aturan otomatis + manual, angin, instancing) · Ref: 42, 10 · ✅ 2026-12-05 · alang-alang di pita tepi (shader rumput, per blok 16 m), teratai di air tenang dalam (sebagian mekar), manual `reed`/`lily`; E2E + 2 snapshot, CI 47516821685 hijau
 - [ ] **P1B-06c** Bebas masuk air (masukan user 2026-12-05: "orang itu bisa ke air tanpa ada batasan sisi … bisa jalan ke tengah kolam"; user pilih ngarung + berenang): air dalam tidak lagi menghalangi; dangkal = **ngarung** (seperti sekarang), dalam (≥ `WATER.deep`) = **berenang** otomatis (badan tenggelam, kepala di atas air, gerak lebih pelan, riak/percikan), tanpa tenggelam/hukuman; berlaku di kolam & sungai (peta vektor & `.tmj`), air terjun tetap tak bisa dinaiki; animasi renang sementara (final ikut model chibi P1B-08); unit test + E2E · Ref: 10, 40
 - [ ] **P1B-06d** ADR-038 arah grafik **realistis PBR** (keputusan user 2026-12-05, menggantikan arah ACNH ADR-030): update docs `00`, `01`, `04`, `42`; pipeline aset PBR (glTF + tekstur terkompresi KTX2/Basis, peta albedo/normal/roughness/AO), anggaran HP (ukuran unduhan, memori tekstur, draw call, LOD 2–3 tingkat, tingkat kualitas), sumber aset CC0 realistis (mis. Poly Haven/ambientCG) + model buatan sendiri; daftar ulang task visual yang ikut berubah · Ref: 00, 04, 42
 - [ ] **P1B-06e** Layar **"Mengunduh aset game"** (permintaan user 2026-12-05: "game jangan dimulai sebelum asetnya ke-download"): manifest aset + unduh semua aset inti sebelum layar judul dengan progres (% & MB, teks Indonesia), cache browser (Cache Storage/Service Worker) supaya kunjungan berikutnya langsung, coba ulang otomatis kalau gagal + pesan ramah, aset tambahan dunia diunduh bertahap di latar; unit test + E2E (termasuk jaringan lambat) · Ref: 02, 42
