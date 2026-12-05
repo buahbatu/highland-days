@@ -22,9 +22,9 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik ACNH, medan mulus, pulau) | v0.1 | 31 | 39 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 31 | 43 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
-| P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 11 | ⬜ |
+| P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
 | P5 | Backend & Cloud Save | v0.3 | 0 | 11 | ⬜ |
 | P6 | Multiplayer Berdua | v0.3 | 0 | 12 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **70** | **243** | |
+| **Total** | | | **73** | **248** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
-**Task berikutnya:** P1B-06b2
+**Sedang dikerjakan:** P1B-06b2
+**Task berikutnya:** P1B-06c
 
 ---
 
@@ -128,7 +128,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 ---
 
 ## P1B · Fondasi Dunia Baru (ADR-030/031/032)
-Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafik Animal Crossing NH**; dunia mulus bukan Minecraft; satu pulau tanpa loading.
+Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafik Animal Crossing NH**; dunia mulus bukan Minecraft; satu pulau tanpa loading. **Revisi grafik (user, 2026-12-05): realistis penuh (PBR)**, "grafik bagus real nyata, bukan cacat, tumbuhannya juga real nyata", tetap ringan di HP, game baru mulai setelah aset terunduh (layar "Mengunduh aset game"); karakter **karikatur tapi lebih nyata, tubuh lengkap** (P1B-06d, P1B-06e, P1B-07, P1B-08).
 
 - [x] **P1B-01** ADR & rencana: arah grafik ACNH, medan bebas grid, dunia pulau; update docs `00`, `01`, `02` §9, `04`, `10`, `42`; ukur performa awal · Ref: 00, 02, 04 · ✅ 2026-11-26 · ADR-030/031/032 (+ADR-033 konten personal), docs 00/01/02/10/42/43 & AGENTS; ukur awal: Buahbatu 1.092 draw call; parser ID task kenal P1B
 - [x] **P1B-02a** Renderer inti: resolusi penuh + AA, tingkat kualitas otomatis (Rendah/Seimbang/Tinggi; mode Retro dihapus atas keputusan user), resolusi dinamis, filter tekstur halus, bayangan PCF, penggabungan geometri statis (Buahbatu 1.092 → 266 draw call) · Ref: 04 (ADR-030) · ✅ 2026-11-26 · resolusi penuh + AA, tingkat Rendah/Seimbang/Tinggi + resolusi dinamis, filter halus, penggabungan geometri (Buahbatu 1.092→266 draw call); E2E tahan FPS rendah, CI 1 worker
@@ -162,13 +162,16 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-05g** Cipratan air bulat (temuan AI 2026-12-03): partikel cipratan saat pemain di sungai tampil sebagai **kotak putih** → tetes bulat lembut bergaya ACNH (sprite bulat/mesh kecil, memudar), tes E2E + snapshot · Ref: 42 · ✅ 2026-12-03 · tetes ikosahedron bening beragam ukuran, mengecil lalu hilang (`dropScale`); E2E + snapshot `cipratan-bulat`
 - [x] **P1B-06a** Vegetasi (1/2) · **rumput 3D sungguhan** (user: bukan garis/bidang tipis): gerumbul rumput stylized bervolume buatan kode (beberapa variasi, bilah lebar meruncing & melengkung, gradasi warna pangkal → ujung), padang rumput lebat menurut jenis tanah, **instancing** (draw call tetap dalam anggaran, kerapatan per tingkat kualitas), **bergoyang angin** & **menyibak saat dilewati** (shader, tetap ikut lengkung dunia); ganti rumput bidang lama · Ref: 42, 10 · ✅ 2026-12-03 · gerumbul 8 bilah berpunggung buatan kode, InstancedMesh per blok 16 m, angin & menyibak di shader, ikut ke tanah luar peta, kerapatan per kualitas + LOD jarak (≤ 400 rb segitiga Seimbang)
 - [x] **P1B-06b1** Vegetasi (2a/2) · hiasan darat (dipecah dari P1B-06b karena >400 baris): **bunga 3D** di zona bunga & tanah berbunga, **batu kecil** di kaki tebing & padang; disebar aturan otomatis deterministik + bisa **diletakkan manual** di format dunia vektor; bunga ikut angin, instancing per blok; unit test + E2E + snapshot · Ref: 42, 10 · ✅ 2026-12-05 · bunga 3D 5 warna (material angin rumput, 1 InstancedMesh/blok) & batu kaki tebing (1/area), otomatis + objek `decor` manual; E2E + 2 snapshot
-- [ ] **P1B-06b2** Vegetasi (2b/2) · hiasan air: **alang-alang** (tepi air) & **teratai** (air tenang) memakai jalur yang sama dengan P1B-06b1 (aturan otomatis + manual, angin, instancing) · Ref: 42, 10
-- [ ] **P1B-07** Aset bulat stylized: pohon, semak, batu, pagar, lampu, prop & bangunan bergaya ACNH (masukan user 2026-12-03: "tanaman, tumbuhan & pohon masih kurang realistis": pohon/semak/tanaman lebih kaya detail: tajuk bergerumbul berlapis, batang & cabang alami, variasi bentuk/ukuran/warna, bergoyang angin seperti rumput P1B-06a; contoh render pembanding dinilai user dulu sebelum dipakai semua) (paket CC0 + model khas Bandung buatan sendiri), catat `CREDITS.md` · Ref: 42
+- [~] **P1B-06b2** Vegetasi (2b/2) · hiasan air: **alang-alang** (tepi air) & **teratai** (air tenang) memakai jalur yang sama dengan P1B-06b1 (aturan otomatis + manual, angin, instancing) · Ref: 42, 10 · 🟡 2026-12-05
+- [ ] **P1B-06c** Bebas masuk air (masukan user 2026-12-05: "orang itu bisa ke air tanpa ada batasan sisi … bisa jalan ke tengah kolam"; user pilih ngarung + berenang): air dalam tidak lagi menghalangi; dangkal = **ngarung** (seperti sekarang), dalam (≥ `WATER.deep`) = **berenang** otomatis (badan tenggelam, kepala di atas air, gerak lebih pelan, riak/percikan), tanpa tenggelam/hukuman; berlaku di kolam & sungai (peta vektor & `.tmj`), air terjun tetap tak bisa dinaiki; animasi renang sementara (final ikut model chibi P1B-08); unit test + E2E · Ref: 10, 40
+- [ ] **P1B-06d** ADR-038 arah grafik **realistis PBR** (keputusan user 2026-12-05, menggantikan arah ACNH ADR-030): update docs `00`, `01`, `04`, `42`; pipeline aset PBR (glTF + tekstur terkompresi KTX2/Basis, peta albedo/normal/roughness/AO), anggaran HP (ukuran unduhan, memori tekstur, draw call, LOD 2–3 tingkat, tingkat kualitas), sumber aset CC0 realistis (mis. Poly Haven/ambientCG) + model buatan sendiri; daftar ulang task visual yang ikut berubah · Ref: 00, 04, 42
+- [ ] **P1B-06e** Layar **"Mengunduh aset game"** (permintaan user 2026-12-05: "game jangan dimulai sebelum asetnya ke-download"): manifest aset + unduh semua aset inti sebelum layar judul dengan progres (% & MB, teks Indonesia), cache browser (Cache Storage/Service Worker) supaya kunjungan berikutnya langsung, coba ulang otomatis kalau gagal + pesan ramah, aset tambahan dunia diunduh bertahap di latar; unit test + E2E (termasuk jaringan lambat) · Ref: 02, 42
+- [ ] **P1B-07** Aset **realistis PBR** (re-scope 2026-12-05, sebelumnya "bulat stylized ACNH"): pohon, semak, rumput, bunga, alang-alang/teratai, batu, pagar, lampu, prop & bangunan tampak nyata (user: "tumbuhannya juga real nyata") dengan LOD & instancing ramah HP (masukan user 2026-12-03: "tanaman, tumbuhan & pohon masih kurang realistis": pohon/semak/tanaman lebih kaya detail: tajuk bergerumbul berlapis, batang & cabang alami, variasi bentuk/ukuran/warna, bergoyang angin seperti rumput P1B-06a; contoh render pembanding dinilai user dulu sebelum dipakai semua) (paket CC0 + model khas Bandung buatan sendiri), catat `CREDITS.md` · Ref: 42
 - [ ] **P1B-07b** Semua papan sekaligus (masukan user 2026-11-27, dikerjakan berurutan): **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan"; **papan nama tempat** kayu kecil & rapi, **nama jalan** ala plang hijau Bandung di tiang, **papan toko beda-beda sesuai jenisnya** seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.); bukan lagi papan datar memanjang · Ref: 42, 10
 - [ ] **P1B-07c** Konblok & lantai batu 3D (masukan user 2026-12-03: "batu konblok kebesaran, ga rapih, tekstur kurang berasa, masih flat bgt, ganti modelnya"): paving konblok/batu bertekstur jadi **blok 3D bervolume** (tepi membulat, nat cekung, sedikit beda tinggi & warna antar blok) berukuran wajar (konblok ±20×10 cm, pola rapi bata/zig-zag; batu alam lebih kecil & tertata), instancing/gabung per chunk tanpa melewati anggaran draw call; ganti lantai batu datar lama di depan rumah, trotoar, dll. · Ref: 42
-- [ ] **P1B-08** Karakter chibi baru pemain A (Pemain A) & Pemain B: model bulat, wajah ekspresif (mata/mulut berganti), animasi idle/jalan/lari/lompat + emote, pewarnaan & outfit dasar · Ref: 15, 42
+- [ ] **P1B-08** Karakter baru Pemain A & Pemain B (masukan user 2026-12-05: karakter sekarang "jelek, terlalu Minecraft/Roblox"; mau **tetap karikatur tapi lebih nyata, tubuh lengkap**): **sebelum mulai, render pembanding beberapa gaya karakter dinilai user**; model karikatur semi-realistis bertubuh lengkap (leher, bahu, lengan, tangan berjari, kaki, proporsi wajar sedikit dilebihkan), wajah ekspresif (mata/mulut berganti), material PBR (kulit, rambut, kain), animasi idle/jalan/lari/lompat/renang + emote, pewarnaan & outfit dasar · Ref: 15, 42
 - [ ] **P1B-09** Dunia pulau: satu koordinat dunia, chunk 64 m streaming (cincin 3×3 + LOD jauh, LRU, pramuat), pantai & laut sebagai batas, sungai besar penghubung desa bermuara ke laut, tata letak kasar desa · Ref: 04 (ADR-032), 10
-- [ ] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru · Ref: 10
+- [ ] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru (masukan user 2026-12-05: danau taman Buahbatu "jelek, kayak surut" & "bentuk airnya gak natural": kolam taman dibentuk ulang lengkung alami, permukaan air penuh sampai bibir tepi, bukan cekung kotak-kotak) · Ref: 10
 - [ ] **P1B-11** Performa HP (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call): anggaran draw call/segitiga, LOD, instancing, ukuran unduhan; tes FPS & draw call otomatis per tingkat kualitas · Ref: 02 §9, 50
 
 ## P2 · Waktu, Cuaca & Save Lokal
