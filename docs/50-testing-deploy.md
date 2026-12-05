@@ -116,7 +116,7 @@ URL `?debug=1` mengaktifkan: overlay FPS, collision, grid, tombol cheat (tambah 
 ## 8. CI & Deploy
 Otomatis penuh, lihat **`51-otomasi-akun-env.md` §6**. Ringkasnya:
 - Push → GitHub Actions menjalankan `verify` lengkap: cek (gitleaks, lint, typecheck, unit, build) + E2E **semua perangkat** dibagi **16 mesin paralel** (`--shard`, ADR-035). CI adalah gerbang resmi: task belum selesai sebelum CI hijau.
-- Commit yang **identik** (SHA sama, mis. merge fast-forward ke `main`) dengan commit yang sudah hijau penuh di branch tidak dites ulang: job `reuse` menemukan run hijaunya lalu langsung lanjut deploy. Begitu juga commit yang **hanya** berisi snapshot Linux yang isinya persis hasil run hijau commit sebelumnya. Selain itu (atau kalau pengecekan gagal) → CI lengkap.
+- Commit yang **identik** (SHA sama, mis. merge fast-forward ke `main`) dengan commit yang sudah hijau penuh di branch tidak dites ulang: job `reuse` menemukan run hijaunya lalu langsung lanjut deploy. Begitu juga push yang sejak CI hijau penuh leluhur terdekat **hanya** berisi snapshot Linux yang isinya persis hasil run itu. Kalau ada juga dokumen (`TODO.md`, `CHANGELOG.md`, `docs/`) atau snapshot lokal non-Linux → **CI ringan** (cek tanpa E2E, ADR-038), jadi commit snapshot + tanda selesai di-push bersamaan. Selain itu (atau kalau pengecekan gagal) → CI lengkap.
 - Branch fitur → deploy **Preview** + E2E ke URL preview.
 - `main` → deploy **Production** hanya kalau semua hijau, lalu smoke test production (gagal → rollback otomatis).
 - Cron keep-alive di `vercel.json` (`32` §8).

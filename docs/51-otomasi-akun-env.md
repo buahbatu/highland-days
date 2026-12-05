@@ -134,14 +134,15 @@ AI selesai task
   → GitHub Actions: CI (lint, typecheck, unit, build, e2e)
        ├─ branch fitur → deploy PREVIEW (vercel deploy) → e2e ke URL preview
        └─ main         → deploy PRODUCTION (vercel deploy --prod) HANYA kalau CI hijau
-                         (commit identik yang sudah hijau di branch tidak dites ulang)
+                         (commit identik yang sudah hijau di branch tidak dites ulang;
+                          snapshot hasil CI + tanda selesai/dokumen → CI ringan, ADR-038)
   → AI cek status CI via `gh run watch` → laporan + URL
 ```
 - Deploy production **hanya** jika semua tes lolos.
 - Auto-deploy bawaan Vercel dari Git dimatikan (`vercel.json`: `"git": { "deploymentEnabled": false }`) supaya deploy hanya lewat CI yang sudah dites. *(Alternatif: tetap pakai Git integration bawaan Vercel kalau proyek lain begitu; ikuti P0-00.)*
 
 **Implementasi (P0-12)** `.github/workflows/ci.yml`:
-- Job `reuse` (ADR-035) jalan pertama: kalau commit yang sama persis sudah punya run CI hijau (mis. merge fast-forward ke `main`), atau commit ini hanya menambah snapshot Linux yang isinya identik (hash) dengan hasil run hijau commit sebelumnya, `checks` & `e2e` dilewati dan `verify` hijau. Ragu/gagal cek → CI lengkap.
+- Job `reuse` (ADR-035) jalan pertama: kalau commit yang sama persis sudah punya run CI hijau (mis. merge fast-forward ke `main`), atau sejak **CI hijau penuh leluhur terdekat** (≤ 20 commit ke belakang, ADR-038) hanya ada snapshot Linux yang isinya identik (hash) dengan hasil run itu, `checks` & `e2e` dilewati dan `verify` hijau. Kalau selain itu hanya ada **dokumen** (`*.md` di luar `src/`, `public/`, `e2e/`) atau snapshot lokal non-Linux (`…-win32-*.png`), CI **ringan**: `checks` (gitleaks · lint/Prettier · typecheck · unit · build) tetap jalan, `e2e` & cek ulang dilewati karena kode identik, `verify` mewajibkan `checks` hijau. File lain apa pun, isi snapshot beda, hasil CI belum lengkap di-commit, atau ragu/gagal cek → CI lengkap. Aturan pemilih `reuseVerdict()`/`isInert()` (`scripts/lib/ci.ts`) dites di `tests/ci.test.ts`.
 - Job `checks` (gitleaks seluruh riwayat → lint → typecheck → unit → build) berjalan **paralel** dengan job `e2e` yang dibagi **16 mesin** (`playwright test --shard=n/16`, semua tes semua perangkat tetap jalan; ADR-034 → ADR-035). Job `recheck` merender ulang snapshot Linux baru dari awal di mesin lain. Job `verify` (nama tetap) hanya hijau kalau `checks`, semua bagian E2E & `recheck` hijau (atau run ini memakai ulang run hijau). Job `deploy` jalan hanya kalau `verify` hijau dan bukan PR: `vercel pull/build/deploy --prebuilt` (production untuk `main`, preview untuk branch lain).
 - Smoke test `playwright.deploy.config.ts` + `e2e-deploy/` ke URL hasil deploy, dengan header `x-vercel-protection-bypass` (secret `VERCEL_AUTOMATION_BYPASS_SECRET`) supaya bisa membuka Preview yang dilindungi login Vercel.
 - Setelah smoke lolos, `node scripts/vercel-prune.ts` menghapus deploy lama: simpan 3 production & 2 preview READY terbaru (ADR-029). Bisa dijalankan manual dengan `VERCEL_TOKEN`/`VERCEL_PROJECT_ID`/`VERCEL_ORG_ID` di env.
