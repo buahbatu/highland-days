@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 40 | 49 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 40 | 53 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **82** | **254** | |
+| **Total** | | | **82** | **258** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
-**Task berikutnya:** P1B-07
+**Sedang dikerjakan:** P1B-07a1
+**Task berikutnya:** P1B-07a2
 
 ---
 
@@ -171,7 +171,11 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-06f2** Cahaya realistis (2/2) · langit & peta lingkungan realistis: langit atmosfer fisik + **peta lingkungan (PMREM) per jam** untuk pantulan & cahaya tidak langsung PBR, kabut atmosfer, SSAO/bloom tipis disetel ulang, kedalaman fokus halus hanya di kejauhan; render pembanding sebelum/sesudah; unit test + E2E + snapshot ulang · Ref: 04 (ADR-039), 42 · ✅ 2026-12-06 · langit Preetham + awan, kabut atmosfer, PMREM per 15 mnt (interior RoomEnvironment), SSAO 2,2; DOF tidak dipasang (mirip tilt-shift)
 - [x] **P1B-06g1** Pipeline aset PBR (1/2) · tekstur KTX2 (ADR-039): encoder **libktx wasm** resmi KTX-Software lewat `npm run tools` (pengganti toktx: installer Windows butuh admin; disetujui user 2026-12-06); `npm run textures` menulis KTX2 bermipmap (ETC1S albedo/ORM, UASTC+zstd normal) per ukuran 512/1K/2K; runtime `KTX2Loader` + transcoder Basis bawaan three; tekstur tanah & permukaan pindah dari WebP; unduhan hanya ukuran tingkat aktif; tes ukuran & memori tekstur per tingkat terhadap anggaran ADR-039 · Ref: 04 (ADR-039), 42, 50 · ✅ 2026-12-06 · KTX2 512/1024 (sumber 1024), inti ±13/25 MB; tanpa mode normal 2-kanal (RRRG merusak tampilan, dijaga tes kanal DFD)
 - [x] **P1B-06g2** Pipeline aset PBR (2/2) · model: `gltf-transform` + `meshoptimizer` (devDependency); `npm run assets` mengubah model sumber jadi `.glb` meshopt + tekstur KTX2 per tingkat; runtime `MeshoptDecoder` + `KTX2Loader` di `GLTFLoader`; tes ukuran unduhan & semua model termuat · Ref: 04 (ADR-039), 42, 50 · ✅ 2026-12-06 · sumber `assets-src/models/`, meshopt lossless + KTX2 tertanam, model 3,6 → 1,7 MB; loader GLTF bersama
-- [ ] **P1B-07** Aset **realistis PBR** (re-scope 2026-12-05, sebelumnya "bulat stylized ACNH"): pohon, semak, rumput, bunga, alang-alang/teratai, batu, pagar, lampu, prop & bangunan tampak nyata (user: "tumbuhannya juga real nyata") dengan LOD & instancing ramah HP (masukan user 2026-12-03: "tanaman, tumbuhan & pohon masih kurang realistis": pohon/semak/tanaman lebih kaya detail: tajuk bergerumbul berlapis, batang & cabang alami, variasi bentuk/ukuran/warna, bergoyang angin seperti rumput P1B-06a; contoh render pembanding dinilai user dulu sebelum dipakai semua) (paket CC0 + model khas Bandung buatan sendiri), catat `CREDITS.md` · Ref: 42
+- [~] **P1B-07a1** Aset realistis PBR (1/5, dipecah 2026-12-06 dari P1B-07 "pohon, semak, rumput, bunga, alang-alang/teratai, batu, pagar, lampu, prop & bangunan tampak nyata", user: "tumbuhannya juga real nyata") · **render pembanding dinilai user dulu**: pohon dari pembangkit pohon proyek (batang & cabang alami + kartu ranting berdaun dirangkai dari atlas daun ambientCG CC0, kulit kayu ambientCG), semak/pakis & batu/lampu jalan Poly Haven CC0 yang disederhanakan, dibandingkan dengan aset sekarang di cahaya game; pipeline: sumber `.gltf`, penyederhanaan meshopt per model, material PBR model dipertahankan (masukan user 2026-12-03: "tanaman, tumbuhan & pohon masih kurang realistis": pohon/semak/tanaman lebih kaya detail: tajuk bergerumbul berlapis, batang & cabang alami, variasi bentuk/ukuran/warna, bergoyang angin seperti rumput P1B-06a; contoh render pembanding dinilai user dulu sebelum dipakai semua) · Ref: 42, 04 (ADR-039) · 🟡 2026-12-06
+- [ ] **P1B-07a2** Aset realistis PBR (2/5) · pohon & semak realistis di semua peta sesuai pilihan user di 07a1: varian khas Bandung (mangga/ketapang, pinus Lembang, bambu, pisang), variasi bentuk/ukuran/warna, **LOD 3 tingkat** (penuh ≤ 25 m, sederhana ≤ 60 m, kartu di kejauhan), bergoyang angin di shader, instancing; tes anggaran draw call & segitiga per tingkat · Ref: 42, 04 (ADR-039)
+- [ ] **P1B-07a3** Aset realistis PBR (3/5) · batu, pagar, lampu jalan, tiang PLN, pot & prop luar realistis (Poly Haven/ambientCG CC0 disederhanakan + rakitan sendiri bertekstur CC0), LOD untuk prop besar · Ref: 42, 10
+- [ ] **P1B-07a4** Aset realistis PBR (4/5) · tumbuhan kecil realistis: rumput, bunga, alang-alang & teratai memakai tekstur foto CC0 (kartu/atlas) menggantikan geometri kode bergaya, tetap ikut angin, menyibak & kerapatan per tingkat · Ref: 42
+- [ ] **P1B-07a5** Aset realistis PBR (5/5) · bangunan & perabot interior bermaterial realistis (tekstur ambientCG, pintu/jendela/atap berdetail, model khas Bandung rakitan sendiri), semua aset tercatat di `CREDITS.md` · Ref: 42, 10
 - [ ] **P1B-07b** Semua papan sekaligus (masukan user 2026-11-27, dikerjakan berurutan): **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan"; **papan nama tempat** kayu kecil & rapi, **nama jalan** ala plang hijau Bandung di tiang, **papan toko beda-beda sesuai jenisnya** seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.); bukan lagi papan datar memanjang · Ref: 42, 10
 - [ ] **P1B-07d** Air realistis (ADR-039; dari user "grafik real nyata"): permukaan air memantulkan langit/HDRI & sekitar (refleksi ruang layar/planar sesuai tingkat kualitas), pembiasan & warna menurut kedalaman, buih tepi & arus tetap dari medan arus sekarang, riak & cipratan realistis; ringan di HP; snapshot ulang · Ref: 04 (ADR-039), 10
 - [ ] **P1B-07c** Konblok & lantai batu 3D (masukan user 2026-12-03: "batu konblok kebesaran, ga rapih, tekstur kurang berasa, masih flat bgt, ganti modelnya"): paving konblok/batu bertekstur jadi **blok 3D bervolume** (tepi membulat, nat cekung, sedikit beda tinggi & warna antar blok) berukuran wajar (konblok ±20×10 cm, pola rapi bata/zig-zag; batu alam lebih kecil & tertata), instancing/gabung per chunk tanpa melewati anggaran draw call; ganti lantai batu datar lama di depan rumah, trotoar, dll. · Ref: 42
