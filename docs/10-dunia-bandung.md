@@ -128,7 +128,7 @@ Peta digambar di **Tiled** sebagai denah 2D, lalu dibangun jadi dunia 3D low-pol
 | `bush` | `scale`, `flowers` (warna) |
 | `fence` | `length`, `style` (`wood`/`bamboo`/`wall` tembok kompleks) |
 | `strawberry_plot` | `cols`, `rows` |
-| `stairs` | `w`, `d` (tapak di tanah bawah), `dir` (`n`/`s`/`e`/`w` arah naik), `rise` (jumlah tingkat); tinggi pijakan naik bertahap di atas tapaknya |
+| `stairs` | `w`, `d` (tapak di tanah bawah), `dir` (`n`/`s`/`e`/`w` arah naik), `rise` (jumlah tingkat); tinggi pijakan naik bertahap di atas tapaknya; model dipasang di dasar tanjakan + pondasi masuk tanah (P1B-07a3a). Undakan depan pintu & teras `building`/`farmhouse` juga pijakan (`stepsOf`, ukuran `DOOR_STEP`) |
 | `pot` | `flower` (warna) |
 | `food_cart` | `color`, `label` (kunci i18n) |
 | `sign` | `text` (kunci i18n), `color` |
