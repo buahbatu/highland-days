@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 42 | 55 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 43 | 55 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **84** | **260** | |
+| **Total** | | | **85** | **260** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,7 +68,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-07a2b
+**Sedang dikerjakan:** —
 **Task berikutnya:** P1B-07a2c
 
 ---
@@ -173,7 +173,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-06g2** Pipeline aset PBR (2/2) · model: `gltf-transform` + `meshoptimizer` (devDependency); `npm run assets` mengubah model sumber jadi `.glb` meshopt + tekstur KTX2 per tingkat; runtime `MeshoptDecoder` + `KTX2Loader` di `GLTFLoader`; tes ukuran unduhan & semua model termuat · Ref: 04 (ADR-039), 42, 50 · ✅ 2026-12-06 · sumber `assets-src/models/`, meshopt lossless + KTX2 tertanam, model 3,6 → 1,7 MB; loader GLTF bersama
 - [x] **P1B-07a1** Aset realistis PBR (1/5, dipecah 2026-12-06 dari P1B-07 "pohon, semak, rumput, bunga, alang-alang/teratai, batu, pagar, lampu, prop & bangunan tampak nyata", user: "tumbuhannya juga real nyata") · **render pembanding dinilai user dulu**: pohon dari pembangkit pohon proyek (batang & cabang alami + kartu ranting berdaun dirangkai dari atlas daun ambientCG CC0, kulit kayu ambientCG), semak/pakis & batu/lampu jalan Poly Haven CC0 yang disederhanakan, dibandingkan dengan aset sekarang di cahaya game; pipeline: sumber `.gltf`, penyederhanaan meshopt per model, material PBR model dipertahankan (masukan user 2026-12-03: "tanaman, tumbuhan & pohon masih kurang realistis": pohon/semak/tanaman lebih kaya detail: tajuk bergerumbul berlapis, batang & cabang alami, variasi bentuk/ukuran/warna, bergoyang angin seperti rumput P1B-06a; contoh render pembanding dinilai user dulu sebelum dipakai semua) · Ref: 42, 04 (ADR-039) · ✅ 2026-12-06 · Pemain A pilih: pohon realistis (pembangkit pohon + daun foto ambientCG), semak/batu Poly Haven, lampu PJU dirakit sendiri; pipeline .gltf + simplify; toast judul tak goyah lagi
 - [x] **P1B-07a2a** Aset realistis PBR (2/5, dipecah 2026-12-06 dari P1B-07a2) · pohon & semak hasil pembangkit pohon (pilihan user di 07a1) di semua peta: mangga/ketapang menggantikan pohon bulat, semak realistis; **satu file per jenis berisi semua varian** (tekstur dipakai bersama), variasi bentuk/ukuran/warna per ranting, **bergoyang angin di shader** (arah & hembusan sama dengan rumput); patch shader daun tetap utuh saat digabung/dibuat transparan; tes unduhan, memori GPU & draw call · Ref: 42, 04 (ADR-039) · ✅ 2026-12-06 · mangga/ketapang/semak 1 file per jenis, goyang angin di shader; daun hemat (Lambert, tanpa normal map, kerapatan ≤ 35); batas waktu E2E CI ADR-040; CI 47665428963 hijau
-- [~] **P1B-07a2b** Aset realistis PBR (2b) · **LOD 3 tingkat** pohon & semak (penuh ≤ 25 m, sederhana ≤ 60 m, kartu di kejauhan) + instancing per jenis; tes anggaran draw call & segitiga per tingkat kualitas · Ref: 42, 04 (ADR-039) · 🟡 2026-12-06
+- [x] **P1B-07a2b** Aset realistis PBR (2b) · **LOD 3 tingkat** pohon & semak (penuh ≤ 25 m, sederhana ≤ 60 m, kartu di kejauhan) + instancing per jenis; tes anggaran draw call & segitiga per tingkat kualitas · Ref: 42, 04 (ADR-039) · ✅ 2026-12-07 · LOD pohon (> 30 m sederhana, > 60 m kartu, diukur dari kamera); semak tanpa LOD (sudah 1 mesh); instancing pohon → P1B-11; CI 47681141597 hijau
 - [ ] **P1B-07a2c** Aset realistis PBR (2c) · jenis khas Bandung dari pembangkit pohon: **pinus Lembang** (menggantikan pinus lama), **bambu**, **pisang**; ditempatkan di peta yang sesuai · Ref: 42, 10
 - [ ] **P1B-07a3** Aset realistis PBR (3/5) · batu, pagar, lampu jalan, tiang PLN, pot & prop luar realistis (Poly Haven/ambientCG CC0 disederhanakan + rakitan sendiri bertekstur CC0), LOD untuk prop besar · Ref: 42, 10
 - [ ] **P1B-07a4** Aset realistis PBR (4/5) · tumbuhan kecil realistis: rumput, bunga, alang-alang & teratai memakai tekstur foto CC0 (kartu/atlas) menggantikan geometri kode bergaya, tetap ikut angin, menyibak & kerapatan per tingkat · Ref: 42
