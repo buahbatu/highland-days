@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 48 | 58 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 48 | 60 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **90** | **263** | |
+| **Total** | | | **90** | **265** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
-**Task berikutnya:** P1B-07a4
+**Sedang dikerjakan:** P1B-07a4a
+**Task berikutnya:** P1B-07a4b
 
 ---
 
@@ -179,7 +179,9 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-07a3a** Aset realistis PBR (3a/5, dipecah 2026-12-07 dari P1B-07a3) · tangga & undakan menapak: **bug dari user 2026-12-07**: (1) **keempat** tangga batu Lembang **melayang** (dekat jembatan, tebing jalan, dll.) (dipasang di tinggi medan titik tengahnya yang kini ada di lereng tebing mulus, bukan di kaki tebing) → tangga menapak tanah bawah & atas, dirakit ulang realistis (user: "kalo tangga bisa dibikin ga melayang ya pake tangga", jalan landai hanya kalau tangga mustahil; tangga bisa, jadi tetap tangga); (2) **undakan batu depan pintu** (Toko Bibit dll.) **ditembus** kaki pemain → undakan ikut tinggi pijakan (pemain naik ke atasnya) atau dibuat rata tanah; tes E2E tinggi pemain di tangga & undakan + snapshot · Ref: 10 · ✅ 2026-12-07 · tangga di dasar tanjakan + pondasi, undakan & teras jadi pijakan, rumput tak menembus
 - [x] **P1B-07a3b** Aset realistis PBR (3b/5) · batu & pot realistis (Poly Haven/ambientCG CC0 disederhanakan, kandidat di `.cache/kandidat`), LOD untuk batu besar · Ref: 42, 10 · ✅ 2026-12-07 · batu berlumut Poly Haven (meshopt 4–4,5%), pot tanah liat lathe + tanaman - [~] **P1B-07a3b** Aset realistis PBR (3b/5) · batu & pot realistis (Poly Haven/ambientCG CC0 disederhanakan, kandidat di `.cache/kandidat`), LOD untuk batu besar · Ref: 42, 10 · 🟡 2026-12-07 bunga realistis; Lembang ≤ 400 rb segitiga (CI 47723907557)
 - [x] **P1B-07a3c** Aset realistis PBR (3c/5) · pagar (kayu, bambu, tembok), lampu jalan PJU & tiang PLN khas Bandung rakitan sendiri bertekstur CC0, tangga batu bermaterial realistis, LOD untuk prop besar · Ref: 42, 10 · ✅ 2026-12-07 · PJU & tiang PLN berkabel rakitan sendiri, pagar kayu/bilah bambu/tembok, tangga andesit; tanpa LOD (≤ ±340 segitiga/prop) (CI 47771046508)
-- [ ] **P1B-07a4** Aset realistis PBR (4/5) · tumbuhan kecil realistis: rumput, bunga, alang-alang & teratai memakai tekstur foto CC0 (kartu/atlas) menggantikan geometri kode bergaya, tetap ikut angin, menyibak & kerapatan per tingkat · Ref: 42
+- [~] **P1B-07a4a** Aset realistis PBR (4a/5, dipecah 2026-12-07 dari P1B-07a4) · **rumput 3D dihapus** (Pemain A 2026-12-07: "rumput 3D malah kayak spam, cukup tanah yang warna hijau"; yang 3D hanya bunga, pohon, semak, tanaman, bambu, alang-alang, dll.): gerumbul rumput instanced & pipeline-nya dibuang, padang cukup tekstur tanah rumput yang sudah ada, teksturnya diperhalus (variasi skala besar supaya pola tidak tampak berulang dari jauh); angin & menyibak untuk bunga/alang-alang tetap · Ref: 42, 04 · 🟡 2026-12-07
+- [ ] **P1B-07a4b** Aset realistis PBR (4b/5) · bunga: kepala bunga **foto** (Poly Haven `flower_gazania` dll. CC0) diwarnai per palet `FLOWERS.colors`, tangkai & daun bertekstur foto; tetap ikut angin & menyibak · Ref: 42
+- [ ] **P1B-07a4c** Aset realistis PBR (4c/5) · alang-alang & teratai bertekstur foto CC0 (daun alang-alang, kepala alang-alang, daun & bunga teratai), tetap ikut angin/menyibak & kerapatan per tingkat; **kalau versi 3D bertekstur foto tetap tidak realistis, alang-alang 3D dihapus** (Pemain A 2026-12-07) · Ref: 42
 - [ ] **P1B-07a5** Aset realistis PBR (5/5) · bangunan & perabot interior bermaterial realistis (tekstur ambientCG, pintu/jendela/atap berdetail, model khas Bandung rakitan sendiri), semua aset tercatat di `CREDITS.md` · Ref: 42, 10
 - [ ] **P1B-07b** Semua papan sekaligus (masukan user 2026-11-27, dikerjakan berurutan): **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan"; **papan nama tempat** kayu kecil & rapi, **nama jalan** ala plang hijau Bandung di tiang, **papan toko beda-beda sesuai jenisnya** seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.); bukan lagi papan datar memanjang · Ref: 42, 10
 - [ ] **P1B-07d** Air realistis (ADR-039; dari user "grafik real nyata"): permukaan air memantulkan langit/HDRI & sekitar (refleksi ruang layar/planar sesuai tingkat kualitas), pembiasan & warna menurut kedalaman, buih tepi & arus tetap dari medan arus sekarang, riak & cipratan realistis; ringan di HP; snapshot ulang · Ref: 04 (ADR-039), 10
