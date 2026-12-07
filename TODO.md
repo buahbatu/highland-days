@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
-**Task berikutnya:** P1B-07a4b
+**Sedang dikerjakan:** P1B-07a4b
+**Task berikutnya:** P1B-07a4c
 
 ---
 
@@ -180,7 +180,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-07a3b** Aset realistis PBR (3b/5) · batu & pot realistis (Poly Haven/ambientCG CC0 disederhanakan, kandidat di `.cache/kandidat`), LOD untuk batu besar · Ref: 42, 10 · ✅ 2026-12-07 · batu berlumut Poly Haven (meshopt 4–4,5%), pot tanah liat lathe + tanaman - [~] **P1B-07a3b** Aset realistis PBR (3b/5) · batu & pot realistis (Poly Haven/ambientCG CC0 disederhanakan, kandidat di `.cache/kandidat`), LOD untuk batu besar · Ref: 42, 10 · 🟡 2026-12-07 bunga realistis; Lembang ≤ 400 rb segitiga (CI 47723907557)
 - [x] **P1B-07a3c** Aset realistis PBR (3c/5) · pagar (kayu, bambu, tembok), lampu jalan PJU & tiang PLN khas Bandung rakitan sendiri bertekstur CC0, tangga batu bermaterial realistis, LOD untuk prop besar · Ref: 42, 10 · ✅ 2026-12-07 · PJU & tiang PLN berkabel rakitan sendiri, pagar kayu/bilah bambu/tembok, tangga andesit; tanpa LOD (≤ ±340 segitiga/prop) (CI 47771046508)
 - [x] **P1B-07a4a** Aset realistis PBR (4a/5, dipecah 2026-12-07 dari P1B-07a4) · **rumput 3D dihapus** (Pemain A 2026-12-07: "rumput 3D malah kayak spam, cukup tanah yang warna hijau"; yang 3D hanya bunga, pohon, semak, tanaman, bambu, alang-alang, dll.): gerumbul rumput instanced & pipeline-nya dibuang, padang cukup tekstur tanah rumput yang sudah ada, teksturnya diperhalus (variasi skala besar supaya pola tidak tampak berulang dari jauh); angin & menyibak untuk bunga/alang-alang tetap · Ref: 42, 04 · ✅ 2026-12-07 · rumput 3D dihapus (ADR-041), tanah alami anti-berulang (salinan diputar + variasi warna besar), segitiga turun (CI 47799301882)
-- [ ] **P1B-07a4b** Aset realistis PBR (4b/5) · bunga: kepala bunga **foto** (Poly Haven `flower_gazania` dll. CC0) diwarnai per palet `FLOWERS.colors`, tangkai & daun bertekstur foto; tetap ikut angin & menyibak · Ref: 42
+- [~] **P1B-07a4b** Aset realistis PBR (4b/5) · bunga: kepala bunga **foto** (Poly Haven `flower_gazania` dll. CC0) diwarnai per palet `FLOWERS.colors`, tangkai & daun bertekstur foto; tetap ikut angin & menyibak · Ref: 42 · 🟡 2026-12-07
 - [ ] **P1B-07a4c** Aset realistis PBR (4c/5) · alang-alang & teratai bertekstur foto CC0 (daun alang-alang, kepala alang-alang, daun & bunga teratai), tetap ikut angin/menyibak & kerapatan per tingkat; **kalau versi 3D bertekstur foto tetap tidak realistis, alang-alang 3D dihapus** (Pemain A 2026-12-07) · Ref: 42
 - [ ] **P1B-07a5** Aset realistis PBR (5/5) · bangunan & perabot interior bermaterial realistis (tekstur ambientCG, pintu/jendela/atap berdetail, model khas Bandung rakitan sendiri), semua aset tercatat di `CREDITS.md` · Ref: 42, 10
 - [ ] **P1B-07b** Semua papan sekaligus (masukan user 2026-11-27, dikerjakan berurutan): **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan"; **papan nama tempat** kayu kecil & rapi, **nama jalan** ala plang hijau Bandung di tiang, **papan toko beda-beda sesuai jenisnya** seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.); bukan lagi papan datar memanjang · Ref: 42, 10
@@ -342,7 +342,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P10-09** Minigame Balok Braga + papan skor rumah · Ref: 20
 - [ ] **P10-09b** **Pemandian air hangat** (permintaan user 2026-11-26), terinspirasi pemandian air panas sekitar Tangkuban/Ciater: kolam berbatu beruap di lereng gunung, berendam memulihkan stamina & mengurangi capek, hangat sampai malam; berendam berdua menaikkan kedekatan (+ event malam berbintang); buka sepanjang tahun, paling ramai musim hujan · Ref: 10, 20
 - [ ] **P10-10** Minigame Catur/Congklak & Tebak Gambar (versus pasangan) · Ref: 20
-- [ ] **P10-11** Serangga & forage · Ref: 20
+- [ ] **P10-11** Serangga & forage (masukan Pemain A 2026-12-07: **bunga 3D di padang bisa dipetik** → masuk tas, hilang dari tanah, tumbuh lagi beberapa hari kemudian; disinkron untuk Pemain B) · Ref: 20
 
 **Kriteria selesai P10:** banyak hal untuk dilakukan selain bertani. 🎉 **Rilis v0.7**
 
