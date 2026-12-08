@@ -60,7 +60,7 @@ Inventory (grid + tas), Lemari, Toko (beli/jual + preview), Crafting, Masak, Kot
 ### Layar judul & logo (P1-15)
 - **Logo** `src/ui/title/GameLogo.tsx`: desain original (bukan tiruan logo game lain) bernuansa game bertani jadul: "Buahbatu" huruf gemuk melengkung (isi gradasi krim→kuning→oranye, garis tepi kayu tebal, efek 3D, kilau putih), papan kayu **"STORY"** bergantung dua tali, hiasan sprite pixel (stroberi + daun, bunga, kilau berkedip, kupu-kupu terbang) dari `src/ui/title/sprites.ts`. Dibuat HTML/CSS + SVG sehingga tajam di semua ukuran & teksnya dari i18n (`title.logoTop`, `title.logoBottom`).
 - **Animasi**: logo jatuh & memantul saat muncul, lalu bergoyang pelan; huruf bergelombang bergantian; papan berayun. Semua mati otomatis bila `prefers-reduced-motion`.
-- **Adegan 3D**: karakter A & Pemain B (model 3D asli, animasi idle) berdiri berhadapan di depan rumah.
+- **Adegan 3D**: dua karakter pemain (model 3D asli, animasi idle) berdiri berhadapan di depan rumah.
 - **Mulai**: "Tekan tombol apa saja" (desktop) / "Ketuk layar untuk mulai" (HP) berkedip; tombol/ketukan pertama masuk ke Buahbatu (`TITLE_START`). Sementara, sampai menu login/household di P5-04.
 
 ### Layar transisi area (P1-09b)

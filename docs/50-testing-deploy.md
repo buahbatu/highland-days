@@ -156,7 +156,7 @@ AI menjalankan semua tes di atas, tapi beberapa hal tetap butuh manusia (cukup *
 - **Rasa main**: seru atau tidak, terlalu lambat atau terlalu cepat, lucu atau garing
 - **HP asli**: performa & kenyamanan sentuh di HP kalian (emulator tidak 100% sama)
 - **Jaringan seluler asli**: voice chat lewat TURN di jaringan operator
-- **Konten personal**: apakah kenangan & dialog terasa pas buat Pemain B
+- **Konten cerita**: apakah dialog & quest fiksi terasa pas & tidak menyinggung
 
 Feedback dari playtest diberikan ke AI pakai prompt #5 (bug) atau #8 (ubah desain).
 

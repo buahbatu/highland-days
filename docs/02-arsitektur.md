@@ -69,7 +69,6 @@ highland-days/
 │  │  ├─ outfits.json  furniture.json  vehicles.json  properties.json
 │  │  ├─ shops.json  careers.json  npcs/  dialogs/  quests/  cutscenes/
 │  │  ├─ festivals.json  random-events.json  achievements.json
-│  │  ├─ personal/             # GITIGNORE, lihat 43-konten-personal.md
 │  │  └─ index.ts              # load + validasi semua konten
 │  └─ utils/
 ├─ api/                        # Vercel functions (keepalive, turn-credentials)

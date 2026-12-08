@@ -9,7 +9,7 @@
 ## 2. Pemeran Awal (placeholder, nama bisa diganti)
 | ID | Nama | Peran | Area |
 |---|---|---|---|
-| `npc_kang_asep` | Kang Asep | Petani senior, mentor, toko bibit | Lembang |
+| `npc_kang_asep` | Kang Asep | Petani senior, mentor; toko **alat tani, pupuk & pakan** (bibit pindah ke Revy, keputusan user 2026-12-08) | Lembang |
 | `npc_bu_euis` | Bu Euis | Ibu kos, warung, babysitter | Dago |
 | `npc_teh_rina` | Teh Rina | Manajer kafe Braga (bos karier Kuliner) | Braga |
 | `npc_pak_dadang` | Pak Dadang | Bankir | Braga |
@@ -27,6 +27,8 @@
 | `npc_ujang_kecil` | Ujang | Anak kecil, teman main anak kalian | Alun-alun |
 | `npc_teh_nisa` | Teh Nisa | Pelatih angklung | Saung Udjo |
 | `npc_kucing_oren` | Si Oren | Kucing liar yang bisa diadopsi | Berpindah |
+| `npc_revy` | Revy | Perempuan pemilik **toko bunga & bibit tanaman** (permintaan user, 2026-12-08), terkenal dengan **Sonnenblume** (bunga matahari) jualannya; anak Mami Revy | Pusat di Lembang (dekat kebun bunga), cabang di Buahbatu & Ciwidey (secukupnya, tidak di tiap kawasan) |
+| `npc_mami_revy` | Mami Revy | Ibu Revy, pemilik toko **Revy Komputer**: jual & upgrade HP/laptop + aksesori/casing, servis HP rusak, bos karier IT (teknisi paruh waktu → teknisi → programmer → jasa sendiri), pojok game untuk main bareng 2–4 pemain, cetak foto & kursus komputer (keputusan user 2026-12-08) | Kota (lokasi menyusul, mis. Dago) |
 | `npc_mamah_pemain` | Mamah Pemain B | Ibu Pemain B; kasih tugas rumah, resep keluarga, restu | Buahbatu ⭐ |
 | `npc_papah_pemain` | Papah Pemain B | Ayah Pemain B; "ujian" calon menantu yang lucu, restu | Buahbatu ⭐ |
 | `npc_sepupu` | Sepupu | Sepupu Pemain B (permintaan user, 2026-11-24); peran, sifat & jadwal menyusul | Buahbatu ⭐ |

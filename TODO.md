@@ -205,7 +205,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
 - [~] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · 🟡 mulai 2026-12-08
-- [ ] **P1C-02** Hapus konten pribadi dari game & repo: `src/content/personal/`, nama lengkap di manifest & teks UI, area/teks yang memakai nama asli diganti fiksi; tes & snapshot disesuaikan · Ref: 43
+- [~] **P1C-02** Hapus konten pribadi dari game & repo: `src/content/personal/`, nama lengkap di manifest & teks UI, area/teks yang memakai nama asli diganti fiksi; tes & snapshot disesuaikan · Ref: 43 · 🟡 mulai 2026-12-08
 - [ ] **P1C-03** Bersihkan **riwayat git** dari data pribadi (folder personal & nama lengkap di semua commit, persetujuan user 2026-12-08) + force-push semua branch + hapus deploy Vercel lama + panduan sinkron perangkat lain · Ref: 51
 - [ ] **P1C-04** Rombak dokumen teknis online: `02` (arsitektur), `11` (jam bersama), `30` (dunia bersama), `31` (voice bebas), `32` (akun publik & data) + **riset server dunia** (teknologi, kapasitas per server, biaya bulanan, anti-curang, interest management) → ADR · Ref: 02, 30, 31, 32
 - [ ] **P1C-05** Rombak dokumen isi: `16` (romansa antar pemain), `18` (NPC & keluarga fiksi), `19` (cerita fiksi, bab "kenalan" antar pemain), `14` (rumah per kawasan, kavling), `15` (buat karakter ala The Sims) · Ref: 14, 15, 16, 18, 19
@@ -252,7 +252,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P4-01** Dompet + log transaksi + test · Ref: 13
 - [ ] **P4-02** Sistem toko generik data-driven (jam buka, stok musiman, beli/jual) · Ref: 13
 - [ ] **P4-03** UI toko (beli/jual, jumlah, konfirmasi) · Ref: 13, 40
-- [ ] **P4-04** Toko bibit Kang Asep + warung Bu Euis · Ref: 13
+- [ ] **P4-04** Toko bibit & bunga **Revy** (pusat Lembang, cabang Buahbatu & Ciwidey; terkenal dengan Sonnenblume) + toko alat tani, pupuk & pakan **Kang Asep** + warung Bu Euis (keputusan user 2026-12-08) · Ref: 13, 18
 - [ ] **P4-05** Harga dinamis (musim, saturasi, permintaan harian) + test · Ref: 13
 - [ ] **P4-06** Sistem karier generik (level, shift, performa, promosi, time-skip) + test · Ref: 13
 - [ ] **P4-07** Karier Kuliner level 1–3 + minigame Racik Kopi · Ref: 13, 20
@@ -331,7 +331,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ## P8 · HP, NPC, Dialog & Quest
 > 📣 **Sebelum P8-03 dimulai, kabari user** (permintaan user, 2026-11-24) & minta data NPC dari keluarga/teman asli, mulai dari **Sepupu** (sepupu Pemain B) serta Mamah & Papah Pemain B: sifat & cara bicara, panggilan ke Pemain B & pasangannya, kegiatan/pekerjaan sehari-hari, tempat tinggal, ulang tahun, hadiah yang disukai & tidak disukai, ciri penampilan untuk sprite, cerita/kenangan bareng. Data asli masuk `src/content/personal/` (tidak di-commit, `docs/43`).
 
-- [ ] **P8-01** Kerangka HP (app launcher, navigasi, wallpaper) · Ref: 40
+- [ ] **P8-01** Kerangka HP (app launcher, navigasi, wallpaper) · Ref: 40 · siapkan **tingkat HP** (beli/upgrade di Revy Komputer membuka kamera lebih jernih, album lebih besar, video call; casing & aksesori) dan laptop di rumah (kerja dari rumah, jual hasil panen online), masukan user 2026-12-08
 - [ ] **P8-02** App Quest, Kalender, Cuaca, Peta (dasar) · Ref: 40
 - [ ] **P8-03** Data NPC + spawn + potret · Ref: 18
 - [ ] **P8-04** Pathfinding EasyStar + jadwal harian & override · Ref: 18
@@ -340,7 +340,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P8-07** Quest engine (objectives via event, rewards, state machine) + test · Ref: 19
 - [ ] **P8-08** Quest harian + papan warga Alun-alun · Ref: 19
 - [ ] **P8-09** Cutscene engine (script JSON, sinkron host); **keputusan user 2026-11-25: cutscene TIDAK bisa di-skip** saat bermain (input dikunci, letterbox), termasuk **intro pembuka** & adegan **walkthrough** di momen pertama penting (bertani, ke kota, dll.); tonton ulang dari Album boleh ditutup kapan saja → perbarui docs/19 §4 (aturan skip lama) + ADR · Ref: 19
-- [ ] **P8-10** 10 NPC pertama dengan jadwal & dialog (termasuk keluarga fiksi di Buahbatu) · Ref: 18 · termasuk **nelayan Pantai** (rumah + toko pancing: alat pancing, umpan) & **penjual pancing di dekat sungai besar/curug** (masukan user 2026-12-08, docs/18)
+- [ ] **P8-10** 10 NPC pertama dengan jadwal & dialog (termasuk keluarga fiksi di Buahbatu) · Ref: 18 · termasuk **nelayan Pantai** (rumah + toko pancing: alat pancing, umpan) & **penjual pancing di dekat sungai besar/curug** (masukan user 2026-12-08, docs/18) · **Revy** (toko bunga & bibit, terkenal dengan Sonnenblume) & ibunya **Mami Revy** (toko Revy Komputer), masukan user 2026-12-08, docs/18
 - [-] **P8-11** Isi kuesioner personal + `personal/` + fallback `personal.example` · Ref: 43 · ❌ dibatalkan 2026-12-08: tanpa konten pribadi (ADR-043)
 - [ ] **P8-12** Bab 1 "Pendatang Baru" · Ref: 19
 - [ ] **P8-13** Bab 2 "Kenalan" (fiksi, ADR-043): quest sosial yang mengajak pemain baru menyapa & melakukan kegiatan bareng pemain lain (mancing, panen, ngopi) · Ref: 19
@@ -372,14 +372,14 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P10-01** Mancing: minigame + `fish.json` (≥ 30) + test seleksi ikan; ikan bisa **dijual, dimasak, dihadiahkan ke pasangan, atau diberi ke kucing** (masukan user 2026-11-25) · Ref: 20
 - [ ] **P10-02** Masak: dapur, resep Sunda (≥ 20 awal), buff, masak berdua; bahan dari **hasil panen sayur, buah & hewani** (telur, susu, ikan); **buku resep** (resep terbuka dari NPC/TV/coba-coba, tercatat di buku); ambil bahan langsung dari kulkas (permintaan user: selayaknya kehidupan nyata) · Ref: 20
 - [ ] **P10-03** Crafting lengkap (kategori, resep terbuka via skill) · Ref: 20
-- [ ] **P10-04** Mode foto (pose, filter, bingkai) + simpan album + sinkron Storage · Ref: 20
+- [ ] **P10-04** Mode foto (pose, filter, bingkai) + simpan album + sinkron Storage + **cetak foto** di Revy Komputer jadi pajangan rumah/album (masukan user 2026-12-08) · Ref: 20
 - [ ] **P10-05** Ensiklopedia koleksi · Ref: 21
 - [ ] **P10-06** Gua Tangkuban lantai 1–10 (template, bijih, puzzle, lentera) · Ref: 20
 - [ ] **P10-07** Museum Geologi (donasi + hadiah) · Ref: 20
 - [ ] **P10-08** Upgrade alat di pandai besi · Ref: 12
 - [ ] **P10-09** Minigame Balok Braga + papan skor rumah · Ref: 20
 - [ ] **P10-09b** **Pemandian air hangat** (permintaan user 2026-11-26), terinspirasi pemandian air panas sekitar Tangkuban/Ciater: kolam berbatu beruap di lereng gunung, berendam memulihkan stamina & mengurangi capek, hangat sampai malam; berendam berdua menaikkan kedekatan (+ event malam berbintang); buka sepanjang tahun, paling ramai musim hujan · Ref: 10, 20
-- [ ] **P10-10** Minigame Catur/Congklak & Tebak Gambar (versus pasangan) · Ref: 20
+- [ ] **P10-10** Minigame Catur/Congklak & Tebak Gambar (versus pasangan) + **pojok game Revy Komputer** (arcade/balapan 2–4 pemain, tempat kencan & nongkrong; masukan user 2026-12-08) · Ref: 20
 - [ ] **P10-11** Serangga & forage (masukan Pemain A 2026-12-07: **bunga 3D di padang bisa dipetik** → masuk tas, hilang dari tanah, tumbuh lagi beberapa hari kemudian; terlihat sama oleh semua pemain) · Ref: 20
 
 **Kriteria selesai P10:** banyak hal untuk dilakukan selain bertani. 🎉 **Rilis v0.7**
@@ -410,7 +410,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P12-07** Bonceng pasangan (ajak/terima, sinkron, poin Romansa) · Ref: 14, 16
 - [ ] **P12-08** App Ojek + App Peta lengkap · Ref: 14, 40
 - [ ] **P12-09** Kustom kendaraan (warna, stiker, helm) · Ref: 14
-- [ ] **P12-10** Karier tambahan: Kreatif & Pariwisata · Ref: 13
+- [ ] **P12-10** Karier tambahan: Kreatif & Pariwisata + **karier IT di Revy Komputer** (bos Mami Revy: teknisi paruh waktu dengan minigame rakit PC/servis HP → teknisi → programmer → buka jasa sendiri; kursus komputer menaikkan skill; servis HP pemain yang rusak, mis. kecebur saat mancing; masukan user 2026-12-08) · Ref: 13, 18
 
 **Kriteria selesai P12:** keliling Bandung (sampai Buahbatu) pakai motor sambil bonceng pasangan. 🎉 **Rilis v0.9**
 
