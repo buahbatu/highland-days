@@ -178,6 +178,8 @@ User bekerja **bergantian** di laptop (saat di luar) dan PC (saat di rumah), **t
 | Memori Claude (`~/.claude/projects/<folder>/memory`) | repo **private** `buahbatu/highland-days-memori` | awal sesi, saat simpan, dan **tiap file memori ditulis** (hook `PostToolUse` Write/Edit) |
 | `.env.local` | repo **private** `buahbatu/highland-days-rahasia` (salinan di `~/.highland-days/rahasia/env.local`) | awal sesi & saat simpan |
 
+Riwayat repo game ditulis ulang bersih pada 2026-12-09 (P1C-03, ADR-043). Salinan lama yang belum dibersihkan hanya ada di arsip privat `highland-days-lama`, `highland-days-lama-memori`, `highland-days-lama-rahasia` (dihapus setelah token punya scope `delete_repo`) dan cadangan lokal `~/.highland-days/backup/`. Klon lama dari sebelum tanggal itu tidak boleh di-push lagi: hapus lalu `git clone` ulang.
+
 Aturan `npm run sync` (`scripts/sync.ts`, logika murni `scripts/lib/sync.ts`):
 - Tidak pernah menimpa: ada perubahan lokal belum di-commit, atau lokal & GitHub sama-sama maju → hanya melapor.
 - Bersih & tertinggal → fast-forward. Branch fitur yang sudah masuk `main` → kembali ke `main` terbaru. Di `main` dan ada **satu** branch kerja belum selesai di GitHub (mis. disimpan dari perangkat lain) → pindah ke branch itu; lebih dari satu → lapor.
