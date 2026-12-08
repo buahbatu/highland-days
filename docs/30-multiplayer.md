@@ -98,7 +98,7 @@ Klien: ack ok → prediksi dikonfirmasi; ditolak → rollback + toast alasan
 ## 12. Server Baru & Operasi
 - Daftar server di tabel `world_servers` (`id`, `name`, `region`, `url`, `capacity`, `online`, `status`, `heartbeat_at`). Server memperbarui `online` & `heartbeat_at` tiap 15 detik.
 - Menambah server: `npm run ops:server -- add` (membuat Fly Machine + baris `world_servers`). Tidak ada autoscaling sampai uji beban (P6-11) menunjukkan perlu.
-- Pemain bisa pindah server dari menu (karakter & rumahnya ikut; kavling rumah tersedia di semua server, `14`).
+- Pemain bisa pindah server dari menu: karakter, isi & dekor rumahnya ikut, kavlingnya dicarikan di kawasan yang sama di server tujuan (`14` §1).
 - Pemantauan: health check Fly, log terstruktur, jumlah pemain & tick time rata-rata ditampilkan di backoffice (P6B-05).
 
 ## 13. Checklist Uji (E2E multi-pemain, P6-10)

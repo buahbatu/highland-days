@@ -4,7 +4,7 @@
 - Warga punya **jadwal**, **kesukaan**, **ulang tahun**, dan **cerita pribadi** (heart events).
 - **Tidak bisa dipacari** (romansa hanya antar pemain). NPC adalah teman, keluarga, dan komunitas.
 - Dialog memakai bahasa Indonesia santai dengan logat Sunda ("Punten", "Mangga", "Euy", "Atuh").
-- **Slot teman asli**: beberapa NPC bisa dibuat berdasarkan teman/keluarga asli kalian (`43`).
+- **Semua NPC fiksi** (ADR-043): tidak ada NPC yang meniru orang sungguhan, tidak ada keluarga pemain. NPC sama untuk semua pemain di satu server (jadwal & posisi dijalankan server, P6-05), tetapi **pertemanan dengan NPC dihitung per pemain**.
 
 ## 2. Pemeran Awal (placeholder, nama bisa diganti)
 | ID | Nama | Peran | Area |
@@ -24,24 +24,21 @@
 | `npc_mang_engkos` | Mang Engkos | Tukang bangunan | Lembang |
 | `npc_dokter_sari` | dr. Sari | Klinik (event kehamilan, cek anak) | Alun-alun |
 | `npc_bu_guru_nining` | Bu Nining | Guru TK/SD | Sekolah |
-| `npc_ujang_kecil` | Ujang | Anak kecil, teman main anak kalian | Alun-alun |
+| `npc_ujang_kecil` | Ujang | Anak kecil, teman main anak para pemain | Alun-alun |
 | `npc_teh_nisa` | Teh Nisa | Pelatih angklung | Saung Udjo |
 | `npc_kucing_oren` | Si Oren | Kucing liar yang bisa diadopsi | Berpindah |
 | `npc_revy` | Revy | Perempuan pemilik **toko bunga & bibit tanaman** (permintaan user, 2026-12-08), terkenal dengan **Sonnenblume** (bunga matahari) jualannya; anak Mami Revy | Pusat di Lembang (dekat kebun bunga), cabang di Buahbatu & Ciwidey (secukupnya, tidak di tiap kawasan) |
 | `npc_mami_revy` | Mami Revy | Ibu Revy, pemilik toko **Revy Komputer**: jual & upgrade HP/laptop + aksesori/casing, servis HP rusak, bos karier IT (teknisi paruh waktu → teknisi → programmer → jasa sendiri), pojok game untuk main bareng 2–4 pemain, cetak foto & kursus komputer (keputusan user 2026-12-08) | Kota (lokasi menyusul, mis. Dago) |
-| `npc_mamah_pemain` | Mamah Pemain B | Ibu Pemain B; kasih tugas rumah, resep keluarga, restu | Buahbatu ⭐ |
-| `npc_papah_pemain` | Papah Pemain B | Ayah Pemain B; "ujian" calon menantu yang lucu, restu | Buahbatu ⭐ |
-| `npc_sepupu` | Sepupu | Sepupu Pemain B (permintaan user, 2026-11-24); peran, sifat & jadwal menyusul | Buahbatu ⭐ |
-| `npc_family_*` | (keluarga asli) | Saudara/keluarga Pemain B (opsional) | Buahbatu ⭐ |
-| `npc_friend_*` | (teman asli) | Teman kalian | Sesuai isi |
+| `npc_bu_rt` | Bu RT | Istri Pak RT, penggerak arisan & PKK, pemberi quest warga baru | Buahbatu |
+| `npc_aki_harja` | Aki Harja | Kakek penjual bandrek & bajigur, pendongeng kawasan | Buahbatu |
+| `npc_neng_sinta` | Neng Sinta | Mahasiswi, pegawai paruh waktu toko Revy, teman nongkrong | Dago |
 
-> Nama, sifat, dan kebiasaan keluarga Pemain B diisi dari kuesioner (`43`). Mintalah persetujuan Pemain B sebelum memasukkan keluarganya.
-> Orang tua Pemain B ditampilkan **sesuai data personal** (boleh tinggal di rumah berbeda, ADR-028); keduanya tetap hangat & hadir, restu datang dari keduanya.
-> Orang tua Pemain B punya **meter "Restu"** khusus (0–10 hati) untuk Pemain A, naik lewat main ke rumah, bawa oleh-oleh, bantu tugas rumah, dan ngobrol. Restu ≥ 6 hati jadi syarat lamaran (`16`).
+### Keluarga Fiksi Warga
+Beberapa NPC punya **keluarga fiksi** supaya kawasan terasa hidup & ada bahan heart event: Revy & Mami Revy (toko bunga & komputer), Pak RT & Bu RT (Buahbatu), Mang Ujang & Ujang kecil (bapak & anak), Teh Rina & adiknya Neng Sinta. Keluarga NPC **bukan** keluarga pemain: pemain tidak punya orang tua/saudara NPC, dan tidak ada meter "restu" (lamaran cukup antar dua pemain, `16` §4). Nama & sifat bisa disesuaikan saat P8.
 
 **Prinsip (masukan user 2026-12-08)**: NPC & toko harus **lengkap** supaya banyak kegiatan; setiap kawasan punya warga & toko sesuai fungsinya, jangan dipangkas demi rilis cepat.
 
-Target rilis (v1.0, ADR-027): **±25 NPC** hidup penuh (jadwal, dialog, heart event, hadiah, ulang tahun). Cadangan bila terpaksa rilis lebih awal: minimal **15 NPC** + peta sudah luas. Usulan tambahan (2026-11-25): **peternak sapi perah** (Lembang) & **pemancing + toko alat pancing** (situ). **Masukan user 2026-12-08**: pemancing itu jadi **nelayan di Pantai** yang tinggal di rumah di pantai dan menjual **alat pancing, umpan, dll.** di tokonya (nama sementara usulan: Mang Ujang, menunggu persetujuan Pemain A). Selain itu ada **penjual pancing kedua di dekat sungai besar / curug** (lapak kecil di tepi sungai: alat pancing & umpan air tawar; masukan user 2026-12-08). Potret: pixel art 64×64, 5 ekspresi (biasa, senang, sedih, kaget, marah). Slot teman asli: data dikumpulkan user, diminta sebelum P8.
+Target rilis (v1.0, ADR-027): **±25 NPC** hidup penuh (jadwal, dialog, heart event, hadiah, ulang tahun). Cadangan bila terpaksa rilis lebih awal: minimal **15 NPC** + peta sudah luas. Usulan tambahan (2026-11-25): **peternak sapi perah** (Lembang) & **pemancing + toko alat pancing** (situ). **Masukan user 2026-12-08**: pemancing itu jadi **nelayan di Pantai** yang tinggal di rumah di pantai dan menjual **alat pancing, umpan, dll.** di tokonya (nama sementara usulan: Mang Ujang, menunggu persetujuan user). Selain itu ada **penjual pancing kedua di dekat sungai besar / curug** (lapak kecil di tepi sungai: alat pancing & umpan air tawar; masukan user 2026-12-08). Potret: pixel art 64×64, 5 ekspresi (biasa, senang, sedih, kaget, marah).
 
 ## 3. Jadwal
 Jadwal per hari dalam seminggu, bisa di-override oleh musim, cuaca, dan festival.
@@ -62,7 +59,8 @@ Jadwal per hari dalam seminggu, bisa di-override oleh musim, cuaca, dan festival
 }
 ```
 - Pergerakan memakai **EasyStar** (A*) di grid collision area.
-- NPC di area yang tidak aktif hanya diperbarui posisi logisnya (tanpa render).
+- NPC dijalankan **server dunia**: semua pemain di satu server melihat NPC yang sama di tempat yang sama. NPC di chunk yang tidak dilihat siapa pun hanya diperbarui posisi logisnya.
+- Kalau banyak pemain mengajak ngobrol NPC yang sama, dialog berjalan di layar masing-masing (NPC berhenti & menghadap pemain terdekat).
 
 ## 4. Pertemanan NPC
 - 0–10 hati (100 poin per hati).
@@ -89,10 +87,10 @@ Jadwal per hari dalam seminggu, bisa di-override oleh musim, cuaca, dan festival
 }
 ```
 - **Status (P1-08):** skema zod `src/systems/dialog/schema.ts` (baris `speaker`/`portrait`/`text`, pilihan maks. 4 di baris terakhir dengan `next`/`effects`, id unik, `next` wajib menunjuk dialog yang ada — dites), alur & variabel `{player}` sudah jalan; contoh nyata `dialogs/papan.json` (papan Kebun Warga Lembang, aksi `board:<id>` → dialog `board_<id>`). Kondisi, prioritas, cooldown & efek ke NPC menyusul di P8.
-- Kondisi yang didukung: musim, hari, cuaca, jam, hati, tahap hubungan pemain, flag quest, area, item di inventory, siapa yang online.
-- Variabel di teks: `{player}`, `{partner}`, `{season}`, `{npc}`.
+- Kondisi yang didukung: musim, hari, cuaca, jam, hati, tahap hubungan pemain (dengan pasangannya), flag quest, area, item di inventory, pasangan/teman sedang di dekat.
+- Variabel di teks: `{player}` (nama karakter), `{partner}` (nama pasangan pemain, kalau ada), `{season}`, `{npc}`. Nama pemain di teks NPC selalu nama karakter, tidak pernah data akun.
 - Prioritas: dialog event > quest > kondisi spesifik > umum. Dialog yang sudah tampil diberi cooldown.
-- Saat berdua online, NPC bisa **menyapa kalian sebagai pasangan** ("Wah, pasangan serasi lewat!") sesuai tahap hubungan.
+- Saat pemain berjalan bersama pasangannya, NPC bisa **menyapa mereka sebagai pasangan** ("Wah, pasangan serasi lewat!") sesuai tahap hubungan.
 
 ## 6. Ulang Tahun NPC
-Ditampilkan di kalender (app Kalender). Hadiah di hari ultah → poin ×3. Teman dekat (8+ hati) mengundang kalian ke pesta kecil.
+Ditampilkan di kalender (app Kalender). Hadiah di hari ultah → poin ×3. Pemain yang sudah dekat (8+ hati) diundang ke pesta kecil, bersama pemain lain di server yang juga dekat dengan NPC itu.

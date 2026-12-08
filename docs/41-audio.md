@@ -11,7 +11,6 @@
 | Per musim | Instrumen berbeda | Semi: flute; Panas: ukulele; Gugur: gitar; Dingin: piano + lonceng |
 | Festival | Ceria, khas | Angklung/kendang untuk Seren Taun |
 | Momen romantis | Lembut | Untuk cutscene tahap hubungan |
-| **Lagu kalian** | Personal | Diputar di cutscene/kenangan tertentu (`43`) |
 
 - Crossfade 1–2 detik saat pindah area/jam.
 - Musik berhenti saat hujan deras di luar ruangan (diganti ambience) supaya terasa *cozy*.
@@ -30,7 +29,7 @@ Lainnya: masak, mancing (lempar, gigitan, tarik), kamera, kembang api, lonceng f
 ## 5. Sumber & Lisensi
 - Utamakan **CC0** (Freesound CC0, OpenGameArt CC0, Kenney audio).
 - CC-BY boleh, kredit wajib dicatat di `CREDITS.md`.
-- **Lagu komersial** (lagu kalian) hanya untuk build privat. Jangan dipublikasikan.
+- **Lagu komersial** tidak dipakai sama sekali (game publik, ADR-043).
 
 ## 6. Teknis
 - Format: **OGG** + fallback **M4A** (Safari).

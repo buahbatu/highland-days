@@ -15,8 +15,8 @@ Bandung versi 2.5D low-poly (ala Back to Nature) yang hangat dan sedikit "fantas
 | ID | Area | Fungsi utama | Isi penting |
 |---|---|---|---|
 | `lembang` | **Lembang** | Pertanian & peternakan | Kebun Warga (plot sewa), peternakan sapi perah, toko bibit, rumah Kang Asep (mentor) |
-| `dago` | **Dago** | Hunian & kencan | Kos Pemain A, kafe bukit (city light malam), Tahura (hutan, mancing sungai, serangga) |
-| `buahbatu` | **Buahbatu** ⭐ | Kampung halaman Pemain B (Pemain B) | Rumah keluarga Pemain B (start Pemain B), deretan jajanan & kafe Jl. Buahbatu, taman kompleks, warung langganan, tempat-tempat masa kecil Pemain B (`43`) |
+| `dago` | **Dago** | Hunian & kencan | Deretan kos & rumah pemain, kafe bukit (city light malam), Tahura (hutan, mancing sungai, serangga) |
+| `buahbatu` | **Buahbatu** | Hunian & kuliner | Kompleks perumahan pemain, deretan jajanan & kafe Jl. Buahbatu, taman kompleks, warung, rumah Pak RT |
 | `cihampelas` | **Cihampelas** | Belanja baju | Deretan toko jeans/outlet, jalan layang (skywalk) |
 | `braga` | **Braga** | Pusat kota & kerja | Kafe tempat kerja barista, galeri, toko perhiasan (cincin), toko furnitur, bank |
 | `gedung_sate` | **Gedung Sate & Gasibu** | Balai kota & festival | Lapangan festival, kantor kelurahan, Museum Geologi (donasi), pasar minggu Gasibu |
@@ -34,7 +34,6 @@ Bandung versi 2.5D low-poly (ala Back to Nature) yang hangat dan sedikit "fantas
 | `kampus` | Kawasan Kampus | Karier pendidikan, perpustakaan | Tahun 1 Gugur |
 | `sekolah` | Sekolah (TK/SD) | Sekolah anak | Saat punya anak |
 | `bulan_madu` | Pantai (one-off) | Bulan madu | Setelah menikah |
-| `personal_*` | **Tempat asli kalian** | Kenangan | Lihat `43-konten-personal.md` |
 
 ## 3. Peta Hubungan Area
 ```
@@ -46,17 +45,15 @@ Bandung versi 2.5D low-poly (ala Back to Nature) yang hangat dan sedikit "fantas
                                      │
        [pasar_baru]──[alun_alun]──[braga]──[gedung_sate]
                           │                     │
-                    (halte angkot pusat)   [buahbatu] ⭐
+                    (halte angkot pusat)   [buahbatu]
 ```
 
-### ⭐ Buahbatu: area spesial
-Buahbatu adalah **area paling personal** di game, karena judul game diambil dari sini.
-- **Rumah keluarga Pemain B**: tempat start Pemain B. Kamarnya bisa didekor, dan orang tua Pemain B muncul sebagai NPC (`18`).
-- **Jajanan & kafe Jl. Buahbatu**: lokasi kencan kuliner (alternatif Alun-alun) dan quest "cobain semua jajanan langganan Pemain B".
-- **Tempat masa kecil Pemain B**: sekolah, taman, dan warung langganan diisi dari kuesioner (`43`). Tiap tempat menyimpan kenangan rahasia.
-- **Event "Main ke Rumah"** (tahap PDKT/Pacaran): Pemain A pertama kali berkunjung ke rumah Pemain B dan ketemu orang tuanya.
-- **Event "Minta Restu"** (syarat lamaran, `16` & `19`): ngobrol serius dengan orang tua Pemain B di Buahbatu.
-- Detail bangunan & jalan mengikuti suasana asli Buahbatu sebisa mungkin. Pakai foto referensi dari Pemain B.
+### Kawasan Hunian Pemain (ADR-043)
+Saat membuat karakter, pemain memilih **asal kawasan** (mis. Buahbatu, Dago, Lembang) dan mendapat rumah awal di sana (`14` §1).
+- Setiap kawasan hunian punya **kompleks rumah pemain**: deretan kavling rumah sungguhan yang terlihat semua orang dari luar, dengan jalan, taman, warung & tetangga NPC.
+- Jumlah kavling per kawasan cukup untuk kapasitas server (±200 pemain, ADR-044) ditambah cadangan; kavling ladang terpisah di Lembang & pinggir kota.
+- **Buahbatu**: kawasan hunian & kuliner (jajanan & kafe Jl. Buahbatu jadi lokasi kencan kuliner, alternatif Alun-alun), dikelola Pak RT & Bu RT.
+- Tidak ada area milik pemain tertentu dan tidak ada tempat dari kisah orang sungguhan; detail bangunan mengikuti suasana umum kawasan Bandung (ADR-023 untuk nama tempat).
 - Jalan kaki antar area yang bersebelahan.
 - **Angkot** dari halte untuk fast travel berbayar (lihat `14-properti-kendaraan.md`).
 - Kendaraan pribadi mempercepat gerak di jalan raya.
@@ -64,13 +61,12 @@ Buahbatu adalah **area paling personal** di game, karena judul game diambil dari
 ## 4. Interior
 | Interior | Area |
 |---|---|
-| Kamar kos A | Dago |
-| Rumah keluarga Pemain B (kamar B, ruang tamu, dapur) | Buahbatu |
+| Rumah pemain (interior per pemilik, `14`) | Semua kawasan hunian |
 | Rumah Kang Asep, kandang, toko bibit | Lembang |
 | Kafe Braga, bank, toko furnitur, toko perhiasan, galeri | Braga |
 | Toko baju (3 toko) | Cihampelas |
 | Museum Geologi, kantor kelurahan | Gedung Sate |
-| Kontrakan → rumah → rumah impian | Bisa dibeli/dibangun di Lembang/Dago (lihat `14`) |
+| Rumah lebih besar → rumah impian | Pindah kavling atau bangun di tanah sendiri (lihat `14`) |
 | Gua lantai 1–20 | Tangkuban |
 
 ## 5. Landmark yang Digambar Custom
@@ -155,7 +151,7 @@ Peta digambar di **Tiled** sebagai denah 2D, lalu dibangun jadi dunia 3D low-pol
 - **Bebas masuk air: ngarung + berenang (P1B-06c, permintaan user)**: air **dalam tidak lagi menghalangi**; pemain bisa ke mana saja di kolam & sungai, sampai ke tengah. Dangkal = ngarung seperti di atas (gerak × `PLAYER.wadeFactor`); dalam (penentu dangkal/dalam sama seperti di atas, di luar jembatan) = **berenang** otomatis: bergerak → pose `swim` (badan dimiringkan `SWIM.pitch` di pinggul, pinggul `SWIM.lie` di bawah permukaan, kaki menjulur di air, kepala & bahu muncul), diam → `tread` (mengapung tegak sebatas bahu, `SWIM.tread`, tidak menembus dasar); gerak × `PLAYER.swimFactor`; tidak bisa melompat; riak & basah seperti ngarung; tanpa tenggelam atau hukuman. Pijakan di air dalam peta vektor diratakan ke `permukaan − WATER.deep` (`walkLevel`) sehingga dasar alur yang curam tidak menahan; air terjun & tebing tetap menahan karena beda tingginya melebihi langkah maksimum. Animasi renang sementara memakai klip jalan/diam model sekarang (final ikut karakter baru P1B-08). Logika murni `swimPose()`/`bodyHeight()` (`src/entities/player/logic.ts`).
 - **Pemain tetap terlihat (P1-05)**: prop yang memotong garis kamera → dada/kepala pemain dipudarkan transparan (`OCCLUSION`, `src/world/occlusion.ts`), kembali pelan saat tidak menutupi; `room`, `rug`, `stairs`, `exit_door` tidak ikut.
 - **Papan nama**: teks dari i18n (`sign.*`), **maksimal ±10 huruf** supaya terbaca di resolusi rendah (font Press Start 2P 8px, papan dimiringkan menghadap kamera). Nama panjang → papan berdiri (`sign`) yang lebih lebar.
-- Peta prototipe yang ada: `sandbox` (40×30), `lembang` (48×36), `buahbatu` (44×34), interior `kos_a` (7×6) & `rumah_pemain` (15×9: kamar Pemain B, ruang tamu, dapur).
+- Peta prototipe yang ada: `sandbox` (40×30), `lembang` (48×36), `buahbatu` (44×34), interior `kos_a` (7×6) & `rumah_pemain` (15×9: kamar, ruang tamu, dapur; "Rumahku").
 
 ## 7. Atmosfer per Area
 | Area | Musik | Ambience | Ciri khas |
@@ -164,7 +160,7 @@ Peta digambar di **Tiled** sebagai denah 2D, lalu dibangun jadi dunia 3D low-pol
 | Dago | Lo-fi | Burung, sungai Tahura | City light malam |
 | Braga | Jazz kafe | Keramaian, langkah kaki | Lampu jalan kuning |
 | Cihampelas | Pop ceria | Pengamen, motor | Ramai siang |
-| Buahbatu ⭐ | Akustik hangat (tema Pemain B) | Kompleks rumah, anak main, tukang jualan lewat | Lampu teras sore, wangi jajanan malam |
+| Buahbatu | Akustik hangat | Kompleks rumah, anak main, tukang jualan lewat | Lampu teras sore, wangi jajanan malam |
 | Gedung Sate | Orkestra ringan | Burung merpati | Festival |
 | Alun-alun | Angklung modern | Anak-anak main | Jajanan malam |
 
@@ -175,7 +171,7 @@ Peta digambar di **Tiled** sebagai denah 2D, lalu dibangun jadi dunia 3D low-pol
 - Lembang punya **dua sungai**: sungai curug (ke barat) dan sungai di sisi jalan setapak utara yang memotong jalan utama di bawah **jembatan kayu**, masuk kolam selatan lalu keluar peta lewat sisi selatan. Sandbox: contoh **jembatan beton** di atas kolam.
 - Lembang: **curug dua tingkat** (dataran 2 → 1 → kolam di samping Toko Bibit), sungainya mengalir ke barat keluar peta; zona `fishing:curug`.
 - **Arah arus (P1B-03c)**: dihitung otomatis dari bentuk air (`flowField`): hulu = petak air tertinggi (atau, kalau datar, petak pertama dari kiri atas), muara = tepi peta terendah yang paling jauh dari hulu. Sungai Lembang mengalir utara → selatan, sungai curug ke barat; kolam tanpa muara tetap tenang. Pengecualian arah per peta belum dibutuhkan (sungai vektor P1B-05 akan membawa arah sendiri).
-- **Padang rumput (P1B-06a → P1B-07a4a, ADR-041)**: padang rumput **cukup tekstur tanah rumput**. Rumput 3D P1B-06a dihapus atas keputusan Pemain A ("malah kayak spam"). Agar tidak tampak berulang dari jauh, shader tanah mencampur lapisan alami (`GROUND.organic`) dengan salinan dirinya yang diputar & diskalakan (`GROUND.macro.detail`) dan memberi variasi warna skala besar (`GROUND.macro`). Helper `src/world/nature/grass.ts` (bobot lapisan, area bebas, lereng, angin & menyibak `grassSway`, kerapatan + LOD jarak) tetap dipakai bunga, batu, alang-alang & teratai. Kerapatan tampil hiasan = `TierProfile.grass` × LOD jarak `GRASS.lod`. Anggaran ≤ 400 rb segitiga di Seimbang tetap diuji E2E.
+- **Padang rumput (P1B-06a → P1B-07a4a, ADR-041)**: padang rumput **cukup tekstur tanah rumput**. Rumput 3D P1B-06a dihapus atas keputusan user ("malah kayak spam"). Agar tidak tampak berulang dari jauh, shader tanah mencampur lapisan alami (`GROUND.organic`) dengan salinan dirinya yang diputar & diskalakan (`GROUND.macro.detail`) dan memberi variasi warna skala besar (`GROUND.macro`). Helper `src/world/nature/grass.ts` (bobot lapisan, area bebas, lereng, angin & menyibak `grassSway`, kerapatan + LOD jarak) tetap dipakai bunga, batu, alang-alang & teratai. Kerapatan tampil hiasan = `TierProfile.grass` × LOD jarak `GRASS.lod`. Anggaran ≤ 400 rb segitiga di Seimbang tetap diuji E2E.
 - **Riak & cipratan realistis (P1B-07d3)**: riak langkah/renang tidak lagi cincin putih datar; `WaterFx.ripple(x, z)` mengirim ≤ `WATER_FX.ripples.max` sumber riak (posisi, umur, kekuatan memudar) ke shader air (`setWaterRipples`), yang menambah **gelombang melingkar pada normal permukaan** (muka gelombang menjalar `speed`, lebar `width`, jumlah lingkar `waves`, kuat `strength`), sehingga cahaya, pantulan langit & pantulan sekitar ikut beriak. Cipratan = butir air lebih kecil (`dropRadius` 0,045), lebih banyak, lebih bening & hampir tanpa pendar (`dropOpacity`, `dropGlow`).
 - **Pantulan & pembiasan sekitar (P1B-07d2, ADR-039)**: mesh air berada di layer sendiri (`WATER.view.layer`; kamera dunia & cahaya matahari/langit ikut layer itu). Saat efek menyala, `PostPipeline` merender scene **tanpa air** lebih dulu, lalu `WaterPass` menyalin gambar itu dan menggambar air di atasnya dengan akses ke **gambar & kedalaman scene**: air di belakang benda dibuang (uji kedalaman manual), **pembiasan** = dasar & benda di bawah air digeser normal riak (`WATER.view.refract`, makin dalam makin kuat; titik yang menabrak benda di depan air tidak digeser), dan di tingkat **Tinggi** ada **pantulan ruang layar** (sinar pantul dimarch ≤ `ssr.steps` langkah di ruang pandang, kena benda → warna benda menggantikan pantulan langit, memudar di tepi layar). Mode per tingkat di `GRAPHICS.tiers.*.fx.water`: Rendah `sky` (pantulan langit saja, tanpa pass tambahan), Seimbang `refract`, Tinggi `mirror`. Efek mati (termasuk build tes) = jalur 07d1. Draw call air dihitung masuk `renderStats`; bayangan tidak dirender ulang di pass air.
 - **Air realistis (P1B-07d1, ADR-039)**: warna air kini alami (`look.shallow` hijau keruh bening → `look.deep` toska gelap), dangkal jauh lebih bening (`look.clear` 0,22) sehingga dasar terlihat. **Fresnel** (Schlick, `look.fresnel`): dilihat tegak dari atas air tembus pandang, di sudut landai makin buram & memantul. **Pantulan langit** diambil dari peta lingkungan langit per jam (`getIBLRadiance`, normal riak ikut memengaruhi), ditambahkan tanpa ikut diredupkan transparansi (`look.reflect`: minimum, kekasaran, kekuatan); tanpa peta lingkungan memakai warna langit. Buih kartun dikurangi (`foam.amount`, `look.shore.amount`), kilau titik diredam, roughness 0,06 untuk kilau matahari asli. Pantulan benda sekitar & pembiasan = P1B-07d2; riak & cipratan = P1B-07d3.

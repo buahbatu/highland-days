@@ -155,7 +155,7 @@ Otomatis penuh, lihat **`51-otomasi-akun-env.md` §6**. Ringkasnya:
 ## 10. Yang Tidak Bisa Dinilai Penuh oleh AI
 AI menjalankan semua tes di atas, tapi beberapa hal tetap butuh manusia (cukup **playtest santai**, bukan ngetes satu-satu):
 - **Rasa main**: seru atau tidak, terlalu lambat atau terlalu cepat, lucu atau garing
-- **HP asli**: performa & kenyamanan sentuh di HP kalian (emulator tidak 100% sama)
+- **HP asli**: performa & kenyamanan sentuh di HP sungguhan (emulator tidak 100% sama)
 - **Jaringan seluler asli**: voice chat lewat TURN di jaringan operator
 - **Konten cerita**: apakah dialog & quest fiksi terasa pas & tidak menyinggung
 

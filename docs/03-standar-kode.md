@@ -44,7 +44,7 @@ Identifier kode **Bahasa Inggris**. Teks yang tampil ke pemain **Bahasa Indonesi
 - Error jaringan/IO → tangkap, log, retry dengan backoff, tampilkan status koneksi. **Progres tidak boleh hilang**.
 
 ## 7. Git
-- Repo **public** selama development, diubah ke **private** saat final (ADR-010). Isi `src/content/personal/` tidak pernah di-commit.
+- Repo **public** selama development, diubah ke **private** saat final (ADR-010). Tidak ada konten pribadi di repo (ADR-043).
 - Branch: `main` (selalu bisa di-deploy) + `feat/P3-05-tanaman-tumbuh`.
 - Commit pakai **Conventional Commits** + ID task:
   ```

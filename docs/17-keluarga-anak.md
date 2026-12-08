@@ -1,12 +1,14 @@
 # 17 · Keluarga & Anak
 
 ## 1. Memulai Keluarga
-- Syarat: tahap **Menikah** + tinggal serumah + ada ranjang bayi.
-- **Keputusan bersama**: salah satu memilih "Ngobrol rencana anak" → pasangan harus menyetujui (berdua online).
+- Syarat: dua **pemain** di tahap **Menikah** (`16` §4) + tinggal serumah + ada ranjang bayi.
+- **Keputusan bersama**: salah satu memilih "Ngobrol rencana anak" → pasangan harus menyetujui (keduanya online).
 - Opsi: **punya anak** atau **adopsi** (via kantor kelurahan).
 - **Sepenuhnya opsional (ADR-028)**: hanya terbuka bila kedua pemain memilih. Tidak ada NPC, quest, atau notifikasi yang mendesak punya anak. Jalur **tanpa anak** adalah akhir yang sama lengkap & bahagia (rumah penuh kucing, kebun, perjalanan berdua, proyek kota), bukan akhir kelas dua.
 - Ditampilkan dengan sopan: event *"Kabar Bahagia"* → masa penantian **14 hari game** dengan quest persiapan (beli perlengkapan, dekor kamar bayi, kelas calon orang tua) → cutscene kelahiran (tidak eksplisit).
 - Jumlah anak maksimum: **3** (bisa diatur di `balance.ts`).
+- **Anak adalah karakter NPC milik keluarga** (dikendalikan game, diurus kedua orang tua), bukan akun pemain.
+- **Kalau orang tua berpisah** (`16` §4): anak tetap anak keduanya. Anak tinggal di rumah yang dipilih bersama saat berpisah (default: rumah bersama terakhir), dan orang tua yang lain tetap bisa mengunjungi & berinteraksi dengan anak tanpa minta izin ke rumah itu khusus untuk menemui anak.
 
 ## 2. Tahap Tumbuh Kembang
 | Tahap | Durasi (default) | Kebutuhan | Interaksi |
@@ -18,14 +20,14 @@
 | 🎓 Dewasa muda | Endgame | — | Lulus, pilih jalan hidup (lihat §6) |
 
 - Durasi tiap tahap diatur di `balance.ts`.
-- **Kebutuhan anak turun pelan** dan bisa diurus salah satu orang tua. **Babysitter NPC** (Bu Euis) bisa disewa saat dua-duanya sibuk/offline.
+- **Kebutuhan anak turun pelan** dan bisa diurus salah satu orang tua. **Babysitter NPC** (Bu Euis) otomatis menjaga saat kedua orang tua offline, gratis (anak tidak pernah telantar karena pemain tidak main).
 - Anak tidak pernah sakit parah atau hilang. Kalau terabaikan, efeknya hanya mood anak turun + dialog sedih (memotivasi tanpa menghukum).
 
 ## 3. Penampilan & Sifat Anak
-- **Penampilan**: gabungan acak dari kedua orang tua (warna kulit, warna/gaya rambut) + sedikit variasi.
+- **Penampilan**: gabungan acak dari karakter kedua orang tua (warna kulit, warna/gaya rambut) + sedikit variasi.
 - **Trait anak**: 1 trait dari tiap orang tua + 1 acak; terungkap bertahap saat tumbuh.
 - **Nama**: diberi oleh orang tua (salah satu mengusulkan, pasangan menyetujui).
-- Sprite anak memakai base LPC child.
+- Model anak memakai versi anak dari sistem karakter (P7).
 
 ## 4. Sekolah
 | Jenjang | Saat | Biaya |

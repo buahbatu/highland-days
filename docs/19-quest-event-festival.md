@@ -5,13 +5,14 @@
 |---|---|---|---|
 | 📖 **Utama** | Cerita (bab) | "Pendatang Baru": sewa plot di Kebun Warga | Membuka sistem/area |
 | 📋 **Umum** | Papan warga (Alun-alun), NPC | "Antar 5 telur ke Bu Euis" | Uang, item, hati NPC |
-| 💗 **Romantis** | Tahap hubungan, app Chat | "Kasih bunga ke {partner} 3 hari berturut-turut" | Romansa, **kenangan** |
-| 🎂 **Ultah** | Tanggal ultah (game & asli) | "Siapkan pesta kejutan untuk {partner}" | Kenangan spesial |
+| 💗 **Romantis** | Tahap hubungan dengan pemain lain, app Chat | "Kasih bunga ke {partner} 3 hari berturut-turut" | Romansa, foto album |
+| 🎂 **Ultah** | Ulang tahun karakter (tanggal game) | "Siapkan pesta kejutan untuk {partner}" | Item & foto spesial |
 | 🗓️ **Harian** | App Quest (3/hari) | "Panen 10 sayur", "Ngobrol dengan 3 warga" | Uang kecil, XP |
 | 🍂 **Musiman** | Awal musim | "Kumpulkan 4 jenis bunga semi" | Item langka |
 | 🏛️ **Proyek Kota** | Pak RT | Bundle Revitalisasi (`21`) | Area/fitur baru |
-| 🤫 **Rahasia** | Tersembunyi di dunia | "Temukan surat di bawah pohon Tahura" | Kenangan, easter egg |
-| 🤝 **Co-op** | Hanya berdua online | "Angkat lemari berdua", "Dansa di festival" | Bonus besar |
+| 🤫 **Rahasia** | Tersembunyi di dunia | "Temukan surat di bawah pohon Tahura" | Item langka, easter egg |
+| 🤝 **Co-op** | 2–4 pemain berdekatan | "Angkat lemari berdua", "Dansa di festival", "Panen raya bareng" | Bonus besar |
+| 🌏 **Server** | Seluruh pemain di satu server | "Kumpulkan 5.000 sayur untuk Seren Taun" | Hadiah untuk semua yang ikut + dekorasi kota |
 
 ## 2. Quest Engine
 ### Struktur data (`src/content/quests/*.json`)
@@ -28,7 +29,7 @@
   ],
   "rewards": [
     { "kind": "romance", "amount": 10 },
-    { "kind": "unlock_memory", "memoryId": "mem_first_flower" }
+    { "kind": "photo_frame", "frameId": "frame_first_flower" }
   ],
   "coop": false,
   "repeatable": false,
@@ -37,7 +38,7 @@
 ```
 
 ### Jenis objective
-`collect_item`, `deliver_item`, `talk_to`, `reach_location`, `harvest`, `catch_fish`, `cook`, `craft`, `buy`, `earn_money`, `wear_outfit`, `take_photo_at`, `interact_partner`, `spend_time_with_partner` (menit bersama), `both_online_at`, `reach_stage`, `reach_hearts`, `donate`, `minigame_score`, `custom_flag`.
+`collect_item`, `deliver_item`, `talk_to`, `reach_location`, `harvest`, `catch_fish`, `cook`, `craft`, `buy`, `earn_money`, `wear_outfit`, `take_photo_at`, `interact_partner`, `spend_time_with_partner` (menit berdekatan), `meet_players` (kenalan dengan N pemain), `coop_with`, `reach_stage`, `reach_hearts`, `donate`, `minigame_score`, `custom_flag`.
 
 ### State machine
 ```
@@ -45,53 +46,63 @@ locked → available → active → (objectives progress) → completed → rewa
                          └──→ failed/expired (hanya quest harian/berbatas waktu)
 ```
 - Progres objective di-update lewat **GameEvent** (bukan polling).
-- Quest co-op: progres dihitung dari aksi kedua pemain.
+- Quest co-op: progres dihitung dari aksi semua pemain yang tergabung. Quest server: progres gabungan seluruh pemain di server, dihitung server.
+- Semua progres quest disimpan & divalidasi **server** (`30` §6).
 - Quest log tampil di **app Quest** di HP, dengan maksimal 1 quest yang "dilacak" di HUD.
 
-## 3. Cerita Utama (Bab)
+## 3. Cerita Utama (fiksi, sama untuk semua pemain)
+Cerita utama bisa dimainkan **sendiri** sampai tamat. Romansa adalah jalur terpisah yang terbuka saat pemain menjalin hubungan dengan pemain lain, bukan syarat tamat.
+
 | Bab | Judul | Inti | Membuka |
 |---|---|---|---|
-| 1 | Pendatang Baru | Tiba di Bandung, sewa plot Lembang, kenal warga | Farming, toko |
-| 2 | Kebetulan yang Disengaja | Bertemu pasangan di Kebun Warga | App Chat, Pasar Baru |
-| 3 | Ngopi di Braga | Jadi teman, kerja di Braga | Karier, kencan |
-| 4 | Sore di Dago | PDKT | Romansa, quest romantis |
-| 5 | Nyatain Perasaan | Jadian 💗 | Interaksi romantis |
-| 6 | Bandung Butuh Kita | Proyek Revitalisasi dimulai | Area lanjutan |
-| 7 | Cincin dari Braga | Minta restu di Buahbatu → lamaran | Pertunangan |
-| 8 | Hari Bahagia | Pernikahan & bulan madu | Rumah bersama, dompet bersama |
-| 9 | Rumah Kita | Rumah sendiri, KPR, dekor | Tanah, rumah impian |
-| 10 | Keluarga Kecil | Anak pertama | Keluarga, sekolah |
-| ∞ | Highland Days | Sandbox, legacy | — |
+| 1 | Pendatang Baru | Tiba di Bandung, menempati rumah kecil di asal kawasan, kenal tetangga NPC | Rumah, toko, HP |
+| 2 | **Kenalan** | Pak RT mengajak ikut **Kebun Warga** Lembang: quest "kenalan dengan 3 pemain" (sapa, bantu siram plot sebelah, tukar bibit). Kalau server sepi, cukup kenalan dengan warga NPC + 1 pemain kapan saja | Farming, app Kontak & Chat |
+| 3 | Ngopi di Braga | Kerja paruh waktu di kafe Teh Rina, ngopi bareng teman | Karier, kencan |
+| 4 | Bandung Butuh Kita | Proyek Revitalisasi dimulai: donasi bersama seluruh server | Area lanjutan |
+| 5 | Rumah Kita | Renovasi, KPR, dekor | Tanah, rumah impian |
+| 6 | Legenda Tanah Sunda | Abah Karta & Situ Patenggang, Tangkuban, Saung Udjo | Area & festival lanjutan |
+| ∞ | Highland Days | Sandbox | — |
 
-Setiap bab berisi 3–8 quest + 1–2 cutscene, dan **diselipi kenangan asli** dari `personal/memories.json`.
+### Jalur Hati (antar pemain, opsional)
+Terbuka per pasangan pemain sesuai tahap hubungan (`16` §4). Tiap bab berisi 2–4 quest + 1 cutscene berdua.
+| Bab | Judul | Tahap | Inti |
+|---|---|---|---|
+| H1 | Kebetulan yang Disengaja | Kenalan → Teman | Ngopi pertama, foto bareng pertama |
+| H2 | Sore di Dago | PDKT | Jalan sore, kencan, quest romantis |
+| H3 | Nyatain Perasaan | Pacaran | Nembak & jadian 💗 |
+| H4 | Cincin dari Braga | Tunangan | Pilih cincin bersama, lamaran |
+| H5 | Hari Bahagia | Menikah | Urus berkas, anggaran, pernikahan & bulan madu |
+| H6 | Keluarga Kecil | Orang Tua (opsional, `17`) | Anak pertama |
+
+- Momen penting (kenalan, jadian, lamaran) otomatis difoto ke **Album** kedua pemain; foto ini juga bahan "video perjalanan cinta" di resepsi (`16` §4).
 
 ## 4. Cutscene Engine
-Script JSON berurutan, dijalankan host lalu disinkronkan ke klien:
+Script JSON berurutan. Cutscene sendiri dijalankan di klien; **cutscene berdua/bersama** diatur server dunia supaya langkahnya serempak di semua peserta (`30` §4):
 ```json
 {
-  "id": "cs_first_meet",
-  "requiresBothOnline": true,
+  "id": "cs_first_coffee",
+  "participants": ["p1", "p2"],
   "steps": [
     { "op": "fade", "to": "black", "ms": 500 },
-    { "op": "teleport", "who": "A", "area": "lembang", "spawn": "garden_left" },
-    { "op": "teleport", "who": "B", "area": "lembang", "spawn": "garden_right" },
+    { "op": "teleport", "who": "p1", "area": "braga", "spawn": "cafe_seat_left" },
+    { "op": "teleport", "who": "p2", "area": "braga", "spawn": "cafe_seat_right" },
     { "op": "fade", "to": "clear", "ms": 500 },
     { "op": "music", "key": "theme_meet" },
-    { "op": "walk", "who": "A", "to": [12, 8] },
-    { "op": "emote", "who": "B", "emote": "surprise" },
-    { "op": "say", "who": "B", "portrait": "blush", "text": "Eh... maaf, ini plot kamu ya?" },
-    { "op": "choice", "who": "A", "options": [
-      { "text": "Bukan, plot kita sebelahan kok 😄", "set": { "flag.meet_friendly": true } },
-      { "text": "Iya, tapi boleh kok dipinjem.", "set": { "flag.meet_sweet": true } }
+    { "op": "emote", "who": "p2", "emote": "happy" },
+    { "op": "say", "who": "p2", "portrait": "blush", "text": "Kopinya enak ya di sini." },
+    { "op": "choice", "who": "p1", "options": [
+      { "text": "Apalagi ngopinya bareng kamu 😄", "set": { "flag.coffee_sweet": true } },
+      { "text": "Iya, aku sering ke sini.", "set": { "flag.coffee_friendly": true } }
     ]},
-    { "op": "wait", "ms": 800 },
+    { "op": "photo", "frame": "first_coffee" },
     { "op": "end" }
   ]
 }
 ```
-Operasi: `fade`, `teleport`, `walk`, `face`, `emote`, `say`, `choice`, `camera`, `music`, `sfx`, `wait`, `photo` (simpan ke album), `play_memory`, `set`, `give`, `end`.
-- Cutscene `requiresBothOnline` hanya bisa dimulai saat keduanya online dan berada di area yang sama.
-- **Skip**: cutscene bisa di-skip hanya jika **keduanya** setuju (atau saat ditonton ulang dari album).
+Operasi: `fade`, `teleport`, `walk`, `face`, `emote`, `say`, `choice`, `camera`, `music`, `sfx`, `wait`, `photo` (simpan ke album semua peserta), `photo_reel` (putar rangkaian foto album), `set`, `give`, `end`.
+- `p1`/`p2` diisi pemain yang memicu & pasangannya. Teks `say` untuk pemain memakai nama karakter masing-masing.
+- Cutscene bersama hanya bisa dimulai saat semua peserta online, berdekatan, dan menekan "Mulai".
+- **Skip**: hanya jika **semua peserta** setuju (atau saat ditonton ulang dari album). Peserta yang keluar di tengah → cutscene berakhir rapi tanpa kehilangan progres.
 
 ## 5. Festival (2 per musim)
 | Musim | Hari | Festival | Aktivitas |
@@ -102,27 +113,17 @@ Operasi: `fade`, `teleport`, `walk`, `face`, `emote`, `say`, `choice`, `camera`,
 | Panas | 28 | 🎆 Malam Kembang Api | Nonton berdua di Dago, momen romantis besar |
 | Gugur | 16 | 🌾 Seren Taun | Festival panen Sunda, kontes hasil panen & ternak |
 | Gugur | 22 | 🍢 Festival Kuliner Braga | Lomba masak, cicip makanan |
-| Dingin | 8 | 🏮 Festival Lampion | Terbangkan lampion dengan harapan (tulisan pemain) |
+| Dingin | 8 | 🏮 Festival Lampion | Terbangkan lampion dengan harapan (tulisan pemain, disaring kata kasar & bisa dilaporkan) |
 | Dingin | 28 | 🎇 Malam Tahun Baru | Hitung mundur di Alun-alun, ringkasan tahun |
 
-- Hari festival: toko tutup, NPC berkumpul, cuaca dipaksa cerah.
+- Festival berlangsung serempak untuk **semua pemain di server** (hari game yang sama, `11`); 1 hari game = 1 jam nyata, jadi tiap festival berlangsung ±1 jam nyata dan berulang tiap tahun game (±4,7 hari nyata). App Kalender menampilkan jadwal festival dalam jam nyata supaya pemain bisa janjian datang bareng.
+- Hari festival: toko tutup, NPC berkumpul, cuaca dipaksa cerah. Lomba festival punya papan peringkat per server.
 - Festival menawarkan item & baju eksklusif.
 
-## 6. Event Tanggal Asli (Real-World)
-Dibaca dari `personal/profile.json`:
-```json
-{
-  "realDateEvents": [
-    { "id": "bday_B", "date": "MM-DD", "type": "birthday", "who": "B" },
-    { "id": "bday_A", "date": "MM-DD", "type": "birthday", "who": "A" },
-    { "id": "anniv", "date": "MM-DD", "type": "anniversary", "since": "YYYY-MM-DD" },
-    { "id": "valentine", "date": "02-14", "type": "custom" }
-  ]
-}
-```
-- Saat pemain login di tanggal tersebut: dekorasi spesial di dunia, quest ultah/anniversary aktif, surat + kenangan terkunci terbuka, kue di rumah.
-- **Ultah**: pemain yang **berulang tahun tidak bisa melihat** quest persiapannya. Quest hanya muncul di HP pasangan, supaya bisa bikin kejutan.
-- Event yang terlewat masih bisa diklaim maksimal 3 hari setelahnya.
+## 6. Event Tanggal Nyata & Ulang Tahun Karakter
+- **Event dunia nyata** (jam server, sama untuk semua pemain): Tahun Baru, Agustusan (17 Agustus), Ramadan & Lebaran, Natal, Hari Valentine. Dekorasi kota, quest & item edisi terbatas selama periode itu (`11` §7).
+- **Ulang tahun karakter** (hari & musim game yang dipilih pemain, `15` §1): kue di rumah, ucapan dari NPC dekat, dan quest **"Pesta Kejutan"** yang hanya muncul di HP **teman & pasangan** pemain itu (yang berulang tahun tidak melihatnya).
+- Tidak ada event yang memakai tanggal, nama, atau kisah orang sungguhan.
 
 ## 7. Event Acak Harian
 Maksimal 1 event per hari (`random-events.json`), dengan bobot sesuai kondisi:
@@ -132,7 +133,7 @@ Maksimal 1 event per hari (`random-events.json`), dengan bobot sesuai kondisi:
 | Si Oren datang ke rumah | Acak |
 | NPC minta tolong (quest kilat) | Acak |
 | Pelangi setelah hujan (foto langka) | Setelah hujan |
-| Meteor (bintang jatuh, buat harapan berdua) | Malam cerah, langka |
+| Meteor (bintang jatuh, buat harapan, satu server melihatnya) | Malam cerah, langka |
 | Tamu dari kampung (dapat hadiah) | Setelah nikah |
 | Kebun didatangi burung (usir!) | Panas |
 | Pemadaman listrik, candle light dinner 💗 | Badai, setelah nikah |

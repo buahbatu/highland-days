@@ -1,22 +1,22 @@
 # 15 · Karakter & Outfit
 
-## 1. Character Creator
-Dilakukan sekali di awal (bisa diubah lagi di salon/cermin dengan biaya).
+## 1. Buat Karakter ala The Sims (ADR-043)
+Dilakukan **sekali saat pertama masuk** setelah daftar (P5-05, P7-03), sebelum memilih server. Penampilan bisa diubah lagi di salon/cermin dengan biaya; nama bisa diganti 1× per 30 hari nyata.
 
-| Kategori | Pilihan |
+| Langkah | Pilihan |
 |---|---|
-| Badan | Tipe badan LPC (2–3 varian) |
-| Warna kulit | 8+ tone |
-| Wajah | Mata, alis, hidung (varian LPC) |
-| Rambut | 20+ gaya × palet warna |
-| Hijab | Opsional, beberapa gaya & warna (masuk slot Kepala) |
-| Kumis/jenggot | Opsional |
-| Kacamata | Opsional |
-| Nama | Nama panggilan |
-| Ulang tahun (game) | Pilih hari & musim |
-| Trait | 3 trait (lihat `16`) |
+| 1. Nama | Nama karakter (3–16 huruf), **unik** di seluruh game, disaring dari kata kasar & nama yang menyamar jadi admin/NPC |
+| 2. Tubuh | Tipe tubuh & tinggi (beberapa varian), warna kulit 8+ tone |
+| 3. Wajah | Bentuk wajah, mata (bentuk & warna), alis, hidung, mulut |
+| 4. Rambut | 20+ gaya × palet warna; **hijab** opsional (beberapa gaya & warna, slot Kepala); kumis/jenggot opsional |
+| 5. Baju awal | 3–4 set kasual dasar + kacamata opsional |
+| 6. Sifat | 3 trait (`16` §3) + profil suara blip (`31` §1) |
+| 7. Ulang tahun | Hari & musim **dalam game** (bukan tanggal lahir asli) |
+| 8. Asal kawasan | Buahbatu, Dago, Lembang, … → rumah awal di sana (`14` §1) |
 
-**Tujuan: mirip kalian.** Kemiripan di sprite kecil dicapai lewat **ciri khas** (rambut/hijab, kacamata, warna kulit, baju khas). Kemiripan wajah ada di **potret dialog** (§4).
+- Preview 3D berputar di tiap langkah, tombol **Acak** untuk inspirasi, dan semua pilihan bisa kembali ke langkah sebelumnya.
+- **Tujuan: ekspresi diri & beragam.** Tidak ada karakter bawaan milik orang tertentu dan tidak ada fitur unggah foto wajah (privasi, ADR-043).
+- Data karakter tersimpan di akun (`profiles.look`, `32` §3) dan dikirim server ke pemain lain di sekitar.
 
 ### Status (P1-04): karakter 3D (ADR-025)
 Pemain & NPC memakai **Kenney Mini Characters (CC0)**: GLB bertulang dengan animasi (idle, walk, sprint, sit, pick-up, interact, emote, …) di `public/assets/models/characters/`. Tampilan per karakter = `model` + pewarnaan ulang sel palet `colormap.png` (`src/entities/player/appearance.ts`, `character.ts`). Sistem outfit P7 memakai pergantian model/part & palet, bukan layer spritesheet; bagian LPC di bawah usang dan direvisi saat P7.
@@ -63,10 +63,8 @@ Contoh data (`outfits.json`):
 ```
 
 ## 4. Potret Dialog
-- Ukuran 96×96 px (tampil 2–3× di kotak dialog).
-- Dibuat dari foto kalian: konversi foto ke pixel (misal pakai Pixel It) → rapikan manual di LibreSprite.
-- **Ekspresi wajib**: netral, senang, ketawa, malu (blush), kaget, sedih, kesal, ngantuk.
-- Potret mengikuti rambut/hijab utama. Variasi outfit tidak wajib di potret.
+- Potret pemain **dibuat otomatis** dari karakter buatan pemain (render kepala model 3D dengan 8 ekspresi: netral, senang, ketawa, malu, kaget, sedih, kesal, ngantuk; P7-04), diperbarui saat penampilan berubah.
+- Potret NPC dibuat sekali per NPC dengan ekspresi yang sama.
 
 ## 5. Lemari & Preset
 - Lemari di rumah: semua baju yang dimiliki, dengan filter per slot/tag/warna.
@@ -87,10 +85,10 @@ Contoh data (`outfits.json`):
 - **Diskon** saat festival tertentu; **stok rotasi** per musim.
 - **Item langka**: hadiah festival, achievement, quest romantis.
 
-## 7. Fitur Berdua 💗
-- **Hadiahkan baju**: beli, bungkus, lalu kirim lewat kotak pos atau berikan langsung. Pasangan menerima notifikasi dan bisa memakainya. Poin Romansa naik.
-- **Outfit couple**: set yang dibeli sepasang; kalau dipakai bersamaan saat berdua online, dapat moodlet "Kembaran 💞".
-- **Replika baju asli kalian** (misal outfit kencan pertama) sebagai item kenangan (`43`).
+## 7. Fitur Sosial 💗
+- **Hadiahkan baju** ke teman atau pasangan: beli, bungkus, lalu kirim lewat kotak pos atau berikan langsung (ajak → terima). Penerima mendapat notifikasi dan bisa memakainya. Poin Pertemanan/Romansa naik.
+- **Outfit couple**: set yang dibeli sepasang; kalau dipakai bersamaan saat berdekatan dengan pasangannya, dapat moodlet "Kembaran 💞".
+- **Outfit terlihat semua orang**: perubahan baju dikirim server ke pemain di sekitar (`30` §4).
 
 ## 8. Efek Gameplay (ringan)
 - `warmth`: musim dingin tanpa baju hangat → moodlet "Kedinginan".

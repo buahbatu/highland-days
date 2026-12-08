@@ -25,10 +25,10 @@
 | Baju | 150+ |
 | Furnitur | 150+ |
 | Foto spesial | 30 lokasi/momen |
-| **Kenangan** 💗 | Sesuai isi `personal/memories.json` |
+| **Momen** 💗 | Foto momen penting (kenalan, jadian, lamaran, nikah) bersama pemain lain |
 
 ## 3. 🏛️ Proyek Revitalisasi Bandung (mirip Community Center di Stardew)
-Pak RT memberi daftar **paket (bundle)** yang dikumpulkan berdua. Menyelesaikan satu proyek membuka area/fitur baru.
+Pak RT memberi daftar **paket (bundle)** yang dikumpulkan **bersama seluruh pemain di server** (quest server, `19` §1). Menyelesaikan satu proyek membuka area/fitur baru.
 
 | Proyek | Contoh bundle | Hadiah |
 |---|---|---|

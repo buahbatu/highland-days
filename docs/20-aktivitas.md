@@ -43,7 +43,7 @@
 Donasi fosil, mineral, dan artefak → koleksi museum. Setiap 10 donasi memberi hadiah (item langka, resep, baju). Melengkapi koleksi museum termasuk target endgame.
 
 ## 6. 📸 Mode Foto (app Kamera)
-- Ambil foto kapan saja: sembunyikan HUD, pilih **pose** (untuk kamu & pasangan jika berdua online), **filter** (vintage, hangat, hitam-putih), dan **bingkai**.
+- Ambil foto kapan saja: sembunyikan HUD, pilih **pose** (untuk kamu & pemain lain yang ikut foto bareng, dengan persetujuan mereka), **filter** (vintage, hangat, hitam-putih), dan **bingkai**.
 - Foto disimpan ke **Album** (IndexedDB lokal + Supabase Storage agar sinkron).
 - **Quest foto**: "Foto berdua di Gedung Sate saat salju", "Foto 10 jenis ikan".
 - Foto bisa dipajang di bingkai rumah.
