@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 55 | 65 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 58 | 67 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **97** | **270** | |
+| **Total** | | | **100** | **272** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-07b1 (mulai 2026-12-08)
-**Task berikutnya:** P1B-07b2
+**Sedang dikerjakan:** P1B-07d1 (mulai 2026-12-08)
+**Task berikutnya:** P1B-07d2
 
 ---
 
@@ -186,10 +186,12 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-07a5b** Aset realistis PBR (5b/5) · **pintu, jendela & atap berdetail**: kusen bervolume, kaca memantul, daun pintu berpanel, jendela nako/krepyak khas rumah Indonesia, lisplang & talang, bubungan genteng · Ref: 42, 10 · ✅ 2026-12-08 · jendela berkusen + kaca reflektif + nako, pintu panel 2×3 bergagang, bubungan bulat & jurai, lisplang + talang (CI 47965564598)
 - [x] **P1B-07a5c** Aset realistis PBR (5c/5) · **interior & perabot bermaterial realistis**: lantai keramik/kayu & dinding dalam dari foto PBR, kayu/kain/logam perabot (tekstur ambientCG/Poly Haven), detail perabot seperlunya · Ref: 42, 10 · ✅ 2026-12-08 · lantai parket/keramik/karpet & kayu/kain perabot dari foto ambientCG, logam perabot memantul; normal kain diratakan demi anggaran unduhan (CI 47973193573)
 - [x] **P1B-07a5d** Aset realistis PBR (5d/5) · **model khas Bandung rakitan sendiri** (mis. atap julang ngapak, warung bilik, pos ronda, gerobak), semua aset tercatat di `CREDITS.md` · Ref: 42, 10 · ✅ 2026-12-08 · atap julang ngapak (rumah Kang Asep), pos ronda bambu (Buahbatu), warung bilik (Lembang); material dipakai ulang demi draw call, Buahbatu 300/300 (CI 47999410194)
-- [~] **P1B-07b1** Semua papan (1/3, dipecah 2026-12-08 dari P1B-07b "semua papan sekaligus", masukan user 2026-11-27) · **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan" · Ref: 42, 10
-- [ ] **P1B-07b2** Semua papan (2/3) · Papan nama tempat kayu kecil & rapi + plang nama jalan hijau ala Bandung di tiang (ganti papan datar memanjang) · Ref: 42, 10
-- [ ] **P1B-07b3** Semua papan (3/3) · Papan toko beda-beda sesuai jenisnya seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.) + rapikan bayangan teks di sisi atas papan · Ref: 42, 10
-- [ ] **P1B-07d** Air realistis (ADR-039; dari user "grafik real nyata"): permukaan air memantulkan langit/HDRI & sekitar (refleksi ruang layar/planar sesuai tingkat kualitas), pembiasan & warna menurut kedalaman, buih tepi & arus tetap dari medan arus sekarang, riak & cipratan realistis; ringan di HP; snapshot ulang · Ref: 04 (ADR-039), 10
+- [x] **P1B-07b1** Semua papan (1/3, dipecah 2026-12-08 dari P1B-07b "semua papan sekaligus", masukan user 2026-11-27) · **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan" · Ref: 42, 10 · ✅ 2026-12-08 · papan kayu berkertas pengumuman & atap kecil di Kebun Warga; tes peta titik baca ≤ 1,5 m dari papan
+- [x] **P1B-07b2** Semua papan (2/3) · Papan nama tempat kayu kecil & rapi + plang nama jalan hijau ala Bandung di tiang (ganti papan datar memanjang) · Ref: 42, 10 · ✅ 2026-12-08 · papan kayu berlis + plang hijau bertepi putih dua sisi, huruf Nunito resolusi tinggi
+- [x] **P1B-07b3** Semua papan (3/3) · Papan toko beda-beda sesuai jenisnya seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.) + rapikan bayangan teks di sisi atas papan · Ref: 42, 10 · ✅ 2026-12-08 · 5 gaya `signStyle` (papan, cat tangan, gantung, neon box, spanduk); semua tulisan bidang depan (dites)
+- [~] **P1B-07d1** Air realistis (1/3, dipecah 2026-12-08 dari P1B-07d "air realistis" ADR-039; dari user "grafik real nyata") · **tampilan air di semua tingkat**: pantulan langit Fresnel (bening dilihat dari atas, memantul di sudut landai), warna & kejernihan menurut kedalaman (dasar terlihat di dangkal, hijau-toska gelap di dalam), kilau matahari, riak halus dua skala, buih kartun dikurangi (hanya tepi tipis & arus deras); ringan di HP; snapshot ulang · Ref: 04 (ADR-039), 10
+- [ ] **P1B-07d2** Air realistis (2/3) · **pantulan & pembiasan sekitar** sesuai tingkat kualitas (Seimbang/Tinggi): pantulan ruang layar pohon/bangunan/pemain di air, pembiasan dasar terdistorsi riak; Rendah tetap pantulan langit saja; anggaran draw call & fps HP tetap · Ref: 04 (ADR-039), 10
+- [ ] **P1B-07d3** Air realistis (3/3) · **riak & cipratan realistis**: riak langkah/benda jadi gelombang di permukaan (normal), bukan cincin putih datar; cipratan butir air halus; snapshot ulang · Ref: 04 (ADR-039), 10
 - [ ] **P1B-07c** Konblok & lantai batu 3D (masukan user 2026-12-03: "batu konblok kebesaran, ga rapih, tekstur kurang berasa, masih flat bgt, ganti modelnya"; 2026-12-06 user memilih contoh trotoar dengan **blok kecil pola bata rapi** dibanding ubin besar: "lebih rapih yang kanan, tidak kebesaran"; lalu: "atau pake paving blok segilima lebih bagus sebenernya, ukurannya tetap kecil2" → render pembanding **segi lima kecil (topi uskup)** vs **bata kecil**, user memilih): paving konblok/batu bertekstur jadi **blok 3D bervolume** (tepi membulat, nat cekung, sedikit beda tinggi & warna antar blok) berukuran wajar (konblok ±20×10 cm, pola rapi bata/zig-zag; batu alam lebih kecil & tertata), instancing/gabung per chunk tanpa melewati anggaran draw call; ganti lantai batu datar lama di depan rumah, trotoar, dll. · Ref: 42
 - [ ] **P1B-08** Karakter baru Pemain A & Pemain B (masukan user 2026-12-05: karakter sekarang "jelek, terlalu Minecraft/Roblox"; mau **tetap karikatur tapi lebih nyata, tubuh lengkap**): **sebelum mulai: cari model karakter 3D di internet** (user 2026-12-05: "kalo bisa nanti kita cari lagi di internet … 3d nya"; mis. Sketchfab berlisensi CC0/CC-BY, Poly Haven, Quaternius, MakeHuman, dll., cek lisensi boleh dipakai & didistribusikan di web game) lalu **render pembanding beberapa kandidat dinilai user**; model karikatur semi-realistis bertubuh lengkap (leher, bahu, lengan, tangan berjari, kaki, proporsi wajar sedikit dilebihkan), wajah ekspresif (mata/mulut berganti), material PBR (kulit, rambut, kain), animasi idle/jalan/lari/lompat/renang + emote, pewarnaan & outfit dasar · Ref: 15, 42
 - [ ] **P1B-09** Dunia pulau: satu koordinat dunia, chunk 64 m streaming (cincin 3×3 + LOD jauh, LRU, pramuat), pantai & laut sebagai batas, sungai besar penghubung desa bermuara ke laut, tata letak kasar desa · Ref: 04 (ADR-032), 10
