@@ -5,7 +5,7 @@ Dokumen ini **mengikat**. Baca seluruhnya sebelum menulis kode apa pun.
 ---
 
 ## 1. Konteks Proyek
-- Game life-sim pixel 2D untuk **2 pemain** (pasangan), berlatar **Bandung**.
+- Game life-sim **online publik**: satu dunia Bandung bersama untuk **banyak pemain** seperti GTA Online (MMO ringan, ADR-043), wajib akun 18+, tujuan: orang bisa bertemu & menemukan pasangan. Tanpa konten pribadi; semua tokoh & cerita fiksi.
 - Campuran Harvest Moon + The Sims + GTA. Visi lengkap: `docs/00-visi.md`.
 - Stack: Phaser + TypeScript + Vite + Preact (UI) + Supabase + Vercel. Detail: `docs/01-tech-stack.md`.
 - Arsitektur **wajib** diikuti: `docs/02-arsitektur.md`.
@@ -84,7 +84,7 @@ Format baris task:
 - **Tanpa kekerasan, tanpa hukuman berat** (lihat pilar di `docs/00-visi.md`).
 - **Jangan** pakai aset hasil rip dari Harvest Moon/Stardew/Sims. Setiap aset baru wajib dicatat di `CREDITS.md`.
 - **Jangan** commit secret. Semua kunci rahasia lewat env (`.env.local`, Vercel env).
-- Konten personal (nama asli, tempat, tanggal, kenangan, foto, audio) **boleh di-commit** di `src/content/personal/` atas keputusan user (ADR-033); commit hanya yang dipakai game, dan teman/keluarga asli tetap minta izin dulu. Lihat `docs/43-konten-personal.md`.
+- **Tanpa konten pribadi (ADR-043)**: jangan menulis nama lengkap, keluarga, tempat, tanggal, atau kenangan orang asli ke repo, game, docs, maupun pesan commit. Semua tokoh & cerita fiksi. (`src/content/personal/` & ADR-033 sudah dihapus/diganti.)
 
 ## 6. Saat Ragu
 - Desain belum jelas atau bertentangan → **tanya user**, beri 2–3 opsi + rekomendasi.

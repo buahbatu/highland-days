@@ -23,13 +23,15 @@
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
 | P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 63 | 70 | 🟡 |
+| P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 0 | 5 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
-| P5 | Backend & Cloud Save | v0.3 | 0 | 11 | ⬜ |
-| P6 | Multiplayer Berdua | v0.3 | 0 | 12 | ⬜ |
+| P5 | Akun Publik & Server Dunia | v0.3 | 0 | 11 | ⬜ |
+| P6 | Dunia Online Bersama (MMO ringan) | v0.3 | 0 | 11 | ⬜ |
+| P6B | Keamanan, Komunitas & Backoffice | v0.3 | 0 | 9 | ⬜ |
 | P7 | Karakter & Outfit | v0.4 | 0 | 9 | ⬜ |
-| P8 | HP, NPC, Dialog & Quest | v0.5 | 0 | 14 | ⬜ |
+| P8 | HP, NPC, Dialog & Quest | v0.5 | 0 | 13 | ⬜ |
 | P9 | Kebutuhan, Mood & Hubungan | v0.6 | 0 | 12 | ⬜ |
 | P10 | Aktivitas | v0.7 | 0 | 12 | ⬜ |
 | P11 | Voice | v0.8 | 0 | 8 | ⬜ |
@@ -38,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **105** | **275** | |
+| **Total** | | | **105** | **288** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -65,11 +67,11 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P12 | 🟢 | P12-01–03 art & map final, P12-05 sistem kendaraan, P12-07 bonceng sinkron |
 | P13 | 🟢 | P13-01 kredit, P13-04 dekor realtime, P13-11 aset bersama |
 | P14 | 🟢 | — |
-| P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
+| P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-09c1 (mulai 2026-12-08)
-**Task berikutnya:** P1B-09c2 · **Menunggu pilihan Pemain A:** P1B-07c (pola paving), P1B-08 (model karakter)
+**Sedang dikerjakan:** P1C-01 rancang ulang versi publik (mulai 2026-12-08; P1B dijeda atas permintaan user, 09c1 & 09c2 tinggal ditutup)
+**Task berikutnya:** P1C-02 · **Menunggu pilihan Pemain A:** P1B-07c (pola paving), P1B-08 (model karakter)
 
 ---
 
@@ -201,15 +203,26 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru (masukan user 2026-12-05: danau taman Buahbatu "jelek, kayak surut" & "bentuk airnya gak natural": kolam taman dibentuk ulang lengkung alami, permukaan air penuh sampai bibir tepi, bukan cekung kotak-kotak) · Ref: 10 · masukan user 2026-12-08: jangan banyak lahan rumput kosong, sebagian besar wilayah harus ada isinya (docs/10 §1)
 - [ ] **P1B-11** Performa HP (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call): anggaran ADR-039 per tingkat kualitas (unduhan inti, memori tekstur GPU, draw call, segitiga, bayangan), LOD 3 tingkat, instancing (termasuk **instancing pohon**, dipindah dari P1B-07a2b karena butuh pudar-oklusi berbasis shader); tes FPS, draw call & memori otomatis per tingkat kualitas · Ref: 02 §9, 04 (ADR-039), 50
 
+## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
+- [~] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · 🟡 mulai 2026-12-08
+- [ ] **P1C-02** Hapus konten pribadi dari game & repo: `src/content/personal/`, nama lengkap di manifest & teks UI, area/teks yang memakai nama asli diganti fiksi; tes & snapshot disesuaikan · Ref: 43
+- [ ] **P1C-03** Bersihkan **riwayat git** dari data pribadi (folder personal & nama lengkap di semua commit, persetujuan user 2026-12-08) + force-push semua branch + hapus deploy Vercel lama + panduan sinkron perangkat lain · Ref: 51
+- [ ] **P1C-04** Rombak dokumen teknis online: `02` (arsitektur), `11` (jam bersama), `30` (dunia bersama), `31` (voice bebas), `32` (akun publik & data) + **riset server dunia** (teknologi, kapasitas per server, biaya bulanan, anti-curang, interest management) → ADR · Ref: 02, 30, 31, 32
+- [ ] **P1C-05** Rombak dokumen isi: `16` (romansa antar pemain), `18` (NPC & keluarga fiksi), `19` (cerita fiksi, bab "kenalan" antar pemain), `14` (rumah per kawasan, kavling), `15` (buat karakter ala The Sims) · Ref: 14, 15, 16, 18, 19
+
+**Kriteria selesai P1C:** semua dokumen konsisten dengan ADR-043, tidak ada data pribadi di game, repo & riwayat git; TODO siap dikerjakan lagi mulai P1B-10.
+
+---
+
 ## P2 · Waktu, Cuaca & Save Lokal
-- [ ] **P2-01** Logic jam & kalender (menit → hari → musim → tahun) + test · Ref: 11
+- [ ] **P2-01** Logic **jam bersama** dari waktu nyata (1 hari game ≈ 1 jam nyata, ADR-043) & kalender (menit → hari → musim → tahun) + test · Ref: 11
 - [ ] **P2-02** HUD jam/tanggal/musim (Preact) · Ref: 11, 40
 - [ ] **P2-03** Siklus siang/malam (cahaya matahari & ambient 3D + lampu) · Ref: 11
-- [ ] **P2-04** Tidur, Day Tick pipeline (kerangka berurutan), pingsan 02:00, layar ringkasan hari · Ref: 11
+- [ ] **P2-04** Tidur = pulihkan energi **tanpa lompat waktu** (ADR-043), Day Tick pipeline per hari bersama (kerangka berurutan), lelah di malam hari, ringkasan hari · Ref: 11
 - [ ] **P2-05** Generator cuaca seeded per musim + test · Ref: 11
 - [ ] **P2-06** Efek visual cuaca: hujan, kabut, salju, angin (partikel + pooling) · Ref: 11
 - [ ] **P2-07** Skema save zod + `schemaVersion` + kerangka migrasi + test · Ref: 32
-- [ ] **P2-08** Save/load IndexedDB + autosave saat tidur + indikator "Tersimpan ✓" · Ref: 32, 40
+- [ ] **P2-08** Save/load IndexedDB + autosave saat tidur + indikator "Tersimpan ✓" · Ref: 32, 40 · sementara sebelum server dunia (P5/P6), nanti jadi cache lokal
 - [ ] **P2-09** Export/import save `.json` di menu Pengaturan (sederhana) · Ref: 32
 
 **Kriteria selesai P2:** hari berganti, cuaca berubah, refresh browser → progres tetap ada. 🎉 **Rilis v0.1**
@@ -248,38 +261,52 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ---
 
-## P5 · Backend & Cloud Save
-- [ ] **P5-01** Setup Supabase otomatis lewat `npm run setup` (buat project, ambil keys → `.env.local`, `supabase link`, `db push` migrasi `001_init.sql`, matikan signup publik) · Ref: 32, 51
-- [ ] **P5-02** RLS `002_rls.sql` + uji akses (user lain tidak bisa baca) · Ref: 32
-- [ ] **P5-03** Fungsi `create_household` & `join_household(code)` (maks. 2 anggota) · Ref: 32
-- [ ] **P5-04** UI login (tanpa daftar) + Lupa password dengan cek email terdaftar (`api/password-reset.ts`, rate limit) + buat/gabung household di Title (ADR-015) · Ref: 32, 40
-- [ ] **P5-05** Cloud save world & player + `save_world` optimistic version · Ref: 32
-- [ ] **P5-06** Sinkron lokal ↔ cloud saat login + resolusi konflik · Ref: 32
-- [ ] **P5-07** Snapshot harian + restore dari Pengaturan · Ref: 32
-- [ ] **P5-08** Vercel Cron keep-alive (`api/keepalive.ts`) + `CRON_SECRET` di-generate & disinkron ke Vercel otomatis · Ref: 32, 51
-- [ ] **P5-09** Bucket Storage privat `media` + policy (dibuat lewat script) · Ref: 32
-- [ ] **P5-10** Akun & household tes A/B dibuat otomatis + fixture login Playwright + pembersihan data tes · Ref: 50, 51
-- [ ] **P5-11** Musik privat pilihan user: lagu disimpan di Supabase Storage bucket **privat** (tidak pernah masuk git; repo boleh tetap publik), hanya akun Pemain A & Pemain B yang bisa memutar (signed URL setelah login), dipasang per suasana (judul/musim/malam/festival); pemain lain & tanpa login tetap musik bebas lisensi (P1B-02e). User yang meng-upload lagunya sendiri · Ref: 41, 30
+## P5 · Akun Publik & Server Dunia (ADR-043)
+- [ ] **P5-01** Setup Supabase otomatis lewat `npm run setup` (buat project, keys → `.env.local`, `supabase link`, migrasi awal) · Ref: 32, 51
+- [ ] **P5-02** **Kode undangan & redeem**: tabel kode (batas pakai, kedaluwarsa, pembuat), tukar kode saat daftar, tes · Ref: 32
+- [ ] **P5-03** Daftar (kode + email + password + konfirmasi 18+) & login + lupa password + rate limit · Ref: 32, 40
+- [ ] **P5-04** RLS + uji akses (pemain hanya bisa mengubah datanya sendiri) · Ref: 32
+- [ ] **P5-05** Buat karakter pertama kali ala The Sims (nama, bentuk dasar, asal kawasan) tersimpan di akun · Ref: 15, 32
+- [ ] **P5-06** Prototipe **server dunia otoritatif** sesuai hasil riset P1C-04 (deploy otomatis, health check) · Ref: 02, 30
+- [ ] **P5-07** Pilih server dunia (daftar server, isi/penuh, gabung server teman) · Ref: 30, 40
+- [ ] **P5-08** Simpan progres pemain & dunia di server (rumah, ladang, inventori, uang) + versi + migrasi · Ref: 32
+- [ ] **P5-09** Kavling rumah per kawasan: pemain baru mendapat rumah di asal kawasannya; kapasitas per server · Ref: 14, 30
+- [ ] **P5-10** Akun tes otomatis (banyak pemain) + fixture login Playwright + pembersihan data tes · Ref: 50, 51
+- [ ] **P5-11** Keep-alive & pemantauan biaya/kuota (Supabase, server dunia, Vercel) · Ref: 32, 51
 
-**Kriteria selesai P5:** login di device lain → progres sama; project tidak ter-pause.
+**Kriteria selesai P5:** orang dengan kode bisa daftar, membuat karakter, masuk server dunia & progresnya tersimpan di server.
 
 ---
 
-## P6 · Multiplayer Berdua
-- [ ] **P6-01** Channel privat `household:{id}` + Realtime Authorization · Ref: 30, 32
-- [ ] **P6-02** Presence + notifikasi "💗 {partner} online" + status · Ref: 30
-- [ ] **P6-03** Broadcast posisi 10 Hz + RemotePlayer + interpolasi · Ref: 30
-- [ ] **P6-04** Pemilihan host deterministik + handover · Ref: 30
-- [ ] **P6-05** Command lewat jaringan (cmd → host → ack/patch) + prediksi & rollback · Ref: 30, 02
-- [ ] **P6-06** Sinkron jam & cuaca dari host (`world:tick`) · Ref: 30, 11
-- [ ] **P6-07** Sinkron tanah, tanaman, ternak, objek dunia (`state:patch`) · Ref: 30
-- [ ] **P6-08** Ganti hari hanya saat keduanya tidur + layar menunggu · Ref: 11
-- [ ] **P6-09** Emote + chat bubble + app Chat sederhana (simpan ke DB) · Ref: 30, 40
-- [ ] **P6-10** Reconnect, antrean Command, overlay koneksi putus · Ref: 30
-- [ ] **P6-11** Indikator arah pasangan di luar layar · Ref: 30
-- [ ] **P6-12** E2E multiplayer otomatis (2 browser context, semua skenario `50` §4) + masuk CI · Ref: 30, 50
+## P6 · Dunia Online Bersama (MMO ringan, ADR-043)
+- [ ] **P6-01** Pemain lain terlihat di dunia: posisi dari server + interpolasi + nama di atas kepala · Ref: 30
+- [ ] **P6-02** **Interest management**: hanya pemain & objek di sekitar yang dikirim (per chunk), hemat bandwidth · Ref: 30
+- [ ] **P6-03** Jam, cuaca & hari bersama dari server untuk semua pemain · Ref: 30, 11
+- [ ] **P6-04** Aksi lewat server (cmd → server → ack/patch) + prediksi & rollback · Ref: 30, 02
+- [ ] **P6-05** NPC bersama (jadwal & posisi sama untuk semua pemain di server) · Ref: 18, 30
+- [ ] **P6-06** Ladang & ternak milik pemain disinkron ke pemain lain yang lewat; tidak bisa diganggu orang lain · Ref: 12, 30
+- [ ] **P6-07** Rumah pemain: pintu terkunci; masuk hanya kalau pemilik di rumah & sudah **ditemui untuk minta izin** · Ref: 14, 30
+- [ ] **P6-08** Emote + chat bubble + chat dekat & pesan pribadi (app Chat) · Ref: 30, 40
+- [ ] **P6-09** Reconnect, antrean Command, overlay koneksi putus · Ref: 30
+- [ ] **P6-10** E2E multi-pemain otomatis (beberapa browser context) + masuk CI · Ref: 30, 50
+- [ ] **P6-11** Uji beban server dunia (ratusan klien bot) + target kapasitas per server · Ref: 30, 50
 
-**Kriteria selesai P6:** kalian bisa bertani bareng di dunia yang sama dari dua device. 🎉 **Rilis v0.3: BISA MAIN BERDUA**
+**Kriteria selesai P6:** banyak pemain bisa bertemu, ngobrol & bertani di satu dunia yang sama dari perangkat berbeda. 🎉 **Rilis v0.3: DUNIA ONLINE**
+
+---
+
+## P6B · Keamanan, Komunitas & Backoffice (ADR-043)
+- [ ] **P6B-01** Profil pemain (nama, foto karakter, bio singkat, asal kawasan) + lihat profil pemain di dekat · Ref: 30, 40
+- [ ] **P6B-02** Teman: kirim/terima permintaan, daftar teman, lihat teman online & lokasinya (kalau diizinkan) · Ref: 30, 40
+- [ ] **P6B-03** **Bisukan, blokir & lapor** (satu ketukan, selalu terlihat) + filter kata kasar chat · Ref: 30, 31
+- [ ] **P6B-04** Antrean laporan + bukti (log chat) + sanksi (peringatan, bisu sementara, suspend, banned) · Ref: 32
+- [ ] **P6B-05** **Dashboard backoffice** (permintaan user 2026-12-08): kode undangan/redeem, cari & kelola pemain, **tambah/kurangi uang, diamond & item pemain** (wajib alasan + log audit), laporan & moderasi, status server dunia & pemain online, pengumuman, statistik dasar · Ref: 32, 40
+- [ ] **P6B-06** Kebijakan privasi & syarat layanan (UU PDP), persetujuan saat daftar, hapus akun & data · Ref: 32
+- [ ] **P6B-07** Anti-spam & rate limit chat/aksi + deteksi curang dasar di server · Ref: 30, 32
+- [ ] **P6B-08** Kode undangan per pemain (ajak teman) dengan batas · Ref: 32
+- [ ] **P6B-09** E2E keamanan: pemain yang diblokir tidak terlihat/terdengar, laporan masuk backoffice, akun di-banned tidak bisa masuk · Ref: 50
+
+**Kriteria selesai P6B:** pemain bisa berteman & melindungi diri (bisukan/blokir/lapor); admin bisa mengelola kode, pemain, laporan & server dari backoffice.
 
 ---
 
@@ -288,12 +315,12 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 - [ ] **P7-01** Sistem layered sprite chibi (bake layer ke satu tekstur untuk billboard) · Ref: 15
 - [ ] **P7-02** Layer karakter chibi (body, rambut, hijab, baju dasar) + `CREDITS.md` · Ref: 15, 42
-- [ ] **P7-03** Character Creator scene (kulit, wajah, rambut, hijab, warna, trait, ultah) · Ref: 15, 16
-- [ ] **P7-04** Potret dialog pemain A & B (8 ekspresi) dari foto · Ref: 15, 43
+- [ ] **P7-03** Character Creator **ala The Sims saat mulai** (nama, tubuh, wajah, kulit, rambut, hijab, mata, warna, baju awal, trait, ultah, asal kawasan; ADR-043) · Ref: 15, 16
+- [ ] **P7-04** Potret dialog pemain (8 ekspresi) dibuat otomatis dari karakter buatan pemain · Ref: 15
 - [ ] **P7-05** Slot outfit + `outfits.json` (≥ 40 item awal) + validasi · Ref: 15
 - [ ] **P7-06** Lemari + preset outfit · Ref: 15
 - [ ] **P7-07** Toko baju Cihampelas + ruang ganti (preview 4 arah) · Ref: 15
-- [ ] **P7-08** Hadiahkan baju ke pasangan + sinkron outfit realtime · Ref: 15, 30
+- [ ] **P7-08** Hadiahkan baju ke teman/pasangan + outfit terlihat pemain lain secara realtime · Ref: 15, 30
 - [ ] **P7-09** Efek ringan outfit (warmth, baju kerja) · Ref: 15
 
 **Kriteria selesai P7:** karakter mirip kalian, bisa beli & ganti baju, pasangan melihat perubahannya. 🎉 **Rilis v0.4**
@@ -312,10 +339,10 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P8-07** Quest engine (objectives via event, rewards, state machine) + test · Ref: 19
 - [ ] **P8-08** Quest harian + papan warga Alun-alun · Ref: 19
 - [ ] **P8-09** Cutscene engine (script JSON, sinkron host); **keputusan user 2026-11-25: cutscene TIDAK bisa di-skip** saat bermain (input dikunci, letterbox), termasuk **intro pembuka** & adegan **walkthrough** di momen pertama penting (bertani, ke kota, dll.); tonton ulang dari Album boleh ditutup kapan saja → perbarui docs/19 §4 (aturan skip lama) + ADR · Ref: 19
-- [ ] **P8-10** 10 NPC pertama dengan jadwal & dialog (termasuk Mamah & Papah Pemain B) · Ref: 18 · termasuk **nelayan Pantai** (rumah + toko pancing: alat pancing, umpan) & **penjual pancing di dekat sungai besar/curug** (masukan user 2026-12-08, docs/18)
-- [ ] **P8-11** Isi kuesioner personal + `personal/` + fallback `personal.example` · Ref: 43
+- [ ] **P8-10** 10 NPC pertama dengan jadwal & dialog (termasuk keluarga fiksi di Buahbatu) · Ref: 18 · termasuk **nelayan Pantai** (rumah + toko pancing: alat pancing, umpan) & **penjual pancing di dekat sungai besar/curug** (masukan user 2026-12-08, docs/18)
+- [-] **P8-11** Isi kuesioner personal + `personal/` + fallback `personal.example` · Ref: 43 · ❌ dibatalkan 2026-12-08: tanpa konten pribadi (ADR-043)
 - [ ] **P8-12** Bab 1 "Pendatang Baru" · Ref: 19
-- [ ] **P8-13** Bab 2 "Kebetulan yang Disengaja" (cutscene ketemu, co-op); adaptasi kisah asli: kenal lewat **siaran langsung di app HP** → komentar → ketemu langsung (detail privat di `personal/`) · Ref: 19, 16
+- [ ] **P8-13** Bab 2 "Kenalan" (fiksi, ADR-043): quest sosial yang mengajak pemain baru menyapa & melakukan kegiatan bareng pemain lain (mancing, panen, ngopi) · Ref: 19
 - [ ] **P8-14** Bab 3 "Ngopi di Braga" · Ref: 19
 
 **Kriteria selesai P8:** kota terasa hidup, ada cerita yang bisa diikuti sampai Bab 3. 🎉 **Rilis v0.5**
@@ -329,11 +356,11 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P9-04** Meter Pertemanan & Romansa antar pemain + test · Ref: 16
 - [ ] **P9-05** Menu interaksi radial + model Ajak → Terima/Tolak · Ref: 16, 30
 - [ ] **P9-06** Animasi interaksi berdua (peluk, gandeng, dansa, foto) · Ref: 16, 15
-- [ ] **P9-07** Tahap hubungan + gate event (wajib berdua online) + **durasi minimal tiap tahap, nembak/lamaran oleh siapa saja, bisa diterima/ditunda/ditolak + jeda coba lagi, wajib bawa bunga** (`docs/16`, permintaan user) · Ref: 16
+- [ ] **P9-07** Tahap hubungan **antar pemain** (ADR-043) + gate event (wajib berdua online) + **durasi minimal tiap tahap, nembak/lamaran oleh siapa saja, bisa diterima/ditunda/ditolak + jeda coba lagi, wajib bawa bunga** (`docs/16`, permintaan user) · Ref: 16
 - [ ] **P9-08** Aktivitas kencan (ngopi, city light Dago, kuliner malam) · Ref: 16
 - [ ] **P9-09** Interaksi saat pasangan offline (karakter tidur, kejutan, Bonus Kangen) · Ref: 16
 - [ ] **P9-10** Quest romantis (≥ 10) · Ref: 19
-- [ ] **P9-11** Bab 4 & 5 (PDKT → jadian) + event "Main ke Rumah" Buahbatu + meter Restu + kenangan personal · Ref: 19, 10, 18, 43
+- [ ] **P9-11** Bab 4 & 5 (PDKT → jadian, antar pemain) + event "Main ke Rumah" (rumah pemain) + album kenangan bersama dari foto in-game · Ref: 19, 16
 - [ ] **P9-12** Album Kenangan (foto, teks, audio) di app Album · Ref: 43, 31
 
 **Kriteria selesai P9:** kalian bisa jadian di game dengan momen yang personal. 🎉 **Rilis v0.6**
@@ -352,7 +379,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P10-09** Minigame Balok Braga + papan skor rumah · Ref: 20
 - [ ] **P10-09b** **Pemandian air hangat** (permintaan user 2026-11-26), terinspirasi pemandian air panas sekitar Tangkuban/Ciater: kolam berbatu beruap di lereng gunung, berendam memulihkan stamina & mengurangi capek, hangat sampai malam; berendam berdua menaikkan kedekatan (+ event malam berbintang); buka sepanjang tahun, paling ramai musim hujan · Ref: 10, 20
 - [ ] **P10-10** Minigame Catur/Congklak & Tebak Gambar (versus pasangan) · Ref: 20
-- [ ] **P10-11** Serangga & forage (masukan Pemain A 2026-12-07: **bunga 3D di padang bisa dipetik** → masuk tas, hilang dari tanah, tumbuh lagi beberapa hari kemudian; disinkron untuk Pemain B) · Ref: 20
+- [ ] **P10-11** Serangga & forage (masukan Pemain A 2026-12-07: **bunga 3D di padang bisa dipetik** → masuk tas, hilang dari tanah, tumbuh lagi beberapa hari kemudian; terlihat sama oleh semua pemain) · Ref: 20
 
 **Kriteria selesai P10:** banyak hal untuk dilakukan selain bertani. 🎉 **Rilis v0.7**
 
@@ -375,7 +402,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ## P12 · Kendaraan & Peta Bandung
 - [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42 · peta padat isi, rumput kosong secukupnya (masukan user 2026-12-08)
 - [ ] **P12-02** Art & map final: Gedung Sate, Alun-alun, Pasar Baru + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42
-- [ ] **P12-03** Art & map final: **Buahbatu ⭐** (rumah keluarga Pemain B, Jl. Buahbatu, tempat masa kecil dari kuesioner) + nama tempat asli dari OSM (ADR-023) · Ref: 10, 43
+- [ ] **P12-03** Art & map final: **Buahbatu ⭐** (kawasan hunian dengan kavling rumah pemain, deretan jajanan Jl. Buahbatu) + nama tempat asli dari OSM (ADR-023) · Ref: 10, 14
 - [ ] **P12-04** Angkot + halte (fast travel berbayar, jam operasi, Mang Oleh) · Ref: 14
 - [ ] **P12-05** Sistem kendaraan: naik/turun, tile `road`, kecepatan, bensin, parkir · Ref: 14 · kalau kamera kendaraan bisa memandang lebih jauh dari cincin chunk, buat LOD jauh (ADR-042; tes `viewReach` akan gagal sebagai pengingat)
 - [ ] **P12-06** Sepeda & motor + dealer · Ref: 14
@@ -391,15 +418,15 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ## P13 · Properti, Kredit & Pernikahan
 - [ ] **P13-01** Sistem kredit (DP, tenor, cicilan Senin, denda, skor bank) + test lengkap · Ref: 14, 13
 - [ ] **P13-02** Bank (Pak Dadang) + app Bank: tabungan, transfer, kredit · Ref: 13
-- [ ] **P13-03** Sewa/beli hunian: kos → kontrakan → rumah · Ref: 14
+- [ ] **P13-03** Rumah awal di asal kawasan (ADR-043) + sewa/beli hunian: kos → kontrakan → rumah · Ref: 14
 - [ ] **P13-04** Mode dekor ala Sims (grid, rotasi, **drag & drop** mouse/jari, undo, wallpaper/**cat dinding**/lantai per ruangan, realtime berdua) · Ref: 14
 - [ ] **P13-04b** Build Mode ala Sims (keputusan user 2026-11-25, opsi A): gambar/hapus dinding, bentuk ruangan, pasang pintu & jendela, denah bisa diubah di rumah milik sendiri (bukan kos/sewa) · Ref: 14
 - [ ] **P13-04c** Renovasi/upgrade lewat tukang ala HM (Mang Engkos): tambah kamar, dapur, kamar mandi, lantai 2; bayar tunai/kredit, selesai 2–7 hari game · Ref: 14
 - [ ] **P13-05** `furniture.json` (≥ 80) + toko furnitur + skor rumah · Ref: 14
-- [ ] **P13-06** Berkunjung ke rumah pasangan (ketuk pintu, izin) · Ref: 14
+- [ ] **P13-06** Berkunjung ke rumah pemain lain: pemilik harus di rumah, tamu menemui & minta izin dulu, pemilik menerima/menolak (ADR-043) · Ref: 14
 - [ ] **P13-07** Beli tanah + konstruksi bangunan (kandang, greenhouse, gudang) · Ref: 14
 - [ ] **P13-08** Bab 6 & Proyek Revitalisasi awal (Lembang Hijau) · Ref: 21, 19
-- [ ] **P13-09** Bab 7: "Minta Restu" di Buahbatu + Lamaran (toko perhiasan, pilih lokasi, cutscene) · Ref: 16, 18, 19
+- [ ] **P13-09** Bab 7: Lamaran antar pemain (toko perhiasan, pilih lokasi, cutscene) · Ref: 16, 18, 19
 - [ ] **P13-10** Bab 8 Persiapan & upacara pernikahan + bulan madu · Ref: 16, 19 · masukan user 2026-12-08: urus berkas dulu ke **KUA**/Catatan Sipil, **rencana anggaran bersama** (katering, WO, dekorasi, undangan, baju, dokumentasi), tempat nikah **masjid/gereja/aula** (docs/16); resepsi dengan cutscene sinematik + **video perjalanan cinta** dari momen in-game
 - [ ] **P13-11** Dompet & aset bersama, pindah serumah · Ref: 13, 14
 - [ ] **P13-12** Mobil + kredit mobil · Ref: 14
@@ -426,7 +453,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## P15 · Festival, Event & Endgame
 - [ ] **P15-01** Sistem festival + 8 festival (`19` §5) · Ref: 19
-- [ ] **P15-02** Event tanggal asli (ultah, anniversary) + quest kejutan yang tersembunyi dari yang berulang tahun · Ref: 19, 43
+- [ ] **P15-02** Ulang tahun pemain & anniversary jadian/nikah in-game + kejutan dari teman/pasangan yang tersembunyi dari yang berulang tahun · Ref: 19
 - [ ] **P15-03** Event acak harian · Ref: 19
 - [ ] **P15-04** Skill 6 jenis + perk Lv5/Lv10 · Ref: 21
 - [ ] **P15-05** Proyek Revitalisasi lengkap (6 proyek) · Ref: 21
@@ -451,7 +478,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P16-06** Balancing pass ekonomi & progresi (simulasi 3 tahun) · Ref: 13, 21
 - [ ] **P16-07** Layar Kredit (dari `CREDITS.md`) · Ref: 42
 - [ ] **P16-08** Perluas E2E: playthrough tahun 1 dipercepat (solo & berdua) + perf test di CI · Ref: 50
-- [ ] **P16-09** Playtest 2 minggu berdua + perbaikan bug · Ref: 50
+- [ ] **P16-09** Playtest tertutup dengan kode undangan + perbaikan bug · Ref: 50
 - [ ] **P16-09b** **Repo GitHub diubah ke private** (wajib, keputusan user: repo publik hanya sementara demi CI gratis tak terbatas) + sesuaikan CI dengan kuota repo privat (kurangi shard/jalankan E2E penuh hanya di `main`), pastikan secret & deploy tetap jalan. Opsi (putuskan bersama user saat itu): pindahkan lagu dari Supabase (P5-11) ke git **hanya jika deploy juga dikunci**, karena repo privat tidak membuat link vercel.app privat; saran AI: lagu tetap di Supabase (terkunci login, gratis) · Ref: 51
 - [ ] **P16-10** Checklist rilis + tag `v1.0.0` 🎉 · Ref: 50
 
@@ -459,7 +486,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## 💡 Backlog Ide
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
-- *(dari user, 2026-12-08, **menunggu pilihan Pemain A**)* **Versi publik**: game dibuka untuk umum (wajib punya akun); konten personal (orang tua Pemain B, kenangan asli) tidak ada untuk pemain umum, diganti tokoh fiksi (`personal.example`, P8-11); harapan: **orang bisa menemukan pasangan lewat game ini**. Butuh: kota bersama banyak pemain (sekarang 1 dunia = 2 pemain), keamanan wajib (18+, blokir & lapor, filter chat, moderasi, data pribadi tertutup, UU PDP), biaya server naik. Opsi: **A (rekomendasi)** fase baru "Versi Publik" setelah v1.0 Pemain A & Pemain B; **B** ubah arah sekarang (publik dari awal); **C** publik tanpa fitur cari pasangan (untuk pasangan yang sudah jadian). Catatan: memori "repo private sebelum rilis" (P16-09b) tetap berlaku untuk kode; publik di sini = gamenya, bukan kode.
+- *(dari user, 2026-12-08, ADR-043 poin 10)* **Toko premium / monetisasi**: beli uang game, **diamond** (mata uang premium), & **percepat waktu** milik sendiri (tanaman, bangunan, energi; jam dunia tetap bersama). Perlu desain + riset payment gateway Indonesia, PSE/pajak, refund & anti pay-to-win sebelum dijadikan fase. Dashboard backoffice (P6B-05) sudah disiapkan untuk menambah uang/diamond/item
 - *(teknis, 2026-12-05, dari P1B-06b1)* `verify` lokal hanya menjalankan snapshot HP untuk spec khusus HP; isi dunia baru bisa mengubah **versi HP saja** dari snapshot desktop (layar lebih lebar, contoh `air-tepi-dekat` kena batu manual) sehingga CI merah sekali (run 47507036466). Ide: saat isi dunia berubah (`src/world`, `public/assets/world`, `scripts/world`), `e2e:affected` ikut menjalankan proyek HP untuk spec bersnapshot yang terdampak.
 - *(teknis, 2026-12-03, dari P1B-05g)* Di SwiftShader, **tangkapan layar pertama** sesudah jam manual masih makan ±0,8 dtk per frame yang digambar selama jam manual (skenario cipratan 16–24 dtk; tangkapan berikutnya 0,3 dtk). Bukan audio/kamera, dan jam nyata sebentar sebelum freeze tidak membantu. Selidiki compositor Chromium headless (mis. `--disable-gpu-compositing`, `--enable-begin-frame-control`, atau tangkap langsung dari kanvas) supaya batas tangkap 60 dtk tidak perlu.
 - *(teknis, 2026-12-03, pantau)* Tes tersangkut 60 dtk saat **membuka konteks browser** (`Failed to find browser context`) tidak muncul lagi sejak `advance()` menunggu GPU (run 47043978463 & 47048878840, 0 retry). Kalau muncul lagi, selidiki sisi Chromium/SwiftShader
@@ -468,7 +495,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - Mode "surat masa depan" (tulis surat yang baru bisa dibuka 1 tahun nyata kemudian)
 - Hewan langka di Tahura (lutung)
 - Kafe milik sendiri bisa didekor penuh
-- Mini "TikTok" in-game: rekam GIF momen berdua
+- Mini video pendek in-game: rekam GIF momen berdua
 - *(teknis, dari P0-08)* Teks Phaser pakai **BitmapText** (font pixel di-bake jadi atlas) supaya tepi huruf 100% tajam; `fillText` canvas masih memberi antialias 1 px di tepi glyph. Cocok digarap bareng pipeline aset P1-01.
 - *(dari user, dikerjakan bareng P5-04)* Layar judul beranimasi: huruf judul bergelombang pelan, subtitle muncul pelan, awan/parallax & kilau stroberi; hormati `prefers-reduced-motion`. *(sebagian sudah di P1-15: huruf bergelombang, kilau, logo memantul; sisa: subtitle muncul pelan, awan/parallax)*
 - *(dari user, 2026-11-24)* **Warga figuran ala GTA**: orang-orang tanpa nama yang jalan kaki, nongkrong, naik motor/angkot di kota (Braga, Alun-alun, Dago) supaya Bandung terasa ramai; beda dari NPC bernama di `18` (P8). Bisa disapa singkat, tanpa hubungan/quest. Perlu dibahas: kepadatan per area & jam, sinkron 2 pemain (cukup deterministik dari seed, tidak dikirim lewat jaringan), batas performa HP. Kandidat fase: P12 (kendaraan & peta Bandung).
