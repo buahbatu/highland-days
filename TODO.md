@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 62 | 69 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 63 | 70 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **104** | **274** | |
+| **Total** | | | **105** | **275** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-09b (mulai 2026-12-08)
-**Task berikutnya:** P1B-09c · **Menunggu pilihan Pemain A:** P1B-07c (pola paving), P1B-08 (model karakter)
+**Sedang dikerjakan:** P1B-09c1 (mulai 2026-12-08)
+**Task berikutnya:** P1B-09c2 · **Menunggu pilihan Pemain A:** P1B-07c (pola paving), P1B-08 (model karakter)
 
 ---
 
@@ -195,8 +195,9 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [!] **P1B-07c** Konblok & lantai batu 3D (masukan user 2026-12-03: "batu konblok kebesaran, ga rapih, tekstur kurang berasa, masih flat bgt, ganti modelnya"; 2026-12-06 user memilih contoh trotoar dengan **blok kecil pola bata rapi** dibanding ubin besar: "lebih rapih yang kanan, tidak kebesaran"; lalu: "atau pake paving blok segilima lebih bagus sebenernya, ukurannya tetap kecil2" → render pembanding **segi lima kecil (topi uskup)** vs **bata kecil**, user memilih): paving konblok/batu bertekstur jadi **blok 3D bervolume** (tepi membulat, nat cekung, sedikit beda tinggi & warna antar blok) berukuran wajar (konblok ±20×10 cm, pola rapi bata/zig-zag; batu alam lebih kecil & tertata), instancing/gabung per chunk tanpa melewati anggaran draw call; ganti lantai batu datar lama di depan rumah, trotoar, dll. · Ref: 42 · ⏸️ 2026-12-08 menunggu pilihan Pemain A: render pembanding **bata kecil** vs **segi lima topi uskup** + prototipe pembangkit blok 3D di branch `wip/P1B-07c-pembanding` (`docs/pilihan/P1B-07c/`)
 - [!] **P1B-08** Karakter baru Pemain A & Pemain B (masukan user 2026-12-05: karakter sekarang "jelek, terlalu Minecraft/Roblox"; mau **tetap karikatur tapi lebih nyata, tubuh lengkap**): **sebelum mulai: cari model karakter 3D di internet** (user 2026-12-05: "kalo bisa nanti kita cari lagi di internet … 3d nya"; mis. Sketchfab berlisensi CC0/CC-BY, Poly Haven, Quaternius, MakeHuman, dll., cek lisensi boleh dipakai & didistribusikan di web game) lalu **render pembanding beberapa kandidat dinilai user**; model karikatur semi-realistis bertubuh lengkap (leher, bahu, lengan, tangan berjari, kaki, proporsi wajar sedikit dilebihkan), wajah ekspresif (mata/mulut berganti), material PBR (kulit, rambut, kain), animasi idle/jalan/lari/lompat/renang + emote, pewarnaan & outfit dasar · Ref: 15, 42 · ⏸️ 2026-12-08 menunggu pilihan Pemain A: render pembanding (semua CC0) **A realistis** Quaternius Universal Base Characters + 45 animasi (jari asli, renang/duduk/joget; versi gratis hanya badan atletis) vs **A4** kepala diperbesar vs **B chibi** KayKit Adventurers (tangan tanpa jari) di branch `wip/P1B-08-pembanding` (`docs/pilihan/P1B-08/`)
 - [x] **P1B-09a** Dunia pulau (1/3): **data pulau** · bentuk `coast` (di luar garis pantai = laut melandai, tepi pasir), sungai boleh bermuara ke laut; sumber pulau `bandung` 320 × 320 m (tata letak kasar desa: Tangkuban, Lembang di dataran tinggi, Dago, Braga, Cihampelas, Buahbatu, Ciwidey, Pantai; sungai besar dari Lembang lewat curug ke laut + anak sungai Ciwidey; jalan utama + jembatan otomatis); format **indeks + file per chunk 64 m** untuk streaming; tes unit + tes peta (terjangkau, kontur) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48064397230 hijau; pulau 320 m, 25 file chunk diunduh di latar
-- [~] **P1B-09b** Dunia pulau (2/3): **streaming chunk** · cincin 3×3 chunk di sekitar pemain dimuat (data & mesh per chunk: tanah, air, hiasan, prop), dibuang LRU, pramuat ke arah gerak, tanpa layar loading; logika murni + tes unit; anggaran segitiga medan per cincin 3×3 (pengganti tes anggaran per area untuk area streaming); E2E jalan menyeberang batas chunk (chunk termuat/terbuang, tidak tersendat) · Ref: 04 (ADR-032), 10 · 🟡 mulai 2026-12-08
-- [ ] **P1B-09c** Dunia pulau (3/3): **LOD jauh & batas laut** · chunk di luar cincin tampil versi sederhana (tanah kasar tanpa hiasan) tertutup kabut; laut jadi batas dunia (laut dalam tidak bisa diseberangi, tanpa tembok tak terlihat di darat); cakrawala laut; tampilan laut (ombak di pantai, tanpa teratai/alang-alang di laut); anggaran draw call & segitiga per tingkat kualitas; E2E · Ref: 04 (ADR-032, ADR-039), 10
+- [x] **P1B-09b** Dunia pulau (2/3): **streaming chunk** · cincin 3×3 chunk di sekitar pemain dimuat (data & mesh per chunk: tanah, air, hiasan, prop), dibuang LRU, pramuat ke arah gerak, tanpa layar loading; logika murni + tes unit; anggaran segitiga medan per cincin 3×3 (pengganti tes anggaran per area untuk area streaming); E2E jalan menyeberang batas chunk (chunk termuat/terbuang, tidak tersendat) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48069550823 hijau; cincin 3×3, LRU 12, 1 chunk/frame, tepi tanpa celah
+- [~] **P1B-09c1** Dunia pulau (3a/3): **laut sebagai batas** · laut dalam tidak bisa diseberangi (batas renang dari garis pantai, tanpa tembok tak terlihat di darat, pesan ramah); cakrawala laut di luar peta; tampilan laut (ombak di pantai, tanpa teratai/alang-alang di laut, muara tidak jadi kanal); tes unit + E2E · Ref: 04 (ADR-032), 10 · 🟡 mulai 2026-12-08
+- [ ] **P1B-09c2** Dunia pulau (3b/3): **LOD jauh** · chunk di luar cincin tampil versi sederhana (tanah kasar tanpa hiasan) tertutup kabut; anggaran draw call & segitiga per tingkat kualitas; E2E · Ref: 04 (ADR-032, ADR-039), 10
 - [ ] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru (masukan user 2026-12-05: danau taman Buahbatu "jelek, kayak surut" & "bentuk airnya gak natural": kolam taman dibentuk ulang lengkung alami, permukaan air penuh sampai bibir tepi, bukan cekung kotak-kotak) · Ref: 10
 - [ ] **P1B-11** Performa HP (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call): anggaran ADR-039 per tingkat kualitas (unduhan inti, memori tekstur GPU, draw call, segitiga, bayangan), LOD 3 tingkat, instancing (termasuk **instancing pohon**, dipindah dari P1B-07a2b karena butuh pudar-oklusi berbasis shader); tes FPS, draw call & memori otomatis per tingkat kualitas · Ref: 02 §9, 04 (ADR-039), 50
 
