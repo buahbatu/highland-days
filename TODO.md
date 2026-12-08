@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
-**Task berikutnya:** P1B-07a5b
+**Sedang dikerjakan:** P1B-07a5b (mulai 2026-12-08)
+**Task berikutnya:** P1B-07a5c
 
 ---
 
@@ -183,7 +183,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-07a4b** Aset realistis PBR (4b/5) · bunga: kepala bunga **foto** (Poly Haven `flower_gazania` dll. CC0) diwarnai per palet `FLOWERS.colors`, tangkai & daun bertekstur foto; tetap ikut angin & menyibak · Ref: 42 · ✅ 2026-12-07 · atlas foto periwinkle/gazania/dandelion (6 kepala + daun + tangkai), bunga padang 12 segitiga, pot & semak ikut (CI 47831345712)
 - [x] **P1B-07a4c** Aset realistis PBR (4c/5) · alang-alang & teratai bertekstur foto CC0 (daun alang-alang, kepala alang-alang, daun & bunga teratai), tetap ikut angin/menyibak & kerapatan per tingkat; **kalau versi 3D bertekstur foto tetap tidak realistis, alang-alang 3D dihapus** (Pemain A 2026-12-07) · Ref: 42 · ✅ 2026-12-08 · helai & malai alang-alang + daun & bunga teratai dari foto Poly Haven di atlas bunga (sel 8–11), alang-alang dinilai cukup realistis jadi dipertahankan (CI 47869137200)
 - [x] **P1B-07a5a** Aset realistis PBR (5a/5, dipecah 2026-12-08 dari P1B-07a5 "bangunan & perabot interior bermaterial realistis") · **dinding & atap dari foto PBR ambientCG**: plester, bata ekspos, papan kayu, bilik, genteng tanah liat (asli & versi abu yang bisa diwarnai), seng; warna/normal/kekasaran/AO dari foto (bukan lukisan kode), skala ubin sesuai ukuran nyata; tercatat di `CREDITS.md` · Ref: 42, 10 · ✅ 2026-12-08 · papan, plester, bata, genteng (asli & abu berwarna), seng dari foto ambientCG; bilik tetap lukisan (foto anyaman tak mirip bilik) (CI 47945152398)
-- [ ] **P1B-07a5b** Aset realistis PBR (5b/5) · **pintu, jendela & atap berdetail**: kusen bervolume, kaca memantul, daun pintu berpanel, jendela nako/krepyak khas rumah Indonesia, lisplang & talang, bubungan genteng · Ref: 42, 10
+- [~] **P1B-07a5b** Aset realistis PBR (5b/5) · **pintu, jendela & atap berdetail**: kusen bervolume, kaca memantul, daun pintu berpanel, jendela nako/krepyak khas rumah Indonesia, lisplang & talang, bubungan genteng · Ref: 42, 10
 - [ ] **P1B-07a5c** Aset realistis PBR (5c/5) · **interior & perabot bermaterial realistis**: lantai keramik/kayu & dinding dalam dari foto PBR, kayu/kain/logam perabot (tekstur ambientCG/Poly Haven), detail perabot seperlunya · Ref: 42, 10
 - [ ] **P1B-07a5d** Aset realistis PBR (5d/5) · **model khas Bandung rakitan sendiri** (mis. atap julang ngapak, warung bilik, pos ronda, gerobak), semua aset tercatat di `CREDITS.md` · Ref: 42, 10
 - [ ] **P1B-07b** Semua papan sekaligus (masukan user 2026-11-27, dikerjakan berurutan): **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan"; **papan nama tempat** kayu kecil & rapi, **nama jalan** ala plang hijau Bandung di tiang, **papan toko beda-beda sesuai jenisnya** seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.); bukan lagi papan datar memanjang · Ref: 42, 10
