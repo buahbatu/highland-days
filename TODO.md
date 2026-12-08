@@ -22,8 +22,8 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 64 | 70 | 🟡 |
-| P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 0 | 6 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 65 | 70 | 🟡 |
+| P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 1 | 6 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **106** | **289** | |
+| **Total** | | | **108** | **289** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1C-01 rancang ulang versi publik (mulai 2026-12-08; P1B dijeda atas permintaan user, 09c1 & 09c2 tinggal ditutup)
-**Task berikutnya:** P1C-02 · **Menunggu pilihan Pemain A:** P1B-07c (pola paving), P1B-08 (model karakter)
+**Sedang dikerjakan:** P1C-02 hapus konten pribadi (mulai 2026-12-08; P1B dijeda sampai P1C selesai)
+**Task berikutnya:** P1C-03 · **Menunggu pilihan Pemain A:** P1B-07c (pola paving), P1B-08 (model karakter)
 
 ---
 
@@ -199,12 +199,12 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-09a** Dunia pulau (1/3): **data pulau** · bentuk `coast` (di luar garis pantai = laut melandai, tepi pasir), sungai boleh bermuara ke laut; sumber pulau `bandung` 320 × 320 m (tata letak kasar desa: Tangkuban, Lembang di dataran tinggi, Dago, Braga, Cihampelas, Buahbatu, Ciwidey, Pantai; sungai besar dari Lembang lewat curug ke laut + anak sungai Ciwidey; jalan utama + jembatan otomatis); format **indeks + file per chunk 64 m** untuk streaming; tes unit + tes peta (terjangkau, kontur) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48064397230 hijau; pulau 320 m, 25 file chunk diunduh di latar
 - [x] **P1B-09b** Dunia pulau (2/3): **streaming chunk** · cincin 3×3 chunk di sekitar pemain dimuat (data & mesh per chunk: tanah, air, hiasan, prop), dibuang LRU, pramuat ke arah gerak, tanpa layar loading; logika murni + tes unit; anggaran segitiga medan per cincin 3×3 (pengganti tes anggaran per area untuk area streaming); E2E jalan menyeberang batas chunk (chunk termuat/terbuang, tidak tersendat) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48069550823 hijau; cincin 3×3, LRU 12, 1 chunk/frame, tepi tanpa celah
 - [x] **P1B-09c1** Dunia pulau (3a/3): **laut sebagai batas** · laut dalam tidak bisa diseberangi (batas renang dari garis pantai, tanpa tembok tak terlihat di darat, pesan ramah); cakrawala laut di luar peta; tampilan laut (ombak di pantai, tanpa teratai/alang-alang di laut, muara tidak jadi kanal); tes unit + E2E · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48077456096 hijau; batas renang 10 m, cakrawala laut, ombak pantai, muara memudar
-- [~] **P1B-09c2** Dunia pulau (3b/3): **tanpa lubang di luar cincin & anggaran per tingkat** · semula "LOD jauh"; diubah ADR-042 (2026-12-08) karena kamera game tidak pernah memandang melewati cincin 3×3: jangkauan pandang terburuk dihitung & dites < tepi cincin; anggaran draw call & segitiga diuji E2E di tiap tingkat kualitas; LOD jauh baru dibuat kalau ada kamera jauh (P12) · Ref: 04 (ADR-032, ADR-039, ADR-042), 10 · 🟡 mulai 2026-12-08 · tinggal CI
+- [x] **P1B-09c2** Dunia pulau (3b/3): **tanpa lubang di luar cincin & anggaran per tingkat** · semula "LOD jauh"; diubah ADR-042 (2026-12-08) karena kamera game tidak pernah memandang melewati cincin 3×3: jangkauan pandang terburuk dihitung & dites < tepi cincin; anggaran draw call & segitiga diuji E2E di tiap tingkat kualitas; LOD jauh baru dibuat kalau ada kamera jauh (P12) · Ref: 04 (ADR-032, ADR-039, ADR-042), 10 · ✅ 2026-12-08 · CI 48084727402 hijau; jangkauan pandang 62 m < 64 m, draw call 32–48 & segitiga ≤304 rb per tingkat
 - [ ] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru (masukan user 2026-12-05: danau taman Buahbatu "jelek, kayak surut" & "bentuk airnya gak natural": kolam taman dibentuk ulang lengkung alami, permukaan air penuh sampai bibir tepi, bukan cekung kotak-kotak) · Ref: 10 · masukan user 2026-12-08: jangan banyak lahan rumput kosong, sebagian besar wilayah harus ada isinya (docs/10 §1)
 - [ ] **P1B-11** Performa HP (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call): anggaran ADR-039 per tingkat kualitas (unduhan inti, memori tekstur GPU, draw call, segitiga, bayangan), LOD 3 tingkat, instancing (termasuk **instancing pohon**, dipindah dari P1B-07a2b karena butuh pudar-oklusi berbasis shader); tes FPS, draw call & memori otomatis per tingkat kualitas · Ref: 02 §9, 04 (ADR-039), 50
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
-- [~] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · 🟡 mulai 2026-12-08
+- [x] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · ✅ 2026-12-08 · CI 48084727402 hijau; + P6B backoffice, rencana monetisasi, nama baru (P1C-06)
 - [~] **P1C-02** Hapus konten pribadi dari game & repo: `src/content/personal/`, nama lengkap di manifest & teks UI, area/teks yang memakai nama asli diganti fiksi; tes & snapshot disesuaikan · Ref: 43 · 🟡 mulai 2026-12-08
 - [ ] **P1C-03** Bersihkan **riwayat git** dari data pribadi (folder personal & nama lengkap di semua commit, persetujuan user 2026-12-08) + force-push semua branch + hapus deploy Vercel lama + panduan sinkron perangkat lain · Ref: 51
 - [ ] **P1C-04** Rombak dokumen teknis online: `02` (arsitektur), `11` (jam bersama), `30` (dunia bersama), `31` (voice bebas), `32` (akun publik & data) + **riset server dunia** (teknologi, kapasitas per server, biaya bulanan, anti-curang, interest management) → ADR · Ref: 02, 30, 31, 32
