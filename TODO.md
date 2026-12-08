@@ -487,6 +487,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ---
 
 ## 💡 Backlog Ide
+- **Jalur kamera judul pindah ke pulau Bandung** (P1C-06b): setelah pulau terisi bangunan & kebun teh, ganti `src/content/title-flight.json` ke `bandung` dengan rute kebun teh Lembang → curug → sungai → pantai (tes cincin chunk sudah siap).
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
 - *(dari user, 2026-12-08, ADR-043 poin 10)* **Toko premium / monetisasi**: beli uang game, **diamond** (mata uang premium), & **percepat waktu** milik sendiri (tanaman, bangunan, energi; jam dunia tetap bersama). Perlu desain + riset payment gateway Indonesia, PSE/pajak, refund & anti pay-to-win sebelum dijadikan fase. Dashboard backoffice (P6B-05) sudah disiapkan untuk menambah uang/diamond/item
 - *(teknis, 2026-12-05, dari P1B-06b1)* `verify` lokal hanya menjalankan snapshot HP untuk spec khusus HP; isi dunia baru bisa mengubah **versi HP saja** dari snapshot desktop (layar lebih lebar, contoh `air-tepi-dekat` kena batu manual) sehingga CI merah sekali (run 47507036466). Ide: saat isi dunia berubah (`src/world`, `public/assets/world`, `scripts/world`), `e2e:affected` ikut menjalankan proyek HP untuk spec bersnapshot yang terdampak.
