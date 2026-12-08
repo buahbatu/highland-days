@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 53 | 63 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 54 | 63 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **95** | **268** | |
+| **Total** | | | **96** | **268** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,8 +68,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-07a5c (mulai 2026-12-08)
-**Task berikutnya:** P1B-07a5d
+**Sedang dikerjakan:** P1B-07a5d (mulai 2026-12-08)
+**Task berikutnya:** P1B-07b
 
 ---
 
@@ -184,8 +184,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-07a4c** Aset realistis PBR (4c/5) · alang-alang & teratai bertekstur foto CC0 (daun alang-alang, kepala alang-alang, daun & bunga teratai), tetap ikut angin/menyibak & kerapatan per tingkat; **kalau versi 3D bertekstur foto tetap tidak realistis, alang-alang 3D dihapus** (Pemain A 2026-12-07) · Ref: 42 · ✅ 2026-12-08 · helai & malai alang-alang + daun & bunga teratai dari foto Poly Haven di atlas bunga (sel 8–11), alang-alang dinilai cukup realistis jadi dipertahankan (CI 47869137200)
 - [x] **P1B-07a5a** Aset realistis PBR (5a/5, dipecah 2026-12-08 dari P1B-07a5 "bangunan & perabot interior bermaterial realistis") · **dinding & atap dari foto PBR ambientCG**: plester, bata ekspos, papan kayu, bilik, genteng tanah liat (asli & versi abu yang bisa diwarnai), seng; warna/normal/kekasaran/AO dari foto (bukan lukisan kode), skala ubin sesuai ukuran nyata; tercatat di `CREDITS.md` · Ref: 42, 10 · ✅ 2026-12-08 · papan, plester, bata, genteng (asli & abu berwarna), seng dari foto ambientCG; bilik tetap lukisan (foto anyaman tak mirip bilik) (CI 47945152398)
 - [x] **P1B-07a5b** Aset realistis PBR (5b/5) · **pintu, jendela & atap berdetail**: kusen bervolume, kaca memantul, daun pintu berpanel, jendela nako/krepyak khas rumah Indonesia, lisplang & talang, bubungan genteng · Ref: 42, 10 · ✅ 2026-12-08 · jendela berkusen + kaca reflektif + nako, pintu panel 2×3 bergagang, bubungan bulat & jurai, lisplang + talang (CI 47965564598)
-- [~] **P1B-07a5c** Aset realistis PBR (5c/5) · **interior & perabot bermaterial realistis**: lantai keramik/kayu & dinding dalam dari foto PBR, kayu/kain/logam perabot (tekstur ambientCG/Poly Haven), detail perabot seperlunya · Ref: 42, 10
-- [ ] **P1B-07a5d** Aset realistis PBR (5d/5) · **model khas Bandung rakitan sendiri** (mis. atap julang ngapak, warung bilik, pos ronda, gerobak), semua aset tercatat di `CREDITS.md` · Ref: 42, 10
+- [x] **P1B-07a5c** Aset realistis PBR (5c/5) · **interior & perabot bermaterial realistis**: lantai keramik/kayu & dinding dalam dari foto PBR, kayu/kain/logam perabot (tekstur ambientCG/Poly Haven), detail perabot seperlunya · Ref: 42, 10 · ✅ 2026-12-08 · lantai parket/keramik/karpet & kayu/kain perabot dari foto ambientCG, logam perabot memantul; normal kain diratakan demi anggaran unduhan (CI 47973193573)
+- [~] **P1B-07a5d** Aset realistis PBR (5d/5) · **model khas Bandung rakitan sendiri** (mis. atap julang ngapak, warung bilik, pos ronda, gerobak), semua aset tercatat di `CREDITS.md` · Ref: 42, 10
 - [ ] **P1B-07b** Semua papan sekaligus (masukan user 2026-11-27, dikerjakan berurutan): **papan buletin fisik di semua titik info/"Baca"** (bug: Kebun Warga Lembang punya interaksi "E Baca" tanpa papan) + tes "setiap titik baca wajib punya papan"; **papan nama tempat** kayu kecil & rapi, **nama jalan** ala plang hijau Bandung di tiang, **papan toko beda-beda sesuai jenisnya** seperti aslinya (warung cat tangan, kafe papan gantung, konter neon box, laundry banner, dll.); bukan lagi papan datar memanjang · Ref: 42, 10
 - [ ] **P1B-07d** Air realistis (ADR-039; dari user "grafik real nyata"): permukaan air memantulkan langit/HDRI & sekitar (refleksi ruang layar/planar sesuai tingkat kualitas), pembiasan & warna menurut kedalaman, buih tepi & arus tetap dari medan arus sekarang, riak & cipratan realistis; ringan di HP; snapshot ulang · Ref: 04 (ADR-039), 10
 - [ ] **P1B-07c** Konblok & lantai batu 3D (masukan user 2026-12-03: "batu konblok kebesaran, ga rapih, tekstur kurang berasa, masih flat bgt, ganti modelnya"; 2026-12-06 user memilih contoh trotoar dengan **blok kecil pola bata rapi** dibanding ubin besar: "lebih rapih yang kanan, tidak kebesaran"; lalu: "atau pake paving blok segilima lebih bagus sebenernya, ukurannya tetap kecil2" → render pembanding **segi lima kecil (topi uskup)** vs **bata kecil**, user memilih): paving konblok/batu bertekstur jadi **blok 3D bervolume** (tepi membulat, nat cekung, sedikit beda tinggi & warna antar blok) berukuran wajar (konblok ±20×10 cm, pola rapi bata/zig-zag; batu alam lebih kecil & tertata), instancing/gabung per chunk tanpa melewati anggaran draw call; ganti lantai batu datar lama di depan rumah, trotoar, dll. · Ref: 42
