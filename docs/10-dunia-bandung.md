@@ -227,3 +227,14 @@ Selain bentuk: `base` (material dasar, bawaan rumput), `settings` (sama seperti 
 - dibangun **1 chunk per frame**.
 
 Logika murni ada di `src/world/stream/logic.ts` (`wanted`, `ring`, `evict`). `ChunkStreamer` (`streamer.ts`) mengatur unduhan, pembangunan, dan pembuangan. Mesh chunk baru dibangun kalau data **8 tetangganya** sudah ada, karena tinggi tepi, garis pantai & sebaran hiasan membaca petak tetangga; hasilnya tepi tanpa celah. `buildChunk` (`src/world/build.ts`) memanggil pembangun medan, air, bedengan & hiasan dengan **wilayah** chunk. Sebaran hiasan ditentukan per sel, jadi hasil per wilayah persis potongan hasil penuh. Jalan, jembatan & prop dimiliki chunk tempat titik tengahnya berada. Saat masuk area, `prime` menunggu data di sekitar titik muncul lalu membangun cincin pertama; selebihnya tanpa layar loading. Hook tes `stream()` melaporkan jumlah mesh, data, unduhan tertunda, dibangun & dibuang.
+
+**Laut sebagai batas pulau (P1B-09c1)**: pemanggang menulis grid `sea`. Isinya jarak petak laut dari garis pantai `coast` dalam meter (0 = darat, kolam, atau sungai di darat), dan ikut dibelah per chunk. Area yang punya `coast` diberi `settings.sea = true`.
+
+- **Batas renang**: petak laut yang lebih jauh dari `WORLD_VECTOR.coast.limit` (10 m) tidak bisa dimasuki (`beyondSea`, `bodyBlocked`). Saat pemain mendorong ke sana, muncul pesan "Ombaknya makin gede, balik ke pantai yuk!" sekali; pesan aktif lagi setelah pemain mundur `rearm` m. Di darat tidak ada tembok, dan tes peta memastikan batas laut selalu tercapai sebelum tepi peta.
+- **Tampilan laut**:
+  - teratai tidak tumbuh di petak laut, dan alang-alang tidak tumbuh dalam `REEDS.search` dari laut (pantai pasir bersih);
+  - air laut diberi atribut `aSea`, jadi garis buih **ombak pantai** bergulir ke darat (`WATER.look.sea`);
+  - air sedalam `abyss` 1,6–2,5 m ke atas jadi pekat penuh;
+  - arus sungai memudar dalam `coast.mouth` m setelah masuk laut;
+  - pola air mengalir & air diam kini berbaur menurut kecepatan arus (`WATER.flow.blend`), tidak lagi berganti mendadak.
+- **Cakrawala**: area berlaut tidak memakai rok tanah. Gantinya bidang air dalam (`buildHorizon`, `horizonMesh`) mengelilingi peta sejauh `horizon` m, berlubang tepat seukuran peta, lalu memudar ke kabut.
