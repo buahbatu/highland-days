@@ -23,7 +23,7 @@
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
 | P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 65 | 70 | 🟡 |
-| P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 3 | 7 | 🟡 |
+| P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 4 | 7 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **110** | **290** | |
+| **Total** | | | **111** | **290** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1C-06b layar judul sinematik (mulai 2026-12-09; P1B dijeda sampai P1C selesai)
-**Task berikutnya:** P1C-03 · **Menunggu pilihan Pemain A:** P1B-07c (pola paving), P1B-08 (model karakter)
+**Sedang dikerjakan:** P1C-03 bersihkan riwayat git → repo baru bersih (mulai 2026-12-09; P1B dijeda sampai P1C selesai)
+**Task berikutnya:** P1C-04 · **Menunggu pilihan Pemain A:** P1B-07c (pola paving), P1B-08 (model karakter)
 
 ---
 
@@ -206,11 +206,11 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
 - [x] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · ✅ 2026-12-08 · CI 48084727402 hijau; + P6B backoffice, rencana monetisasi, nama baru (P1C-06)
 - [x] **P1C-02** Hapus konten pribadi dari game & repo: `src/content/personal/`, nama lengkap di manifest & teks UI, area/teks yang memakai nama asli diganti fiksi; tes & snapshot disesuaikan · Ref: 43 · ✅ 2026-12-09 · CI 48127210043 hijau; rumah_pemain "Rumahku", data pribadi & titik NPC keluarga dihapus
-- [ ] **P1C-03** Bersihkan **riwayat git** dari data pribadi (folder personal & nama lengkap di semua commit, persetujuan user 2026-12-08) → **repo baru `highland-days`** berisi riwayat bersih (pilihan user 2026-12-08), secrets/CI/Vercel dipasang ulang lewat CLI, repo lama dihapus setelah dikonfirmasi user, hapus deploy Vercel lama; repo privat memori & rahasia **dibuat ulang bersih** dengan nama baru (persetujuan user 2026-12-08); semua jejak nama lama diganti nama baru; email pembuat → noreply & nama pembuat → akun baru; perangkat lain tidak dimigrasi (user fokus di satu komputer, 2026-12-08) · Ref: 51
+- [~] **P1C-03** Bersihkan **riwayat git** dari data pribadi (folder personal & nama lengkap di semua commit, persetujuan user 2026-12-08) → **repo baru `highland-days`** berisi riwayat bersih (pilihan user 2026-12-08), secrets/CI/Vercel dipasang ulang lewat CLI, repo lama dihapus setelah dikonfirmasi user, hapus deploy Vercel lama; repo privat memori & rahasia **dibuat ulang bersih** dengan nama baru (persetujuan user 2026-12-08); semua jejak nama lama diganti nama baru; email pembuat → noreply & nama pembuat → akun baru; perangkat lain tidak dimigrasi (user fokus di satu komputer, 2026-12-08) · Ref: 51 · 🟡 mulai 2026-12-09
 - [ ] **P1C-04** Rombak dokumen teknis online: `02` (arsitektur), `11` (jam bersama), `30` (dunia bersama), `31` (voice bebas), `32` (akun publik & data) + **riset server dunia** (teknologi, kapasitas per server, biaya bulanan, anti-curang, interest management) → ADR · Ref: 02, 30, 31, 32
 - [ ] **P1C-05** Rombak dokumen isi: `16` (romansa antar pemain), `18` (NPC & keluarga fiksi), `19` (cerita fiksi, bab "kenalan" antar pemain), `14` (rumah per kawasan, kavling), `15` (buat karakter ala The Sims) · Ref: 14, 15, 16, 18, 19
 - [x] **P1C-06** Ganti nama game jadi **Highland Days: Back to Bandung** (pilihan user 2026-12-08): cek bentrok nama (Steam, Play Store, DJKI), judul & logo di layar judul, manifest/PWA, `<title>`, README & docs, nama repo GitHub & domain Vercel (URL lama dialihkan), sinkron perangkat lain · Ref: 00, 51 · ✅ 2026-12-09 · CI 48127210043 hijau; logo gambar (desain user via AI) + tombol pil, repo/Vercel/privat diganti nama; nama tidak bentrok di Steam/Play (cek DJKI di P16-10)
-- [~] **P1C-06b** **Layar judul baru** (masukan user 2026-12-08: "halaman intro kurang bagus"): latar = **kamera sinematik di dunia game asli** (pilihan user; terbang pelan dari kebun teh Lembang → sungai → pantai saat pagi/senja), tanpa karakter (tidak ada pemain khusus), diorama lama dihapus; logo emblem di atasnya; hemat di HP (memakai streaming chunk, tingkat kualitas) · Ref: 40, 10 · 🟡 mulai 2026-12-09
+- [x] **P1C-06b** **Layar judul baru** (masukan user 2026-12-08: "halaman intro kurang bagus"): latar = **kamera sinematik di dunia game asli** (pilihan user; terbang pelan dari kebun teh Lembang → sungai → pantai saat pagi/senja), tanpa karakter (tidak ada pemain khusus), diorama lama dihapus; logo emblem di atasnya; hemat di HP (memakai streaming chunk, tingkat kualitas) · Ref: 40, 10 · ✅ 2026-12-09 · CI 48166451425 hijau; drone mengitari Lembang (rute data-driven, putaran ≥ 60 dtk), tes default `?cinematic=0`
 
 **Kriteria selesai P1C:** semua dokumen konsisten dengan ADR-043, tidak ada data pribadi di game, repo & riwayat git; TODO siap dikerjakan lagi mulai P1B-10.
 
