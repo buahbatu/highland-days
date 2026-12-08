@@ -13,9 +13,10 @@
 | Peta | Skrip TypeScript `scripts/maps/` → `.tmj` *(sementara)*; diganti **dunia vektor** `scripts/world/` → data chunk (ADR-031, P1B-04) | Dunia organik bebas grid, mudah dites |
 | Pathfinding NPC | **EasyStar.js** | A* grid ringan |
 | Storage lokal | **IndexedDB** via `idb-keyval` | Kapasitas lebih besar dari localStorage |
-| Backend | **Supabase** | Auth, Postgres, Realtime, Storage dalam satu tempat, gratis |
-| Voice | **WebRTC** (bawaan browser) + TURN | Peer-to-peer, gratis |
-| Hosting | **Vercel** (Hobby) | Static hosting + serverless functions + cron, tanpa VPS |
+| Akun & data | **Supabase** | Auth, Postgres, Storage dalam satu tempat; Free selama uji, Pro saat rilis (`32`) |
+| Server dunia *(mulai P5-06)* | **Node.js + Colyseus** di **Fly.io** Singapura | Server otoritatif satu bahasa dengan game: logika & Command dipakai ulang (ADR-044) |
+| Voice *(mulai P11)* | **LiveKit** (SFU WebRTC, Cloud → bisa self-host) | Voice banyak pemain + TURN dalam satu layanan (ADR-044) |
+| Hosting game | **Vercel** | Static hosting + serverless functions + cron; Hobby selama uji, **Pro** saat ada monetisasi (Hobby hanya non-komersial) |
 | Testing | **Vitest** (unit), **Playwright** (smoke, opsional) | |
 | Kualitas | **ESLint** + **Prettier** | |
 
@@ -31,7 +32,7 @@
 | **LibreSprite / Piskel** | Pixel art (Aseprite kalau mau berbayar) |
 | **Blender** (opsional) | Model low-poly kalau tidak cukup dibentuk lewat kode |
 | **free-tex-packer** | Bikin texture atlas |
-| **Audacity** | Edit audio / suara kenangan |
+| **Audacity** | Edit audio |
 
 ### Extension VS Code yang Disarankan
 - ESLint, Prettier, Error Lens, GitLens, Vitest, Pretty TypeScript Errors
@@ -73,15 +74,16 @@ Buat `.env.example` (di-commit) dan `.env.local` (JANGAN di-commit).
 | `SUPABASE_URL` | Vercel function | Tidak |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel function saja | **YA** |
 | `CRON_SECRET` | Vercel Cron | **YA** |
-| `METERED_APP_NAME` | Vercel function (TURN, P11) | Tidak |
-| `METERED_API_KEY` | Vercel function saja (TURN, P11) | **YA** |
+| `METERED_APP_NAME` | (lama; diganti `LIVEKIT_*` di P11-05, ADR-044) | Tidak |
+| `METERED_API_KEY` | (lama; diganti `LIVEKIT_*` di P11-05, ADR-044) | **YA** |
 
 > Daftar lengkap & otoritatif ada di `51-otomasi-akun-env.md` §4 dan `.env.example` (dijaga sinkron oleh `tests/repo-config.test.ts`).
 
 > Aturan: variabel `VITE_*` ikut ter-bundle ke browser, jadi jangan pernah taruh secret di sana.
 
-## 5. Batas Free Tier
-Selalu cek angka terbaru di situs masing-masing. Untuk 2 pemain, semuanya jauh di bawah batas.
-- **Supabase Free**: project di-*pause* kalau tidak aktif ±7 hari, makanya pakai keep-alive cron (`32-backend-save.md` §8).
-- **Vercel Hobby**: hanya untuk pemakaian pribadi/non-komersial; cron maksimal 1x per hari.
-- **TURN gratis**: ada kuota bandwidth bulanan.
+## 5. Batas Free Tier & Biaya
+Selalu cek angka terbaru di situs masing-masing. Perkiraan biaya bulanan per tahap ada di ADR-044.
+- **Supabase Free**: project di-*pause* kalau tidak aktif ±7 hari, makanya pakai keep-alive cron selama uji (`32` §8). Rilis publik memakai **Pro**.
+- **Vercel Hobby**: hanya untuk pemakaian pribadi/non-komersial; cron maksimal 1x per hari. Monetisasi (ADR-043) mewajibkan **Pro**.
+- **Fly.io**: bayar per detik mesin berjalan; server dunia rilis = performance-1x 2 GB (±US$33/bulan) + egress.
+- **LiveKit Cloud**: paket gratis untuk uji (kuota menit WebRTC), paket berbayar saat rilis; menit voice dipantau (P5-11).

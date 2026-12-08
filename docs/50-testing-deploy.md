@@ -79,19 +79,19 @@ Skenario minimal per fase dicantumkan di kriteria selesai fase di `TODO.md`, dan
 `scripts/simulate-economy.ts`: menjalankan 1–3 tahun game secara headless dengan strategi pemain sederhana (bertani saja / kerja saja / campuran), lalu mencetak kurva uang per minggu. Bandingkan dengan target di `13` §7. Dijalankan AI setiap ada perubahan harga besar.
 
 ## 4. E2E Multiplayer (otomatis)
-- Playwright membuka **2 browser context** (A & B) dan login memakai akun tes `TEST_A_*` & `TEST_B_*` (dibuat otomatis, `51` §4) di **household tes** terpisah.
-- Skenario wajib (mengotomasi checklist `30` §12):
-  - Saling melihat gerak (posisi B di layar A mendekati posisi asli, toleransi < 1 tile)
-  - Cangkul/tanam/panen sinkron + konflik panen bersamaan
-  - Host keluar → handover → progres utuh
-  - Putus koneksi 30 detik (`context.setOffline(true)`) → antrean terkirim
-  - Putus 2 menit → overlay pause → pulih
-  - Ganti hari hanya saat keduanya tidur
-  - Ajak → terima/tolak (peluk, bonceng)
+- `npm run e2e:mp` menyalakan **server dunia lokal** (`server/`, port acak) + Supabase project **dev**, lalu Playwright membuka **3+ browser context** yang login memakai akun tes otomatis (P5-10, `51` §4).
+- Skenario wajib (mengotomasi checklist `30` §13):
+  - Saling melihat gerak di chunk yang sama (toleransi < 0,5 m), tidak menerima pemain di luar cincin 3×3 chunk
+  - Cangkul/tanam/panen tersinkron; panen ladang orang lain ditolak server
+  - Rumah terkunci; masuk setelah izin pemilik
+  - Putus koneksi 10 detik (`context.setOffline(true)`) → tersambung ulang, antrean terkirim
+  - Putus 1 menit → overlay → bergabung ulang dengan progres utuh
+  - Blokir: pemain yang diblokir tidak terlihat, tidak bisa chat/ajak/telepon
+  - Bot curang (gerak terlalu cepat, Command tanpa hak) dikoreksi/ditolak dan tercatat
 - Lag disimulasikan dengan routing/throttle Playwright.
-- **Voice**: Chromium dijalankan dengan `--use-fake-ui-for-media-stream --use-fake-device-for-media-stream` untuk menguji koneksi WebRTC dan indikator bicara.
-- Household tes dibersihkan setelah tes (`afterAll`).
-- Kalau kuota Supabase gratis memungkinkan, pakai project **dev** terpisah. Kalau tidak, pakai project yang sama dengan household tes yang terisolasi oleh RLS.
+- **Voice**: Chromium dijalankan dengan `--use-fake-ui-for-media-stream --use-fake-device-for-media-stream` terhadap server LiveKit lokal (`livekit-server --dev`) untuk menguji langganan proximity & indikator bicara.
+- **Uji beban** (P6-11): skrip bot Node (klien Colyseus tanpa render) menyambung ratusan pemain bergerak acak ke server staging; dicatat tick time, CPU, memori, bandwidth per klien. Angka kapasitas final ditulis ke ADR-044.
+- Data tes dibersihkan setelah tes (`afterAll`) dan akun tes memakai awalan khusus supaya bisa dihapus massal.
 
 ## 5. Uji Visual oleh AI
 - Snapshot disimpan di `e2e/__screenshots__/` dan dibandingkan otomatis.

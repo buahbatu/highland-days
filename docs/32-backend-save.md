@@ -1,217 +1,147 @@
-# 32 · Backend (Supabase) & Save
+# 32 · Akun Publik, Backend & Save
+
+Game publik dengan akun wajib, 18+, daftar memakai kode (ADR-043). Supabase menyimpan akun & data, server dunia yang menulis progres (ADR-044).
 
 ## 1. Setup Supabase
-1. Buat project di supabase.com (region terdekat, misal Singapore).
-2. Simpan `Project URL` dan `anon/publishable key` ke `.env.local`.
-3. Semua perubahan skema ditulis sebagai file SQL di `supabase/migrations/NNN_nama.sql` (jangan klik-klik manual tanpa dicatat).
-4. Aktifkan Auth **Email + Password**. Sign up publik **dimatikan sejak awal** (ADR-015).
+1. Project dibuat otomatis lewat `npm run setup` (P5-01), region **Singapore**.
+2. `Project URL` & kunci publik masuk `.env.local`; service role hanya di Vercel env & secrets server dunia.
+3. Semua perubahan skema ditulis sebagai file SQL di `supabase/migrations/NNN_nama.sql` (tidak ada klik manual tanpa catatan).
+4. Auth **Email + Password** dengan **konfirmasi email**. Sign up langsung dari klien **dimatikan**: pendaftaran hanya lewat function `api/register` yang memeriksa kode (§2).
+5. Paket **Free** selama uji; **Pro** saat rilis publik (backup harian, tidak di-pause, kuota lebih besar).
 
-## 2. Auth & Household
-- 2 akun (A & B), **dibuat oleh kita lewat script admin** (`npm run setup`, Supabase Admin API). Tidak ada halaman daftar.
-- Layar login hanya berisi: **Masuk** dan **Lupa password**.
-- **Lupa password**: email dicek dulu lewat Vercel function (`api/password-reset.ts`, service role). Kalau email tidak terdaftar, tampilkan pesan "Email ini belum terdaftar". Kalau terdaftar, kirim email reset Supabase. Dibatasi rate limit (mis. 5×/jam per IP) supaya tidak dipakai menebak email.
-- Media personal **tidak pernah** di-`import` ke bundle JS (bundle bisa diunduh tanpa login). Media hanya diambil dari bucket privat setelah login (`43` §1).
-- Household A+B bisa langsung dibuat oleh script admin. Alur kode undangan di bawah tetap ada untuk household tes / cadangan.
-- Pemain A membuat **household** → mendapat **kode undangan** (6 karakter).
-- Pemain B memasukkan kode → bergabung sebagai role `B`.
-- Maksimal 2 anggota per household (dicek di fungsi SQL `join_household`).
+## 2. Daftar, Masuk & Kode
+### Daftar (P5-02, P5-03)
+1. Pemain mengisi **kode undangan/redeem**, email, password, tanggal lahir, dan mencentang persetujuan (syarat layanan, kebijakan privasi, panduan komunitas).
+2. `api/register` (Vercel function, service role):
+   - rate limit per IP (5 percobaan/jam) & per kode;
+   - umur dari tanggal lahir **≥ 18 tahun**, kalau kurang ditolak dengan pesan ramah (tanggal lahir tidak disimpan, hanya tahun lahir & waktu konfirmasi);
+   - fungsi SQL `redeem_code(code)` mengunci baris kode, cek kedaluwarsa & sisa pakai, lalu menambah pemakaian secara atomik;
+   - membuat user Supabase (email konfirmasi dikirim) + baris `profiles`.
+3. Setelah email dikonfirmasi & login pertama: **buat karakter** (nama, bentuk dasar, asal kawasan; `15`), lalu pilih server.
 
-## 3. Skema Tabel
+### Masuk & lupa password
+- Layar masuk: **Masuk**, **Daftar (pakai kode)**, **Lupa password**.
+- Lupa password memakai alur Supabase biasa dengan pesan **generik** ("Kalau email terdaftar, link reset sudah dikirim"), supaya email orang lain tidak bisa ditebak. Rate limit bawaan Supabase + per IP.
+- Satu akun = satu karakter utama (karakter tambahan bisa dipertimbangkan nanti, Backlog).
+
+### Kode
+| Jenis | Dibuat oleh | Isi |
+|---|---|---|
+| **Undangan admin** | Backoffice (P6B-05) | batas pakai (1–1000), kedaluwarsa, catatan |
+| **Undangan pemain** | Pemain lama (P6B-08) | 1 pakai per kode, kuota per pemain (mis. 3/bulan) |
+| **Redeem** | Backoffice | sama dengan undangan admin, bisa memberi hadiah awal (item/diamond) |
+
+Kode 8 karakter tanpa huruf mirip (tanpa `0/O`, `1/I/L`). Pemakaian dicatat di `code_redemptions` (siapa, kapan) untuk menelusuri spam.
+
+## 3. Skema Tabel (garis besar)
 ```sql
--- 001_init.sql
-create table public.households (
-  id uuid primary key default gen_random_uuid(),
-  name text not null default 'Rumah Kita',
-  invite_code text unique not null,
-  created_at timestamptz not null default now()
-);
+-- akun & profil
+profiles(user_id pk → auth.users, display_name unique, birth_year int, adult_confirmed_at timestamptz,
+         origin_area text, look jsonb, bio text, created_at, deleted_at)
+admins(user_id pk → auth.users, role text check (role in ('owner','moderator')))
 
-create table public.household_members (
-  household_id uuid not null references public.households(id) on delete cascade,
-  user_id uuid not null references auth.users(id) on delete cascade,
-  role text not null check (role in ('A','B')),
-  joined_at timestamptz not null default now(),
-  primary key (household_id, user_id),
-  unique (household_id, role)
-);
+-- kode
+invite_codes(code pk, kind text check (kind in ('admin','player','redeem')), created_by uuid,
+             max_uses int, used int default 0, expires_at timestamptz, reward jsonb, note text, created_at)
+code_redemptions(code → invite_codes, user_id → auth.users, redeemed_at, primary key (code, user_id))
 
-create table public.world_saves (
-  household_id uuid primary key references public.households(id) on delete cascade,
-  schema_version int not null,
-  version bigint not null default 0,
-  data jsonb not null,
-  updated_by uuid references auth.users(id),
-  updated_at timestamptz not null default now()
-);
+-- server dunia & save (ditulis server dunia dengan service role)
+world_servers(id text pk, name, region, url, capacity int, online int, status text, heartbeat_at)
+world_states(server_id pk → world_servers, schema_version int, version bigint, data jsonb, updated_at)
+player_saves(user_id pk → auth.users, server_id → world_servers, schema_version int, version bigint,
+             data jsonb, updated_at)
+plots(server_id, plot_id, area text, kind text check (kind in ('home','field')), owner uuid,
+      data jsonb, version bigint, primary key (server_id, plot_id))
+save_snapshots(id, kind text check (kind in ('world','player','plot')), ref text, data jsonb, created_at)
 
-create table public.player_saves (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  household_id uuid not null references public.households(id) on delete cascade,
-  schema_version int not null,
-  version bigint not null default 0,
-  data jsonb not null,
-  updated_at timestamptz not null default now()
-);
+-- sosial
+friendships(a uuid, b uuid, status text check (status in ('pending','accepted')), requested_by uuid,
+            created_at, primary key (a, b), check (a < b))
+relationships(a uuid, b uuid, stage text, since timestamptz, primary key (a, b), check (a < b)) -- 16
+blocks(blocker uuid, blocked uuid, created_at, primary key (blocker, blocked))
+chat_messages(id, kind text check (kind in ('direct','nearby')), from_user, to_user, server_id,
+              text varchar(500), created_at)
+mailbox(id, from_user, to_user, kind text check (kind in ('letter','voice','gift','system')),
+        body, storage_path, payload jsonb, read_at, created_at)
 
-create table public.mailbox (
-  id uuid primary key default gen_random_uuid(),
-  household_id uuid not null references public.households(id) on delete cascade,
-  from_user uuid references auth.users(id),
-  to_user uuid references auth.users(id),
-  kind text not null check (kind in ('letter','voice','gift','system')),
-  body text,
-  storage_path text,
-  payload jsonb,
-  read_at timestamptz,
-  created_at timestamptz not null default now()
-);
-
-create table public.chat_messages (
-  id bigint generated always as identity primary key,
-  household_id uuid not null references public.households(id) on delete cascade,
-  from_user uuid not null references auth.users(id),
-  text text not null check (char_length(text) <= 500),
-  created_at timestamptz not null default now()
-);
-
-create table public.save_snapshots (            -- backup harian (simpan 14 terakhir)
-  id bigint generated always as identity primary key,
-  household_id uuid not null references public.households(id) on delete cascade,
-  kind text not null check (kind in ('world','player')),
-  owner uuid,
-  data jsonb not null,
-  created_at timestamptz not null default now()
-);
+-- keamanan & backoffice
+reports(id, reporter, reported, kind text, context jsonb, status text, handled_by, created_at, handled_at)
+sanctions(id, user_id, kind text check (kind in ('warning','mute','suspend','ban')), until timestamptz,
+          reason text, by_admin, created_at)
+wallet_ledger(id, user_id, currency text check (currency in ('coin','diamond')), delta bigint,
+              reason text, source text, by_admin uuid, created_at)            -- semua perubahan diamond & koreksi admin
+admin_audit(id, admin_id, action text, target uuid, detail jsonb, reason text not null, created_at)
 ```
+- Uang biasa (koin) tinggal di `player_saves.data`; **diamond** & semua penyesuaian admin dicatat di `wallet_ledger` supaya bisa diaudit dan dikembalikan.
+- `chat_messages` kind `nearby` hanya disimpan untuk keperluan laporan (§6).
 
-## 4. Row Level Security
+## 4. Hak Akses (Row Level Security)
+Prinsip: **klien membaca miliknya sendiri, server & function menulis**.
+
+| Tabel | Klien (role `authenticated`) | Server dunia / function (service role) |
+|---|---|---|
+| `profiles` | baca semua kolom publik (nama, look, bio, asal kawasan); ubah `bio`/`look` milik sendiri lewat RPC | semua |
+| `player_saves`, `world_states`, `plots`, `save_snapshots` | **baca** save sendiri saja; tidak bisa menulis | semua |
+| `friendships`, `blocks` | baca baris yang melibatkan diri sendiri; ubah lewat RPC (`request_friend`, `accept_friend`, `block_user`) | semua |
+| `relationships` | baca miliknya | ditulis server dunia (alur `16`) |
+| `chat_messages`, `mailbox` | baca yang dikirim/diterima sendiri, tidak termasuk dari pemain yang diblokir | ditulis server dunia / function |
+| `reports` | buat laporan (insert), baca laporan sendiri | semua (backoffice) |
+| `invite_codes`, `code_redemptions`, `sanctions`, `wallet_ledger`, `admin_audit`, `admins`, `world_servers` | tidak bisa (kecuali baca `world_servers` & kode undangan miliknya) | semua |
+
 ```sql
--- 002_rls.sql
-create or replace function public.is_member(hid uuid)
-returns boolean language sql stable security definer set search_path = public as $$
-  select exists (
-    select 1 from public.household_members
-    where household_id = hid and user_id = auth.uid()
-  );
-$$;
-
-alter table public.households        enable row level security;
-alter table public.household_members enable row level security;
-alter table public.world_saves       enable row level security;
-alter table public.player_saves      enable row level security;
-alter table public.mailbox           enable row level security;
-alter table public.chat_messages     enable row level security;
-alter table public.save_snapshots    enable row level security;
-
-create policy "member read household" on public.households
-  for select using (public.is_member(id));
-create policy "member read members" on public.household_members
-  for select using (public.is_member(household_id));
-
-create policy "member rw world" on public.world_saves
-  for all using (public.is_member(household_id)) with check (public.is_member(household_id));
-
-create policy "member read player saves" on public.player_saves
-  for select using (public.is_member(household_id));
-create policy "own write player save" on public.player_saves
-  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
-
-create policy "member rw mailbox" on public.mailbox
-  for all using (public.is_member(household_id)) with check (public.is_member(household_id));
-create policy "member rw chat" on public.chat_messages
-  for all using (public.is_member(household_id))
-  with check (public.is_member(household_id) and from_user = auth.uid());
-create policy "member rw snapshots" on public.save_snapshots
-  for all using (public.is_member(household_id)) with check (public.is_member(household_id));
+-- contoh pola
+alter table public.player_saves enable row level security;
+create policy "baca save sendiri" on public.player_saves
+  for select to authenticated using (user_id = auth.uid());
+-- tidak ada policy insert/update/delete untuk authenticated → hanya service role yang bisa menulis
 ```
-Pembuatan household & join dilakukan lewat fungsi `security definer` (`create_household()`, `join_household(code)`) yang memvalidasi batas 2 anggota.
+Backoffice (P6B-05) adalah aplikasi terpisah yang memanggil function admin; function mengecek tabel `admins` dan menulis `admin_audit` untuk setiap aksi.
 
-## 5. Realtime Authorization (channel privat)
-```sql
--- 003_realtime.sql  (cek docs "Realtime Authorization" Supabase terbaru)
-create policy "household members receive" on realtime.messages
-  for select to authenticated
-  using (exists (
-    select 1 from public.household_members m
-    where m.user_id = auth.uid()
-      and realtime.topic() = 'household:' || m.household_id::text
-  ));
+## 5. Storage
+- Bucket **privat** `media`: `{userId}/voice/…` (voice note, `31` §2), `{userId}/photos/…` (foto dalam game, WebP).
+- Klien tidak mengunggah langsung ke folder orang lain: upload & pembuatan signed URL lewat function yang mengecek pertemanan & blokir.
+- Signed URL berlaku 1 jam.
 
-create policy "household members send" on realtime.messages
-  for insert to authenticated
-  with check (exists (
-    select 1 from public.household_members m
-    where m.user_id = auth.uid()
-      and realtime.topic() = 'household:' || m.household_id::text
-  ));
-```
-Client: `supabase.channel('household:<id>', { config: { private: true } })`.
-
-## 6. Storage
-- Bucket **privat** `media`: `{householdId}/voice/…`, `{householdId}/photos/…`, `{householdId}/personal/…`.
-- Policy: akses hanya jika folder pertama = household milik user:
-```sql
-create policy "household media" on storage.objects for all to authenticated
-  using (bucket_id = 'media' and public.is_member(((storage.foldername(name))[1])::uuid))
-  with check (bucket_id = 'media' and public.is_member(((storage.foldername(name))[1])::uuid));
-```
-- Akses file via **signed URL**.
+## 6. Privasi & Data (UU PDP)
+- **Data minimal**: email, password (dikelola Supabase), tahun lahir + waktu konfirmasi 18+, nama tampilan & karakter. Tanpa nama asli, alamat, nomor HP, atau foto wajah.
+- **Persetujuan** syarat layanan & kebijakan privasi saat daftar (versi yang disetujui dicatat).
+- **Hapus akun** (P6B-06) dari pengaturan: profil & save dihapus, kavling dikembalikan, chat & voice note dianonimkan/dihapus; selesai ≤ 30 hari (ada masa batal 7 hari). **Unduh data saya** dalam JSON.
+- **Masa simpan**: chat dekat 30 hari, pesan pribadi sampai dihapus pemilik/akun, voice note 90 hari, laporan & sanksi 1 tahun setelah selesai, `admin_audit` & `wallet_ledger` 5 tahun (keperluan transaksi).
+- Data pemain yang diblokir tidak pernah dikirim ke pemblokir (chat, posisi, voice, profil detail).
 
 ## 7. Save Game
 ### Skema & Versi
-- Save divalidasi dengan **zod** (`src/save/schema.ts`), memiliki `schemaVersion`.
-- Setiap perubahan struktur save → naikkan `schemaVersion` + tambah migrasi `src/save/migrations/vN_to_vN+1.ts` + test.
+- Save divalidasi **zod** (`src/save/schema.ts`), punya `schemaVersion`. Setiap perubahan struktur → naikkan versi + migrasi `src/save/migrations/vN_to_vN+1.ts` + test. Server dunia & klien memakai schema & migrasi yang sama.
 
 ### Strategi Penyimpanan
 | Lapisan | Kapan | Isi |
 |---|---|---|
-| **IndexedDB lokal** | Setiap perubahan penting (debounce 2 detik) | World (cache) + player |
-| **Cloud** (Supabase) | Host: tiap jam game, Day Tick, keluar. Player: tiap 2 menit & keluar | World + player |
-| **Snapshot** | Setiap Day Tick (host), simpan 14 terakhir | Backup |
-| **Export manual** | Dari menu Pengaturan | File `.json` |
+| **Server dunia → Postgres** | data berubah: tiap 30 detik, saat pemain keluar, saat Day Tick, saat server dimatikan | `player_saves`, `plots`, `world_states` |
+| **Snapshot** | tiap Day Tick nyata pertama per hari kalender (simpan 14 terakhir per pemain & server) | backup |
+| **IndexedDB lokal** | sebelum server dunia ada (P2–P4): save lokal penuh; setelah online: hanya cache aset, pengaturan & antrean Command | — |
+| **Export manual** | P2-09, mode lokal saja | File `.json` |
 
 ### Optimistic Concurrency
 ```sql
-create or replace function public.save_world(p_household uuid, p_expected bigint, p_schema int, p_data jsonb)
-returns bigint language plpgsql security invoker as $$
+create or replace function public.save_player(p_user uuid, p_expected bigint, p_schema int, p_data jsonb)
+returns bigint language plpgsql security definer set search_path = public as $$
 declare v bigint;
 begin
-  update public.world_saves
-     set data = p_data, schema_version = p_schema, version = version + 1,
-         updated_by = auth.uid(), updated_at = now()
-   where household_id = p_household and version = p_expected
+  update public.player_saves
+     set data = p_data, schema_version = p_schema, version = version + 1, updated_at = now()
+   where user_id = p_user and version = p_expected
   returning version into v;
   if v is null then raise exception 'VERSION_CONFLICT'; end if;
   return v;
 end $$;
+revoke all on function public.save_player from public, authenticated;
 ```
-- `VERSION_CONFLICT` → ambil versi terbaru, lalu bandingkan. Host yang sedang aktif adalah sumber kebenaran; kalau ragu, tampilkan pilihan ke pemain dengan ringkasan (hari/uang) kedua versi.
+- `VERSION_CONFLICT` berarti ada server lain yang menulis lebih dulu (mis. pemain pindah server saat server lama belum selesai menyimpan): server memuat ulang versi terbaru lalu menerapkan ulang perubahannya; kalau tidak bisa, versi terbaru menang dan kejadian dicatat.
+- Pemain hanya boleh aktif di satu server; saat pindah, server lama menyimpan dulu sebelum server baru memuat.
 
-### Load Saat Login
-1. Ambil cloud save & local save.
-2. Pakai yang `version` lebih tinggi. Kalau sama, pakai `updated_at` terbaru.
-3. Jalankan migrasi bila `schemaVersion` lebih lama.
-4. Validasi zod. Kalau gagal → pakai snapshot terakhir yang valid + log error.
+### Pindahan dari save lokal
+Saat pemain pertama kali masuk server dunia (P5-08), save lokal mode P2–P4 **tidak** diimpor (progres uji, bukan progres publik); pemain mulai baru di dunia bersama.
 
-## 8. Keep-Alive (cegah Supabase pause)
-`api/keepalive.ts` (Vercel Function):
-```ts
-import { createClient } from '@supabase/supabase-js';
-
-export async function GET(request: Request) {
-  if (request.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
-    return new Response('Unauthorized', { status: 401 });
-  }
-  const sb = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
-  const { error } = await sb.from('households').select('id').limit(1);
-  return Response.json({ ok: !error, at: new Date().toISOString() });
-}
-```
-`vercel.json`:
-```json
-{ "crons": [{ "path": "/api/keepalive", "schedule": "0 1 * * *" }] }
-```
-Set `CRON_SECRET` di Vercel env. Vercel otomatis mengirim header `Authorization: Bearer <CRON_SECRET>`.
-
-## 9. Free Tier
-Jauh dari batas untuk 2 pemain. Pantau dashboard Supabase (DB size, storage, egress) sebulan sekali, terutama ukuran voice note & foto (kompres foto ke WebP).
+## 8. Operasional
+- Paket Supabase **Free** di-*pause* bila tidak aktif ±7 hari: selama uji, keep-alive harian lewat Vercel Cron `api/keepalive` (memakai `CRON_SECRET`). Setelah Pro + server dunia yang selalu menulis, keep-alive tidak diperlukan lagi.
+- Pemantauan biaya & kuota (P5-11): ukuran DB, storage (voice note & foto), egress Supabase; CPU/egress Fly; menit voice LiveKit. Dirangkum di backoffice dan diperiksa bulanan.

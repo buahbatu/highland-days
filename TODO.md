@@ -34,13 +34,13 @@
 | P8 | HP, NPC, Dialog & Quest | v0.5 | 0 | 13 | ⬜ |
 | P9 | Kebutuhan, Mood & Hubungan | v0.6 | 0 | 12 | ⬜ |
 | P10 | Aktivitas | v0.7 | 0 | 12 | ⬜ |
-| P11 | Voice | v0.8 | 0 | 8 | ⬜ |
+| P11 | Voice | v0.8 | 0 | 7 | ⬜ |
 | P12 | Kendaraan & Peta Bandung | v0.9 | 0 | 10 | ⬜ |
 | P13 | Properti, Kredit & Pernikahan | v0.10 | 0 | 15 | ⬜ |
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **112** | **290** | |
+| **Total** | | | **112** | **289** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -63,7 +63,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P8 | 🟢 | P8-04 pathfinding & jadwal, P8-05 dialog berkondisi, P8-07 quest engine, P8-09 cutscene sinkron |
 | P9 | 🟢 | P9-04 meter hubungan, P9-07 gate event berdua, P9-09 pasangan offline |
 | P10 | 🟢 | P10-04 mode foto + Storage, P10-06 gua, P10-10 minigame versus pasangan |
-| P11 | 🔴 | kecuali P11-01 & P11-02 (🟢) |
+| P11 | 🔴 | kecuali P11-01 (🟢) |
 | P12 | 🟢 | P12-01–03 art & map final, P12-05 sistem kendaraan, P12-07 bonceng sinkron |
 | P13 | 🟢 | P13-01 kredit, P13-04 dekor realtime, P13-11 aset bersama |
 | P14 | 🟢 | — |
@@ -389,11 +389,11 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## P11 · Voice
 - [ ] **P11-01** Blip suara karakter (WebAudio, profil per karakter) · Ref: 31
-- [ ] **P11-02** Pemutar suara kenangan (+ subtitle opsional) · Ref: 31
+- [-] **P11-02** Pemutar suara kenangan (+ subtitle opsional) · Ref: 31 · ❌ dibatalkan 2026-12-09: tanpa konten pribadi (ADR-043)
 - [ ] **P11-03** Voice note: rekam, upload, mailbox, signed URL, putar · Ref: 31, 32
 - [ ] **P11-04** Lampirkan voice note ke hadiah · Ref: 31
-- [ ] **P11-05** `api/turn-credentials.ts` + konfigurasi STUN/TURN + env TURN disinkron ke Vercel (`env:sync`) · Ref: 31, 51
-- [ ] **P11-06** Voice chat WebRTC + signaling via channel · Ref: 31
+- [ ] **P11-05** Akun **LiveKit** (Cloud) + token dari server dunia + env `LIVEKIT_*` menggantikan `METERED_*` (`.env.example`, `doctor`, `setup`, docs/51; ADR-044) · Ref: 31, 51
+- [ ] **P11-06** Voice proximity lewat LiveKit: satu room per server dunia, langganan jalur pemain dekat dari indeks chunk, blokir ditegakkan server · Ref: 31, 30
 - [ ] **P11-07** Proximity gain + indikator bicara + push-to-talk/open mic · Ref: 31
 - [ ] **P11-08** App Telepon (panggil, ringtone, angkat, fallback voice note) · Ref: 31
 

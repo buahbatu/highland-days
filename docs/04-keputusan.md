@@ -31,6 +31,7 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Konsekuensi**: Komunikasi Phaser ↔ UI hanya lewat EventBus + store.
 
 ### ADR-006 · Host-authoritative tanpa server sendiri
+- **Status**: Diganti oleh ADR-043 & ADR-044 (server dunia otoritatif).
 - **Konteks**: Hanya 2 pemain, tanpa VPS.
 - **Keputusan**: Pemain yang online duluan menjadi **host**: menjalankan jam, cuaca, NPC, dan memvalidasi Command. Pemain lain mengirim Command ke host. Host menyimpan ke DB.
 - **Konsekuensi**: Perlu mekanisme handover saat host keluar (`30-multiplayer.md`).
@@ -82,7 +83,7 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Konsekuensi**: `GH_TOKEN` di `.env.local` tidak wajib (opsional untuk CI/mesin lain). Folder `.vercel-cli/` wajib di-`.gitignore`. Kalau repo dipindah folder, config lokal ikut karena tersimpan di `.git/config`.
 
 ### ADR-015 · Login tertutup tanpa registrasi publik
-- **Status**: Diterima (2026-11-23, keputusan user)
+- **Status**: Diganti oleh ADR-043 (daftar publik dengan kode undangan/redeem, 18+; detail `32` §2)
 - **Konteks**: Game hanya untuk 2 orang, sedangkan URL Vercel bisa dibuka siapa saja.
 - **Keputusan**: Sign up publik dimatikan sejak awal. Akun A & B dibuat oleh kita lewat script admin. Layar login hanya punya **Masuk** dan **Lupa password**. Lupa password **mendeteksi apakah email terdaftar** (lewat Vercel function + service role) sebelum mengirim email reset.
 - **Alasan**: Tidak ada orang asing yang bisa masuk. Pesan "email belum terdaftar" lebih jelas untuk 2 pemain daripada pesan generik.
@@ -335,8 +336,38 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
   10. **Monetisasi direncanakan** (rencana user, desain rinci menyusul): pemain yang tidak sabar bisa **membeli uang game, diamond (mata uang premium)**, atau **mempercepat waktu**. Karena jam dunia dipakai bersama, "skip waktu" tidak memutar jam dunia, melainkan **mempercepat proses milik sendiri** (tanaman tumbuh, bangunan/renovasi selesai, energi pulih). Saldo & pembelian hanya dicatat di server. Sebelum dibuat perlu riset: payment gateway Indonesia, aturan PSE/pajak, kebijakan refund, dan batas supaya tidak pay-to-win untuk fitur romansa.
   11. **Nama baru: _Highland Days: Back to Bandung_** (pilihan user, 2026-12-08), menggantikan nama lama yang terikat ke kisah pribadi. Penggantian di game, repo & domain dikerjakan di P1C-06.
 - **Alasan**: tujuan baru game (bertemu pasangan) butuh dunia publik yang ramai. Konten fiksi melindungi privasi orang sungguhan. Jam bersama adalah satu-satunya cara banyak pemain berbagi satu dunia.
-- **Belum diputuskan (diriset sebelum fase online)**: teknologi **server dunia otoritatif**. Supabase Realtime cocok untuk 2 pemain, tapi untuk ratusan pemain dengan posisi 10 Hz dan voice kemungkinan perlu server game sendiri (mis. Colyseus/Node di Fly.io atau Railway) + **interest management** (hanya mengirim pemain di sekitar). Hal lain yang diriset bersamaan: kapasitas per server, biaya bulanan, cara mencegah curang, kepemilikan kavling rumah & ladang, verifikasi usia, dan moderasi voice.
+- **Riset (sudah diputuskan di ADR-044, P1C-04)**: teknologi **server dunia otoritatif**. Supabase Realtime cocok untuk 2 pemain, tapi untuk ratusan pemain dengan posisi 10 Hz dan voice kemungkinan perlu server game sendiri (mis. Colyseus/Node di Fly.io atau Railway) + **interest management** (hanya mengirim pemain di sekitar). Hal lain yang diriset bersamaan: kapasitas per server, biaya bulanan, cara mencegah curang, kepemilikan kavling rumah & ladang, verifikasi usia, dan moderasi voice.
 - **Konsekuensi**: dokumen `00`, `02`, `11`, `16`, `18`, `19`, `30`, `31`, `32`, `43` & `AGENTS.md` direvisi. TODO disusun ulang: P2 (jam bersama), P5 (akun publik & server dunia), P6 (dunia online bersama), fase baru **Keamanan & Komunitas**, dan task yang bergantung pada konten pribadi dibatalkan atau dibuat fiksi. Memori Claude tentang data pribadi tidak lagi dipakai untuk konten game.
+
+### ADR-044 · Server dunia otoritatif: Node.js + Colyseus di Fly.io Singapura, voice LiveKit, Supabase untuk akun & data (riset P1C-04, 2026-12-09)
+- **Status**: Diterima (riset; angka kapasitas & biaya dikonfirmasi lewat uji beban P6-11). **Mengganti** ADR-006 (host dari pemain) dan rencana WebRTC P2P + TURN untuk voice.
+- **Konteks**: ADR-043 menjadikan game satu dunia online untuk ±100–200 pemain per server. Supabase Realtime (Broadcast/Presence) tidak punya logika server: tidak bisa memvalidasi aksi, menjalankan jam & NPC bersama, atau memilih siapa menerima posisi siapa. WebRTC P2P tidak bisa dipakai untuk voice banyak orang (tiap pemain harus mengirim suaranya ke semua pemain lain).
+- **Pilihan yang dibandingkan**:
+
+  | Pilihan | Kelebihan | Kekurangan |
+  |---|---|---|
+  | **Colyseus** (Node.js, TypeScript, MIT) | Bahasa sama dengan game: logika murni `src/systems/*/logic.ts` & Command dipakai ulang di server tanpa ditulis ulang. Room, matchmaking, reconnect, sinkron state delta (`@colyseus/schema`), dan `StateView` per klien sudah ada | Satu Room jalan di satu proses (satu inti CPU), jadi kapasitas per server dibatasi CPU. `StateView` belum dioptimalkan untuk data besar, sehingga posisi pemain dikirim lewat pesan biner sendiri |
+  | Nakama (Go, Apache 2.0) | Sangat cepat, fitur sosial lengkap (teman, chat, grup) | Logika match ditulis dalam Go/Lua/TS runtime terbatas: logika game harus ditulis dua kali. Butuh CockroachDB/Postgres sendiri. Lebih berat dioperasikan |
+  | Server WebSocket sendiri (`uWebSockets.js`) | Paling ringan & paling bebas | Reconnect, room, matchmaking & serialisasi delta dibuat sendiri: kerja berbulan-bulan |
+  | Supabase Realtime saja | Tanpa server tambahan | Tidak otoritatif (mudah dicurangi), tanpa interest management, ada kuota pesan |
+- **Keputusan**:
+  1. **Server dunia** = proses Node.js 24 + **Colyseus** (versi stabil terbaru saat P5-06), folder `server/` di repo yang sama, memakai ulang `src/core` (Command, dispatcher, RNG), `src/systems/*/logic.ts` & `src/content` (zod). Satu **Room `world`** = satu salinan Bandung ("Bandung 1", "Bandung 2", …).
+  2. **Hosting**: **Fly.io region `sin` (Singapura)**, latensi ±15–40 ms dari Indonesia. Satu server dunia = satu Fly Machine **performance-1x 2 GB** (CPU khusus, ±US$33/bulan). Staging & uji = shared-cpu (±US$2–6/bulan, mati sendiri saat sepi). Deploy otomatis dari CI dengan `flyctl` (token di GitHub secrets), health check HTTP `/health`. Cadangan bila biaya Fly naik: VPS Hetzner Singapura dengan Docker yang sama.
+  3. **Kapasitas**: target **150 pemain per server**, batas keras **200**. Tick server **20 Hz** (simulasi), posisi dikirim **10 Hz** hanya saat bergerak, NPC 4 Hz. Server penuh → pemain memilih server lain; server baru dibuat dengan skrip `npm run ops:server -- add` (tidak ada autoscaling di tahap awal).
+  4. **Interest management** memakai **grid chunk 64 m** yang sudah dipakai streaming dunia (ADR-032): klien hanya menerima pemain, NPC & objek di **cincin 3×3 chunk** di sekitarnya (±96 m), maksimal **40 pemain terdekat** dikirim tiap tick. Pemain di luar cincin hanya tampil di app Peta (teman).
+  5. **Supabase** tetap untuk **Auth** (email + password, kode undangan), **Postgres** (akun, profil, save, sosial, laporan, log audit) & **Storage** (voice note, foto). Server dunia memverifikasi **JWT Supabase** saat pemain bergabung dan menulis save memakai service role. Klien tidak pernah menulis save langsung.
+  6. **Voice** = **LiveKit** (SFU WebRTC, open source Apache 2.0): mulai dari **LiveKit Cloud** (paket gratis untuk uji, paket berbayar saat rilis), bisa pindah ke LiveKit self-host di Fly bila lebih murah. Token LiveKit dibuat server dunia, hanya untuk pemain yang sudah login & tidak diblokir. TURN sudah termasuk LiveKit, jadi rencana TURN Metered dihapus. Detail `31`.
+  7. **Anti-curang (server otoritatif)**: klien hanya mengirim **niat** (gerak, Command); server memvalidasi semua Command dengan handler yang sama + cek kepemilikan, jarak (pemain harus dekat objek), energi & isi inventori; uang, diamond & item **hanya diubah server**; kecepatan gerak dicek (maks. kecepatan × dt + toleransi 20%, lewat batas → posisi dikoreksi & dicatat); rate limit pesan per klien (gerak 15/dtk, Command 10/dtk, chat 1/dtk); payload divalidasi zod; pelanggaran berulang → kick + catatan untuk backoffice.
+  8. **Jam bersama** dihitung dari waktu nyata server (`epoch` per server), bukan disimpan sebagai angka yang berjalan: semua pemain & semua server melihat jam yang sama walau server di-restart. Detail `11` §1.
+- **Perkiraan biaya bulanan** (US$, harga publik Desember 2026, cek ulang sebelum P5-06):
+
+  | Tahap | Isi | Perkiraan |
+  |---|---|---|
+  | Uji tertutup (≤ 30 pemain) | Fly shared-cpu 1 mesin, Supabase Free, LiveKit Cloud gratis, Vercel Hobby | ±5 |
+  | Rilis, 1 server (≤ 200 pemain) | Fly performance-1x (33) + egress ±300 GB (±12), Supabase Pro (25), LiveKit Cloud paket berbayar (±50, naik sesuai menit voice), Vercel Pro (20, wajib untuk pemakaian komersial/monetisasi) | ±140 |
+  | Tiap server dunia tambahan | Fly performance-1x + egress, menit voice bertambah | ±45–100 |
+- **Alasan**: satu bahasa di klien & server membuat aturan game hanya ditulis sekali (Command yang sama dijalankan klien untuk prediksi dan server untuk kebenaran). Colyseus sudah menyelesaikan bagian sulit (room, reconnect, delta state) tanpa mengikat ke layanan berbayar. Fly.io bisa diatur penuh lewat CLI (sesuai aturan otomasi `51`) dan punya region Singapura. LiveKit menyelesaikan voice banyak orang + TURN dalam satu layanan dengan jalur pindah ke self-host.
+- **Konsekuensi**: dokumen `01`, `02`, `11`, `30`, `31`, `32` ditulis ulang untuk dunia publik. Task P5-06 membuat prototipe server (Room `world`, JWT Supabase, health check, deploy Fly dari CI). P6-02 memakai grid chunk untuk interest management. P6-11 menguji beban dengan ratusan klien bot dan menetapkan angka kapasitas final; kalau 150 tidak tercapai di performance-1x, Room dipecah per wilayah pulau (tetap satu dunia bagi pemain, pindah Room saat menyeberang batas). Dependensi baru (`colyseus`, `@colyseus/sdk`, `livekit-client`, `livekit-server-sdk`) baru dipasang di task yang memakainya.
 
 ### ADR-0XX · Judul singkat
 - **Status**: Diusulkan / Diterima / Diganti oleh ADR-0YY

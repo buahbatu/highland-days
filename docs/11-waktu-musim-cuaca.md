@@ -1,16 +1,26 @@
 # 11 · Waktu, Musim & Cuaca
 
-## 1. Jam Game
+## 1. Jam Bersama (ADR-043, ADR-044)
+Semua pemain di semua server melihat jam, hari, musim & tahun yang **sama**. Jam tidak disimpan sebagai angka yang berjalan, tetapi **dihitung dari waktu nyata**:
+
+```ts
+const menitGame = Math.floor((sekarangMs - EPOCH_MS) / MS_PER_GAME_MINUTE); // MS_PER_GAME_MINUTE = 2500
+const jam = Math.floor(menitGame / 60) % 24; // 1 hari game = 24 jam game = 60 menit nyata
+const hariKe = Math.floor(menitGame / 1440); // hari sejak epoch
+```
+
 | Parameter | Nilai default (`balance.ts`) |
 |---|---|
-| 1 menit game | 0,7 detik nyata |
-| Hari dimulai | 06:00 |
-| Batas tidur | 02:00 (lewat dari ini → pingsan) |
-| Durasi 1 hari | 20 jam game ≈ **14 menit nyata** |
+| 1 menit game | **2,5 detik nyata** |
+| 1 hari game (24 jam game) | **60 menit nyata** |
+| 1 minggu | 7 jam nyata |
+| 1 musim (28 hari) | 28 jam nyata |
+| 1 tahun (4 musim) | ±4,7 hari nyata |
 | Tick UI | Tiap 10 menit game |
 
-- Waktu **berhenti** saat: menu/HP dibuka (hanya saat solo), dialog, cutscene.
-- Saat berdua online, waktu **tidak berhenti** waktu buka menu (seperti Stardew multiplayer).
+- `EPOCH_MS` tetap (satu angka di `balance.ts`), sama untuk semua server, sehingga jam tidak bergeser walau server di-restart.
+- Klien memakai jam server: saat bergabung, klien mengukur selisih jam perangkat dengan jam server (rata-rata beberapa ping, ala NTP) lalu menghitung jam sendiri. `world:tick` dari server (tiap menit game) hanya mengoreksi selisih. Sebelum server dunia ada (P2–P4), klien memakai jam perangkat dengan rumus yang sama.
+- Waktu **tidak pernah berhenti**: tidak ada pause saat membuka menu, dialog, atau cutscene (dunia dipakai bersama).
 
 ## 2. Kalender
 - 1 minggu = 7 hari (**Senin–Minggu**).
@@ -19,17 +29,18 @@
 - Hari libur (Minggu): toko tertentu tutup, pasar Gasibu buka.
 
 ## 3. Tidur & Ganti Hari
-- **Solo**: tidur → layar ringkasan hari (penjualan, quest, ulang tahun besok) → 06:00 hari berikutnya.
-- **Berdua**: hari berganti hanya jika **dua-duanya tidur**. Yang tidur duluan melihat layar "Menunggu {nama} tidur… 😴" dan masih bisa chat/voice.
-- **Pingsan 02:00**: bangun di rumah, energi hanya terisi 50%, kehilangan 5% uang ("biaya ojek pulang"), dan dapat moodlet "Kelelahan".
-- Saat ganti hari, host menjalankan **Day Tick** berurutan:
-  1. Penjualan Kotak Kirim
-  2. Tanaman tumbuh / layu
-  3. Ternak menghasilkan produk
-  4. Cicilan (setiap Senin)
-  5. Cuaca besok di-generate
+- **Tidur memulihkan energi tanpa melompati waktu** (ADR-043). Tidur di kasur memulihkan energi dengan cepat, karakter tampil tidur di rumah, dan pemain bisa bangun kapan saja.
+- **Lelah di malam hari**: setelah 24:00 game energi turun lebih cepat dan muncul moodlet "Ngantuk". Tidak ada pingsan, denda uang, atau hukuman lain (pilar cozy).
+- Pemain offline tidak kehilangan apa pun: tanaman & ternak **tidak mati** selama pemiliknya offline. Tanaman naik tahap mengikuti hari bersama hanya kalau sudah disiram (tanpa siram, tanaman berhenti tumbuh, tidak layu).
+- Setiap pergantian hari (06:00 game, sekali per jam nyata) server menjalankan **Day Tick** berurutan:
+  1. Penjualan Kotak Kirim semua pemain
+  2. Tanaman tumbuh (yang disiram kemarin)
+  3. Ternak menghasilkan produk (kalau diberi makan kemarin)
+  4. Cicilan (setiap Senin game)
+  5. Cuaca besok di-generate (seeded per server & hari)
   6. Jadwal NPC & event hari ini
-  7. Autosave
+  7. Simpan dunia ke database
+- Ringkasan hari (penjualan, quest, ulang tahun warga) muncul sebagai notifikasi saat pemain online pada pergantian hari, atau sekali saat login berikutnya (ringkasan sejak terakhir main).
 
 ## 4. Siang / Malam
 | Jam | Fase | Efek visual |
@@ -53,7 +64,7 @@ Implementasi (P1B-02b, ADR-030): titik kunci cahaya per jam di `src/config/light
 | 🍂 **Gugur** | Hangat, panen | Labu, ubi cilembu, kol, padi | Seren Taun (panen) · Festival Kuliner |
 | ❄️ **Dingin** | Sejuk, salju tipis | Hanya di greenhouse | Festival Lampion · Malam Tahun Baru |
 
-Hari terakhir musim: tanaman yang tidak cocok untuk musim berikutnya akan **layu**, dengan notifikasi H-3.
+Pergantian musim: tanaman yang tidak cocok untuk musim berikutnya **berhenti tumbuh (dorman)** sampai musimnya kembali atau dicabut pemiliknya, tidak layu (tanaman tidak mati saat pemilik offline, ADR-043). Notifikasi H-3.
 
 ## 6. Cuaca
 | Cuaca | Efek gameplay |
@@ -61,7 +72,7 @@ Hari terakhir musim: tanaman yang tidak cocok untuk musim berikutnya akan **layu
 | Cerah | Normal |
 | Berawan | Ikan tertentu muncul |
 | Hujan | Tanaman otomatis tersiram; NPC di dalam ruangan; moodlet "Kehujanan" kalau tanpa payung |
-| Badai | Sebagian toko tutup; ada risiko pagar rusak (perbaikan murah); bonus hangat kalau berdua di rumah 💗 |
+| Badai | Sebagian toko tutup; ada risiko pagar rusak (perbaikan murah); bonus hangat kalau pasangan serumah sama-sama di rumah 💗 |
 | Kabut | Hanya Lembang/Dago pagi; serangga & ikan langka |
 | Berangin | Festival layang-layang, kincir angin berputar |
 | Salju | Hanya musim Dingin; kebun luar tidak bisa ditanami |
@@ -78,9 +89,9 @@ Hari terakhir musim: tanaman yang tidak cocok untuk musim berikutnya akan **layu
 - Hari festival selalu **Cerah** (override).
 - Prakiraan cuaca besok dilihat di **app Cuaca** di HP atau TV rumah.
 
-## 7. Waktu Nyata (Real-World Date)
-Game membaca tanggal asli perangkat untuk event spesial (ultah, anniversary, dll.), lihat `19-quest-event-festival.md` §6. Tanggal asli **tidak** mengubah musim/kalender game.
+## 7. Tanggal Nyata
+Game membaca tanggal asli (jam server) untuk event dunia nyata yang sama bagi semua pemain, misalnya Tahun Baru, Agustusan, atau Ramadan (`19`). Tanggal asli **tidak** mengubah musim/kalender game. Tidak ada event yang memakai tanggal pribadi pemain selain ulang tahun karakter yang dipilih pemain sendiri.
 
-## 8. Catatan Multiplayer
-- Jam dijalankan **host** dan dikirim tiap menit game (`world:tick`). Klien melakukan interpolasi.
-- Waktu dunia **hanya berjalan saat ada minimal 1 pemain online**. Dunia membeku saat keduanya offline.
+## 8. Catatan Online
+- Jam & musim dihitung dari waktu nyata (§1), sehingga semua server sama. **Cuaca** di-generate per server dengan RNG seeded `(serverId, hari)`, jadi tiap salinan Bandung boleh punya cuaca berbeda.
+- Dunia tetap berjalan walau tidak ada pemain online: saat server hidup kembali, Day Tick yang terlewat dijalankan berurutan (maks. 7 hari terakhir, sisanya diringkas).

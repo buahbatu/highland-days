@@ -1,7 +1,7 @@
 # 02 · Arsitektur
 
 ## 1. Prinsip
-1. **Multiplayer-ready sejak hari pertama.** Semua perubahan state lewat **Command**, jadi nanti Command tinggal dikirim lewat jaringan.
+1. **Online-ready sejak hari pertama.** Semua perubahan state lewat **Command**. Sebelum online (P2–P4) Command dijalankan dispatcher lokal; setelah server dunia ada (P5–P6) Command yang sama dikirim ke **server dunia otoritatif** dan dijalankan handler yang sama di sana (ADR-044).
 2. **Logika murni terpisah dari engine (Three.js).** Aturan game (tumbuh tanaman, harga, cicilan, quest) ditulis sebagai fungsi murni yang bisa di-test tanpa browser.
 3. **Data-driven.** Konten = JSON di `src/content/`, kode = mesin. Menambah item/NPC/quest **tidak perlu** mengubah kode.
 4. **Modular per sistem.** Setiap sistem punya folder sendiri dan berkomunikasi lewat **EventBus** bertipe, tidak saling import sembarangan.
@@ -57,9 +57,11 @@ highland-days/
 │  ├─ input/                   # abstraksi input (keyboard/touch/gamepad → Action)
 │  ├─ ui/                      # Preact
 │  │  ├─ App.tsx  hud/  phone/  menus/  dialog/  components/  styles/
-│  ├─ net/
-│  │  ├─ supabase.ts  auth.ts  presence.ts  sync.ts  host.ts
-│  │  └─ voice/                # webrtc, proximity, voicenote
+│  ├─ net/                     # klien online (P5+)
+│  │  ├─ supabase.ts  auth.ts  # login, profil, sosial
+│  │  ├─ world.ts              # koneksi Colyseus ke server dunia, pesan, jam server
+│  │  ├─ predict.ts            # prediksi Command & rollback
+│  │  └─ voice/                # LiveKit: proximity, telepon, voice note
 │  ├─ save/
 │  │  ├─ schema.ts             # zod schema save
 │  │  ├─ migrations/           # v1→v2, dst.
@@ -71,7 +73,9 @@ highland-days/
 │  │  ├─ festivals.json  random-events.json  achievements.json
 │  │  └─ index.ts              # load + validasi semua konten
 │  └─ utils/
-├─ api/                        # Vercel functions (keepalive, turn-credentials)
+├─ server/                     # server dunia (Node.js + Colyseus, ADR-044): Room world, interest management,
+│                              #   validasi Command (memakai src/core, src/systems, src/content), simpan ke Postgres
+├─ api/                        # Vercel functions (register, keepalive, upload media, admin)
 ├─ supabase/migrations/        # file SQL berurutan
 ├─ scripts/                    # validate-content, tools
 └─ tests/                      # test integrasi / e2e
@@ -79,34 +83,32 @@ highland-days/
 
 ## 3. Lapisan & Aliran Data
 ```
- Input (keyboard/touch)            Jaringan (pasangan)
-          │                                │
-          ▼                                ▼
-   Action (move, use, interact)      Command dari remote
-          │                                │
-          └──────────► Command ◄───────────┘
-                          │
-                          ▼
-              CommandDispatcher (di HOST)
-                          │ panggil handler sistem
-                          ▼
-         logic.ts (murni) → GameState baru + GameEvent[]
-                          │
-             ┌────────────┼──────────────┐
-             ▼            ▼              ▼
-        EventBus      Save (debounce)   Net broadcast (kalau host)
-             │
-     ┌───────┴────────┐
-     ▼                ▼
- 3D view (Three)  Preact UI
+ KLIEN                                              SERVER DUNIA (Colyseus, ADR-044)
+ Input (keyboard/touch)
+        │
+        ▼
+ Action (move, use, interact)
+        │
+        ▼
+     Command ──► dispatcher lokal (prediksi) ──cmd──►  CommandDispatcher (kebenaran)
+        │              │                                   │ handler sistem (logic.ts murni)
+        │              ▼                                   ▼
+        │        GameState lokal  ◄──patch / ack──  GameState server ──► Postgres (save)
+        ▼              │
+     EventBus ◄────────┘
+   ┌────┴─────┐
+   ▼          ▼
+ 3D view   Preact UI
 ```
-- **Gerak karakter** tidak lewat Command (terlalu sering); dikirim sebagai *broadcast posisi* (lihat `30-multiplayer.md`).
-- Saat solo, pemain otomatis jadi **host**.
+- **Gerak karakter** tidak lewat Command (terlalu sering): klien mengirim `move` dan server membalas posisi pemain lain di sekitarnya (`30` §5–7).
+- **Mode lokal** (sebelum P5): dispatcher lokal adalah kebenaran, save ke IndexedDB.
+- **Mode online**: dispatcher lokal hanya memprediksi; hasil server menimpa (rollback bila ditolak).
+- Kode di `src/core`, `src/systems/*/logic.ts` & `src/content` wajib bisa jalan di **Node tanpa DOM/Three.js**, karena juga dipakai `server/`.
 
 ## 4. Command Pattern
 ```ts
 // src/core/commands/types.ts
-export type PlayerId = 'A' | 'B';
+export type PlayerId = string; // id akun (uuid Supabase); sebelum online: 'lokal'
 
 export type Command =
   | { type: 'farm/till'; by: PlayerId; area: AreaId; tile: TilePos }
@@ -138,43 +140,50 @@ export const setFlag: Handler<CommandOf<'world/setFlag'>> = (draft, cmd) => {
 Aturan:
 - Handler **memutasi `draft` Immer**, lalu mengembalikan `succeed(events)` atau `reject(reasonKey)`. Dispatcher menjalankannya secara **atomik**: reject/throw → state tidak berubah sama sekali.
 - Handler **tidak boleh** menyentuh engine (Three.js), DOM, atau jaringan.
-- Semua keputusan acak memakai `rng` dari state (seeded) supaya host dan klien konsisten.
+- Semua keputusan acak memakai `rng` dari state (seeded) supaya prediksi klien dan hasil server konsisten.
 
 ## 5. GameState (garis besar)
+State dipisah menurut pemilik, supaya server bisa memuat & menyimpan per bagian (`32` §3):
 ```ts
-interface GameState {
-  meta: { schemaVersion: number; householdId: string; createdAt: string };
-  world: {
-    clock: { day: number; season: Season; year: number; minute: number };
-    weather: { today: WeatherId; tomorrow: WeatherId };
-    rngSeed: number;
-    areas: Record<AreaId, AreaState>;   // tanah, tanaman, objek
-    animals: AnimalState[];
-    npcs: Record<NpcId, NpcState>;
-    town: { projects: ProjectState[]; museum: DonationState };
-    flags: Record<string, boolean | number | string>;
-  };
-  household: {
-    stage: RelationshipStage;
-    bond: { friendship: number; romance: number };
-    sharedWallet: number | null;        // null sebelum nikah
-    properties: PropertyState[];
-    loans: LoanState[];
-    children: ChildState[];
-    memoriesUnlocked: string[];
-  };
-  players: Record<PlayerId, PlayerState>;  // posisi, needs, wallet, inventory, outfit, skills, career
-  quests: QuestLogState;
-  collections: CollectionState;
+interface WorldState {                    // satu per server dunia (world_states)
+  meta: { schemaVersion: number; serverId: string };
+  weather: { today: WeatherId; tomorrow: WeatherId };   // jam dihitung dari waktu nyata (11 §1), tidak disimpan
+  rngSeed: number;
+  npcs: Record<NpcId, NpcState>;
+  town: { projects: ProjectState[]; museum: DonationState };
+  flags: Record<string, boolean | number | string>;
+}
+
+interface PlotState {                     // kavling rumah / ladang milik pemain (plots)
+  id: PlotId; area: AreaId; kind: 'home' | 'field'; owner: PlayerId;
+  tiles: TileState[];                     // tanah, tanaman
+  animals: AnimalState[];
+  furniture: FurnitureState[];
+}
+
+interface PlayerState {                   // satu per akun (player_saves)
+  meta: { schemaVersion: number; id: PlayerId };
+  profile: { name: string; look: CharacterLook; originArea: AreaId };
+  position: { area: AreaId; x: number; z: number };
+  needs: NeedsState; wallet: number; inventory: InventoryState; outfit: OutfitState;
+  skills: SkillsState; career: CareerState; quests: QuestLogState; collections: CollectionState;
+  home: PlotId; fields: PlotId[];
+}
+
+interface GameState {                     // yang dipegang dispatcher (klien: dirinya + yang terlihat; server: semua)
+  world: WorldState;
+  plots: Record<PlotId, PlotState>;
+  players: Record<PlayerId, PlayerState>;
 }
 ```
+- Hubungan antar pemain (teman, pacaran, nikah) bukan bagian GameState, tetapi tabel `friendships` & `relationships` di server (`16`, `32`).
 
 ## 6. Scene (scene manager sendiri di atas Three.js, ADR-022)
 | Scene | Tugas |
 |---|---|
 | `BootScene` | Load config minimal, font |
 | `PreloadScene` | Layar "Mengunduh aset game": unduh semua aset inti ke cache (progres, coba ulang), daftarkan service worker, tunggu font, lalu layar judul; aset tambahan diunduh di latar (docs/42 §5c) |
-| `TitleScene` | Login, pilih lanjut/baru, status pasangan |
+| `TitleScene` | Layar judul sinematik (`40`); kemudian masuk/daftar, buat karakter, pilih server (P5) |
 | `CharacterCreatorScene` | Bikin karakter (sekali di awal) |
 | `WorldScene` | Area aktif: tilemap, entity, kamera, efek cuaca/cahaya |
 
@@ -198,7 +207,7 @@ Dunia 3D (ADR-022): urutan gambar ditentukan depth buffer Three.js; sprite karak
 
 ## 9. Performa
 - Texture atlas, bukan ratusan file gambar terpisah.
-- Hanya area aktif yang dirender; area lain disimulasikan sebagai **data** (tanaman tetap tumbuh).
+- Hanya area aktif yang dirender; area lain disimulasikan sebagai **data** oleh server (tanaman tetap tumbuh).
 - Object pooling untuk partikel (hujan, daun, kembang api).
 - Target: 60 fps di laptop, ≥30 fps di HP menengah.
 - **Anggaran render (ADR-030, diperluas ADR-039)**: ≤ 200 draw call & ≤ 400 rb segitiga terlihat di tingkat kualitas Seimbang (Rendah ≤ 120 / 200 rb, Tinggi ≤ 300 / 800 rb); unduhan inti, resolusi & memori tekstur per tingkat lihat tabel ADR-039. Geometri statis digabung per chunk & per material; objek berulang memakai instancing; efek pasca-proses resolusi setengah di Rendah/Seimbang. **Pipeline efek** (`src/render/post.ts`, P1B-02b) dimuat lazy (chunk terpisah ±120 kB gzip) setelah game tampil: MSAA, SSAO n8ao (mati di Rendah, setengah resolusi di Seimbang), lalu satu `EffectPass` gabungan bloom + grading (`src/render/grade.ts`) + tone mapping filmis **AgX** (tilt-shift dihapus P1B-06f1; tanpa efek, AgX dipasang di renderer); anggaran draw call dihitung dari pass scene saja. **Langit & peta lingkungan** (P1B-06f2): scene dunia boleh punya `world.prepare(renderer, waktu)` yang dipanggil engine tiap frame sebelum render; `Environment` memakainya untuk menggerakkan awan & membuat ulang peta lingkungan PMREM hanya bila jam bergeser ≥ 15 menit game atau keluar/masuk interior (bukan tiap frame). Ukuran awal (P1B-01, sebelum batching): Buahbatu 1.092 draw call → wajib turun.
