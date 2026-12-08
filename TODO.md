@@ -22,8 +22,8 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 63 | 70 | 🟡 |
-| P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 0 | 5 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 64 | 70 | 🟡 |
+| P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 0 | 6 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **105** | **288** | |
+| **Total** | | | **106** | **289** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -198,8 +198,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [!] **P1B-08** Karakter baru Pemain A & Pemain B (masukan user 2026-12-05: karakter sekarang "jelek, terlalu Minecraft/Roblox"; mau **tetap karikatur tapi lebih nyata, tubuh lengkap**): **sebelum mulai: cari model karakter 3D di internet** (user 2026-12-05: "kalo bisa nanti kita cari lagi di internet … 3d nya"; mis. Sketchfab berlisensi CC0/CC-BY, Poly Haven, Quaternius, MakeHuman, dll., cek lisensi boleh dipakai & didistribusikan di web game) lalu **render pembanding beberapa kandidat dinilai user**; model karikatur semi-realistis bertubuh lengkap (leher, bahu, lengan, tangan berjari, kaki, proporsi wajar sedikit dilebihkan), wajah ekspresif (mata/mulut berganti), material PBR (kulit, rambut, kain), animasi idle/jalan/lari/lompat/renang + emote, pewarnaan & outfit dasar · Ref: 15, 42 · ⏸️ 2026-12-08 menunggu pilihan Pemain A: render pembanding (semua CC0) **A realistis** Quaternius Universal Base Characters + 45 animasi (jari asli, renang/duduk/joget; versi gratis hanya badan atletis) vs **A4** kepala diperbesar vs **B chibi** KayKit Adventurers (tangan tanpa jari) di branch `wip/P1B-08-pembanding` (`docs/pilihan/P1B-08/`)
 - [x] **P1B-09a** Dunia pulau (1/3): **data pulau** · bentuk `coast` (di luar garis pantai = laut melandai, tepi pasir), sungai boleh bermuara ke laut; sumber pulau `bandung` 320 × 320 m (tata letak kasar desa: Tangkuban, Lembang di dataran tinggi, Dago, Braga, Cihampelas, Buahbatu, Ciwidey, Pantai; sungai besar dari Lembang lewat curug ke laut + anak sungai Ciwidey; jalan utama + jembatan otomatis); format **indeks + file per chunk 64 m** untuk streaming; tes unit + tes peta (terjangkau, kontur) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48064397230 hijau; pulau 320 m, 25 file chunk diunduh di latar
 - [x] **P1B-09b** Dunia pulau (2/3): **streaming chunk** · cincin 3×3 chunk di sekitar pemain dimuat (data & mesh per chunk: tanah, air, hiasan, prop), dibuang LRU, pramuat ke arah gerak, tanpa layar loading; logika murni + tes unit; anggaran segitiga medan per cincin 3×3 (pengganti tes anggaran per area untuk area streaming); E2E jalan menyeberang batas chunk (chunk termuat/terbuang, tidak tersendat) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48069550823 hijau; cincin 3×3, LRU 12, 1 chunk/frame, tepi tanpa celah
-- [~] **P1B-09c1** Dunia pulau (3a/3): **laut sebagai batas** · laut dalam tidak bisa diseberangi (batas renang dari garis pantai, tanpa tembok tak terlihat di darat, pesan ramah); cakrawala laut di luar peta; tampilan laut (ombak di pantai, tanpa teratai/alang-alang di laut, muara tidak jadi kanal); tes unit + E2E · Ref: 04 (ADR-032), 10 · 🟡 mulai 2026-12-08
-- [ ] **P1B-09c2** Dunia pulau (3b/3): **tanpa lubang di luar cincin & anggaran per tingkat** · semula "LOD jauh"; diubah ADR-042 (2026-12-08) karena kamera game tidak pernah memandang melewati cincin 3×3: jangkauan pandang terburuk dihitung & dites < tepi cincin; anggaran draw call & segitiga diuji E2E di tiap tingkat kualitas; LOD jauh baru dibuat kalau ada kamera jauh (P12) · Ref: 04 (ADR-032, ADR-039, ADR-042), 10
+- [x] **P1B-09c1** Dunia pulau (3a/3): **laut sebagai batas** · laut dalam tidak bisa diseberangi (batas renang dari garis pantai, tanpa tembok tak terlihat di darat, pesan ramah); cakrawala laut di luar peta; tampilan laut (ombak di pantai, tanpa teratai/alang-alang di laut, muara tidak jadi kanal); tes unit + E2E · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48077456096 hijau; batas renang 10 m, cakrawala laut, ombak pantai, muara memudar
+- [~] **P1B-09c2** Dunia pulau (3b/3): **tanpa lubang di luar cincin & anggaran per tingkat** · semula "LOD jauh"; diubah ADR-042 (2026-12-08) karena kamera game tidak pernah memandang melewati cincin 3×3: jangkauan pandang terburuk dihitung & dites < tepi cincin; anggaran draw call & segitiga diuji E2E di tiap tingkat kualitas; LOD jauh baru dibuat kalau ada kamera jauh (P12) · Ref: 04 (ADR-032, ADR-039, ADR-042), 10 · 🟡 mulai 2026-12-08 · tinggal CI
 - [ ] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru (masukan user 2026-12-05: danau taman Buahbatu "jelek, kayak surut" & "bentuk airnya gak natural": kolam taman dibentuk ulang lengkung alami, permukaan air penuh sampai bibir tepi, bukan cekung kotak-kotak) · Ref: 10 · masukan user 2026-12-08: jangan banyak lahan rumput kosong, sebagian besar wilayah harus ada isinya (docs/10 §1)
 - [ ] **P1B-11** Performa HP (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call): anggaran ADR-039 per tingkat kualitas (unduhan inti, memori tekstur GPU, draw call, segitiga, bayangan), LOD 3 tingkat, instancing (termasuk **instancing pohon**, dipindah dari P1B-07a2b karena butuh pudar-oklusi berbasis shader); tes FPS, draw call & memori otomatis per tingkat kualitas · Ref: 02 §9, 04 (ADR-039), 50
 
@@ -209,6 +209,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P1C-03** Bersihkan **riwayat git** dari data pribadi (folder personal & nama lengkap di semua commit, persetujuan user 2026-12-08) + force-push semua branch + hapus deploy Vercel lama + panduan sinkron perangkat lain · Ref: 51
 - [ ] **P1C-04** Rombak dokumen teknis online: `02` (arsitektur), `11` (jam bersama), `30` (dunia bersama), `31` (voice bebas), `32` (akun publik & data) + **riset server dunia** (teknologi, kapasitas per server, biaya bulanan, anti-curang, interest management) → ADR · Ref: 02, 30, 31, 32
 - [ ] **P1C-05** Rombak dokumen isi: `16` (romansa antar pemain), `18` (NPC & keluarga fiksi), `19` (cerita fiksi, bab "kenalan" antar pemain), `14` (rumah per kawasan, kavling), `15` (buat karakter ala The Sims) · Ref: 14, 15, 16, 18, 19
+- [ ] **P1C-06** Ganti nama game jadi **Highland Days: Back to Bandung** (pilihan user 2026-12-08): cek bentrok nama (Steam, Play Store, DJKI), judul & logo di layar judul, manifest/PWA, `<title>`, README & docs, nama repo GitHub & domain Vercel (URL lama dialihkan), sinkron perangkat lain · Ref: 00, 51
 
 **Kriteria selesai P1C:** semua dokumen konsisten dengan ADR-043, tidak ada data pribadi di game, repo & riwayat git; TODO siap dikerjakan lagi mulai P1B-10.
 
