@@ -5,7 +5,7 @@
 - **Font (P1B-03e, pilihan user: bersih & bulat ala ACNH, pixel hanya aksen)**:
   - Teks/dialog/menu: **Nunito** (400/700/800), `--font-body`. Dirender halus (antialias), bukan tajam pixel.
   - Judul panel, nama di dialog, nama tempat, tombol besar: **Fredoka** (500–700), `--font-title`, umumnya tebal 600.
-  - Aksen pixel: `--font-pixel` (*Pixelify Sans*) untuk huruf logo "Buahbatu", `--font-pixel-title` (*Press Start 2P*) untuk papan "STORY" & tutup tombol (E, Q, …). Jangan dipakai untuk paragraf.
+  - Logo (P1C-06) berupa gambar `public/assets/ui/logo.webp`; teks UI lain memakai *Fredoka*/*Nunito*. Aksen tombol keyboard: `--font-pixel-title` (*Press Start 2P*).
   - Tulisan pada papan 3D di dunia (nama toko/tempat) masih tekstur lama; diganti bersama papan baru di P1B-07b.
 - **Scaling integer** untuk semua elemen pixel (tidak blur).
 - Animasi UI cepat (120–200 ms), menghormati `prefers-reduced-motion`.
@@ -58,8 +58,8 @@ Wallpaper HP bisa diganti dengan foto dari album 💗.
 Inventory (grid + tas), Lemari, Toko (beli/jual + preview), Crafting, Masak, Kotak Kirim, Penyimpanan, Dekor (overlay grid), Dialog, Ringkasan Hari (saat tidur), Cutscene (letterbox).
 
 ### Layar judul & logo (P1-15)
-- **Logo** `src/ui/title/GameLogo.tsx`: desain original (bukan tiruan logo game lain) bernuansa game bertani jadul: "Buahbatu" huruf gemuk melengkung (isi gradasi krim→kuning→oranye, garis tepi kayu tebal, efek 3D, kilau putih), papan kayu **"STORY"** bergantung dua tali, hiasan sprite pixel (stroberi + daun, bunga, kilau berkedip, kupu-kupu terbang) dari `src/ui/title/sprites.ts`. Dibuat HTML/CSS + SVG sehingga tajam di semua ukuran & teksnya dari i18n (`title.logoTop`, `title.logoBottom`).
-- **Animasi**: logo jatuh & memantul saat muncul, lalu bergoyang pelan; huruf bergelombang bergantian; papan berayun. Semua mati otomatis bila `prefers-reduced-motion`.
+- **Logo** `src/ui/title/GameLogo.tsx` (P1C-06): gambar `public/assets/ui/logo.webp` (960×747, latar transparan; ukuran di `config/ui.ts` `LOGO`), desain original bernuansa game bertani klasik: emblem oval gunung berkawah datar, kebun teh & pinus, huruf "Highland Days" timbul kuning-oranye, pita merah "Back to Bandung", tagline "A New Life Awaits". Tinggi mengikuti layar (maks. 62% tinggi layar) dan tidak menutupi tombol mulai. Tombol mulai: pil krem bergaris cokelat + segitiga ▶.
+- **Animasi**: logo jatuh & memantul saat muncul, lalu mengapung naik-turun pelan; tombol mulai berdenyut. Semua mati otomatis bila `prefers-reduced-motion`.
 - **Adegan 3D**: dua karakter pemain (model 3D asli, animasi idle) berdiri berhadapan di depan rumah.
 - **Mulai**: "Tekan tombol apa saja" (desktop) / "Ketuk layar untuk mulai" (HP) berkedip; tombol/ketukan pertama masuk ke Buahbatu (`TITLE_START`). Sementara, sampai menu login/household di P5-04.
 

@@ -7,8 +7,11 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 
 ## [Unreleased]
 
+### Diubah
+- **P1C-06** Nama game baru **Highland Days: Back to Bandung** di semua tempat (judul tab, manifest/PWA, teks UI, skrip, dokumen, lisensi, `package.json`): tidak ada lagi tulisan nama lama. **Logo baru** berupa gambar (`public/assets/ui/logo.webp`, desain user lewat generator gambar AI): emblem oval gunung berkawah datar, kebun teh & pinus, huruf "Highland Days" kuning-oranye timbul, pita merah "Back to Bandung", tagline **"A New Life Awaits"** di dalam logo; logo jatuh memantul lalu mengapung pelan (mati bila gerak dikurangi). Logo HTML/CSS lama, sprite pixel, font Pixelify & teks tagline terpisah dihapus. Tombol mulai jadi **tombol pil** krem bergaris cokelat dengan segitiga ▶ & denyut pelan. Infrastruktur: repo GitHub `highland-days`, Vercel project `highland-days` (https://highland-days.vercel.app, URL lama dimatikan), repo privat memori & rahasia dibuat ulang bersih (`highland-days-memori`, `highland-days-rahasia`), folder rahasia lokal `~/.highland-days`, identitas commit `highlanddays` + email noreply. Snapshot perangkat lama (`g846vh2`) dihapus.
+
 ### Dihapus
-- **P1C-02** Konten pribadi dihapus dari game & repo (ADR-043): `src/content/personal/` & `personal.example`, nama asli di manifest & teks judul. Area rumah dengan nama asli jadi `rumah_pemain` ("Rumahku"; spawn `depan_rumah_pemain`, `kamar`), titik NPC keluarga di rumah itu dihapus. Subtitle judul baru: **"Kisahmu Dimulai di Sini"** (pilihan user). Tes, snapshot & dokumen disesuaikan.
+- **P1C-02** Konten pribadi dihapus dari game & repo (ADR-043): `src/content/personal/` & `personal.example`, nama asli di manifest & teks judul. Area rumah dengan nama asli jadi `rumah_pemain` ("Rumahku"; spawn `depan_rumah_pemain`, `kamar`), titik NPC keluarga di rumah itu dihapus. Subtitle judul diganti (lihat P1C-06). Tes, snapshot & dokumen disesuaikan.
 
 ### Docs
 - **NPC & toko** (masukan user 2026-12-08, docs/18): **Revy** pemilik toko bunga & bibit (terkenal dengan Sonnenblume; pusat Lembang, cabang Buahbatu & Ciwidey), Kang Asep kini menjual alat tani, pupuk & pakan; **Mami Revy** (ibu Revy) pemilik **Revy Komputer**: beli/upgrade HP & laptop, karier IT, servis HP, pojok game main bareng, cetak foto & kursus. Dicatat di P4-04, P8-01, P8-10, P10-04, P10-10, P12-10.
