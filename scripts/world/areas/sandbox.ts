@@ -87,7 +87,9 @@ m.object('spawn', 20.5, 17.5, { id: 'start' })
   .fence(23, 4.5, 32, 4.5)
   .fence(23, 11.5, 32, 11.5)
   .object('interact', 22, 8, { action: 'shipping_bin' }, 1, 1)
-  .object('zone', 26.5, 18.8, { name: 'fishing:pond' }, 9, 6.4);
+  .object('zone', 26.5, 18.8, { name: 'fishing:pond' }, 9, 6.4)
+  .prop('paving_sample', 15.6, 13.2, { pattern: 'brick', w: 2.4, d: 2.4 })
+  .prop('paving_sample', 21.6, 13.2, { pattern: 'bishop', w: 2.4, d: 2.4 });
 for (const [x, y, s] of [
   [2, 2, 1.2],
   [15, 3, 1],

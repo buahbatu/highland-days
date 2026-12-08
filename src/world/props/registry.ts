@@ -1,5 +1,6 @@
 import type { Object3D } from 'three';
-import { PROP_MODELS, SHOP_SIGN_STYLES, SIGNS, type PropModel } from '../../config/world';
+import { PAVING_PATTERNS, PROP_MODELS, SHOP_SIGN_STYLES, SIGNS, type PropModel } from '../../config/world';
+import { pavingMesh } from './paving';
 import { isI18nKey, t } from '../../content/i18n';
 import type { Props } from '../map/logic';
 import { DEFAULT_BUILDING, ROOFS, WALLS, building, type BuildingSpec } from './buildings';
@@ -69,6 +70,7 @@ export const PROP_FACTORIES: Record<PropModel, (props: Props, seed: number) => O
   power_line: (p) => powerLine(num(p.length, 6)),
   food_cart: (p) => foodCart(str(p.color, '#d9534a'), text(p.label)),
   bulletin_board: (p) => bulletinBoard(text(p.label)),
+  paving_sample: (p) => pavingMesh(oneOf(PAVING_PATTERNS, p.pattern, 'brick'), num(p.w, 2), num(p.d, 2)),
   pos_ronda: () => posRonda(),
   warung: (p) => warung(text(p.label)),
   sign: (p) => (oneOf(SIGNS.styles, p.style, 'place') === 'street' ? streetSign(text(p.text)) : placeSign(text(p.text))),

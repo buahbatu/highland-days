@@ -270,6 +270,21 @@ export const SIGNS = {
   styles: ['place', 'street'],
 } as const;
 
+export const PAVING_PATTERNS = ['brick', 'bishop'] as const;
+export type PavingPattern = (typeof PAVING_PATTERNS)[number];
+
+export const PAVING = {
+  brick: { length: 0.2, width: 0.1 },
+  bishop: { width: 0.2, height: 0.17, shoulder: 0.11 },
+  gap: 0.008,
+  depth: 0.06,
+  bevel: 0.008,
+  tint: '#9c968b',
+  shade: 0.22,
+  lift: 0.006,
+  roughness: 0.92,
+} as const;
+
 export const SHOP_SIGN_STYLES = ['board', 'painted', 'hanging', 'neon', 'banner'] as const;
 export type ShopSignStyle = (typeof SHOP_SIGN_STYLES)[number];
 
@@ -439,6 +454,7 @@ export const PROP_MODELS = [
   'power_line',
   'food_cart',
   'bulletin_board',
+  'paving_sample',
   'pos_ronda',
   'warung',
   'sign',
