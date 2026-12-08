@@ -311,6 +311,13 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Alasan**: tampilan lebih bersih dan sesuai selera user. Tanah sudah realistis dari jauh dan dekat, dan menghapus ±5.000–20.000 gerumbul per area menghemat segitiga & waktu GPU di HP.
 - **Konsekuensi**: `scatterGrass`, `clumpData`, `grassMesh` & sebagian `GRASS` dihapus. `GRASS` kini hanya berisi angin, menyibak, area bebas, blok & LOD untuk hiasan. Kerapatan `TierProfile.grass` tetap mengatur bunga & alang-alang. Snapshot visual padang dibuat ulang. Dokumen `10` & `42` direvisi.
 
+### ADR-042 · Tanpa LOD jauh selama kamera tidak bisa memandang jauh (2026-12-08; P1B-09c2)
+- **Status**: Diterima. Melengkapi ADR-032 (pulau ber-chunk).
+- **Konteks**: P1B-09c semula meminta chunk di luar cincin 3×3 tampil versi sederhana (tanah kasar, kabut). Pengukuran di pulau: kamera game (pitch 40°, FOV 30°, zoom maks 1,7, geser 9 m) tidak pernah memandang cakrawala. Jangkauan pandang terjauh ±62 m, dihitung untuk layar terlebar dan tanah 10 m lebih rendah dari pemain. Tepi cincin mesh selalu ≥ 64 m dari pemain, dan kabut menutup semuanya di 70 m.
+- **Keputusan**: (1) LOD jauh **tidak dibuat**. Gantinya ada **jaminan tanpa lubang**: `viewReach()` (`src/world/camera/logic.ts`) menghitung jangkauan pandang terburuk, dan tes unit memastikan jangkauan itu < `STREAM.radius × chunk`. Tes data pulau memastikan beda tinggi tanah dalam satu chunk ≤ `STREAM.drop` (10 m). (2) Anggaran render (`RENDER_BUDGET`: ≤ 200 draw call, ≤ 400 rb segitiga; ADR-030/039) diuji E2E di **ketiga tingkat kualitas** di beberapa desa pulau. Terukur 32–48 draw call dan 234–304 rb segitiga; medan menyumbang hampir semuanya dan sama di semua tingkat. Penghematan khusus HP (medan lebih kasar di tingkat Hemat) dikerjakan di P1B-11. (3) Kalau nanti ada kamera yang bisa memandang jauh (kamera kendaraan, mode foto; P12), LOD jauh dibuat saat itu, dan tes jangkauan pandang akan gagal lebih dulu sebagai pengingat.
+- **Alasan**: LOD yang tidak pernah terlihat hanya menambah draw call, memori & kode. Tes jangkauan pandang menjaga syaratnya tetap benar kalau kamera, zoom, atau ukuran chunk berubah.
+- **Konsekuensi**: `STREAM.drop`, `RENDER_BUDGET`, `viewReach` baru. Tes anggaran E2E lama (Seimbang saja) diganti versi per tingkat. Docs `10` direvisi.
+
 ### ADR-0XX · Judul singkat
 - **Status**: Diusulkan / Diterima / Diganti oleh ADR-0YY
 - **Konteks**: masalah apa

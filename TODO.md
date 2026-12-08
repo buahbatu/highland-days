@@ -197,8 +197,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-09a** Dunia pulau (1/3): **data pulau** · bentuk `coast` (di luar garis pantai = laut melandai, tepi pasir), sungai boleh bermuara ke laut; sumber pulau `bandung` 320 × 320 m (tata letak kasar desa: Tangkuban, Lembang di dataran tinggi, Dago, Braga, Cihampelas, Buahbatu, Ciwidey, Pantai; sungai besar dari Lembang lewat curug ke laut + anak sungai Ciwidey; jalan utama + jembatan otomatis); format **indeks + file per chunk 64 m** untuk streaming; tes unit + tes peta (terjangkau, kontur) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48064397230 hijau; pulau 320 m, 25 file chunk diunduh di latar
 - [x] **P1B-09b** Dunia pulau (2/3): **streaming chunk** · cincin 3×3 chunk di sekitar pemain dimuat (data & mesh per chunk: tanah, air, hiasan, prop), dibuang LRU, pramuat ke arah gerak, tanpa layar loading; logika murni + tes unit; anggaran segitiga medan per cincin 3×3 (pengganti tes anggaran per area untuk area streaming); E2E jalan menyeberang batas chunk (chunk termuat/terbuang, tidak tersendat) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48069550823 hijau; cincin 3×3, LRU 12, 1 chunk/frame, tepi tanpa celah
 - [~] **P1B-09c1** Dunia pulau (3a/3): **laut sebagai batas** · laut dalam tidak bisa diseberangi (batas renang dari garis pantai, tanpa tembok tak terlihat di darat, pesan ramah); cakrawala laut di luar peta; tampilan laut (ombak di pantai, tanpa teratai/alang-alang di laut, muara tidak jadi kanal); tes unit + E2E · Ref: 04 (ADR-032), 10 · 🟡 mulai 2026-12-08
-- [ ] **P1B-09c2** Dunia pulau (3b/3): **LOD jauh** · chunk di luar cincin tampil versi sederhana (tanah kasar tanpa hiasan) tertutup kabut; anggaran draw call & segitiga per tingkat kualitas; E2E · Ref: 04 (ADR-032, ADR-039), 10
-- [ ] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru (masukan user 2026-12-05: danau taman Buahbatu "jelek, kayak surut" & "bentuk airnya gak natural": kolam taman dibentuk ulang lengkung alami, permukaan air penuh sampai bibir tepi, bukan cekung kotak-kotak) · Ref: 10
+- [ ] **P1B-09c2** Dunia pulau (3b/3): **tanpa lubang di luar cincin & anggaran per tingkat** · semula "LOD jauh"; diubah ADR-042 (2026-12-08) karena kamera game tidak pernah memandang melewati cincin 3×3: jangkauan pandang terburuk dihitung & dites < tepi cincin; anggaran draw call & segitiga diuji E2E di tiap tingkat kualitas; LOD jauh baru dibuat kalau ada kamera jauh (P12) · Ref: 04 (ADR-032, ADR-039, ADR-042), 10
+- [ ] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru (masukan user 2026-12-05: danau taman Buahbatu "jelek, kayak surut" & "bentuk airnya gak natural": kolam taman dibentuk ulang lengkung alami, permukaan air penuh sampai bibir tepi, bukan cekung kotak-kotak) · Ref: 10 · masukan user 2026-12-08: jangan banyak lahan rumput kosong, sebagian besar wilayah harus ada isinya (docs/10 §1)
 - [ ] **P1B-11** Performa HP (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call): anggaran ADR-039 per tingkat kualitas (unduhan inti, memori tekstur GPU, draw call, segitiga, bayangan), LOD 3 tingkat, instancing (termasuk **instancing pohon**, dipindah dari P1B-07a2b karena butuh pudar-oklusi berbasis shader); tes FPS, draw call & memori otomatis per tingkat kualitas · Ref: 02 §9, 04 (ADR-039), 50
 
 ## P2 · Waktu, Cuaca & Save Lokal
@@ -312,7 +312,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P8-07** Quest engine (objectives via event, rewards, state machine) + test · Ref: 19
 - [ ] **P8-08** Quest harian + papan warga Alun-alun · Ref: 19
 - [ ] **P8-09** Cutscene engine (script JSON, sinkron host); **keputusan user 2026-11-25: cutscene TIDAK bisa di-skip** saat bermain (input dikunci, letterbox), termasuk **intro pembuka** & adegan **walkthrough** di momen pertama penting (bertani, ke kota, dll.); tonton ulang dari Album boleh ditutup kapan saja → perbarui docs/19 §4 (aturan skip lama) + ADR · Ref: 19
-- [ ] **P8-10** 10 NPC pertama dengan jadwal & dialog (termasuk Mamah & Papah Pemain B) · Ref: 18
+- [ ] **P8-10** 10 NPC pertama dengan jadwal & dialog (termasuk Mamah & Papah Pemain B) · Ref: 18 · termasuk **nelayan Pantai** (rumah + toko pancing: alat pancing, umpan) & **penjual pancing di dekat sungai besar/curug** (masukan user 2026-12-08, docs/18)
 - [ ] **P8-11** Isi kuesioner personal + `personal/` + fallback `personal.example` · Ref: 43
 - [ ] **P8-12** Bab 1 "Pendatang Baru" · Ref: 19
 - [ ] **P8-13** Bab 2 "Kebetulan yang Disengaja" (cutscene ketemu, co-op); adaptasi kisah asli: kenal lewat **siaran langsung di app HP** → komentar → ketemu langsung (detail privat di `personal/`) · Ref: 19, 16
@@ -373,11 +373,11 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ---
 
 ## P12 · Kendaraan & Peta Bandung
-- [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42
+- [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42 · peta padat isi, rumput kosong secukupnya (masukan user 2026-12-08)
 - [ ] **P12-02** Art & map final: Gedung Sate, Alun-alun, Pasar Baru + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42
 - [ ] **P12-03** Art & map final: **Buahbatu ⭐** (rumah keluarga Pemain B, Jl. Buahbatu, tempat masa kecil dari kuesioner) + nama tempat asli dari OSM (ADR-023) · Ref: 10, 43
 - [ ] **P12-04** Angkot + halte (fast travel berbayar, jam operasi, Mang Oleh) · Ref: 14
-- [ ] **P12-05** Sistem kendaraan: naik/turun, tile `road`, kecepatan, bensin, parkir · Ref: 14
+- [ ] **P12-05** Sistem kendaraan: naik/turun, tile `road`, kecepatan, bensin, parkir · Ref: 14 · kalau kamera kendaraan bisa memandang lebih jauh dari cincin chunk, buat LOD jauh (ADR-042; tes `viewReach` akan gagal sebagai pengingat)
 - [ ] **P12-06** Sepeda & motor + dealer · Ref: 14
 - [ ] **P12-07** Bonceng pasangan (ajak/terima, sinkron, poin Romansa) · Ref: 14, 16
 - [ ] **P12-08** App Ojek + App Peta lengkap · Ref: 14, 40
@@ -400,7 +400,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P13-07** Beli tanah + konstruksi bangunan (kandang, greenhouse, gudang) · Ref: 14
 - [ ] **P13-08** Bab 6 & Proyek Revitalisasi awal (Lembang Hijau) · Ref: 21, 19
 - [ ] **P13-09** Bab 7: "Minta Restu" di Buahbatu + Lamaran (toko perhiasan, pilih lokasi, cutscene) · Ref: 16, 18, 19
-- [ ] **P13-10** Bab 8 Persiapan & upacara pernikahan + bulan madu · Ref: 16, 19
+- [ ] **P13-10** Bab 8 Persiapan & upacara pernikahan + bulan madu · Ref: 16, 19 · masukan user 2026-12-08: urus berkas dulu ke **KUA**/Catatan Sipil, **rencana anggaran bersama** (katering, WO, dekorasi, undangan, baju, dokumentasi), tempat nikah **masjid/gereja/aula** (docs/16); resepsi dengan cutscene sinematik + **video perjalanan cinta** dari momen in-game
 - [ ] **P13-11** Dompet & aset bersama, pindah serumah · Ref: 13, 14
 - [ ] **P13-12** Mobil + kredit mobil · Ref: 14
 - [ ] **P13-13** Rumah Impian (bangun di tanah sendiri) · Ref: 14
@@ -459,6 +459,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## 💡 Backlog Ide
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
+- *(dari user, 2026-12-08, **menunggu pilihan Pemain A**)* **Versi publik**: game dibuka untuk umum (wajib punya akun); konten personal (orang tua Pemain B, kenangan asli) tidak ada untuk pemain umum, diganti tokoh fiksi (`personal.example`, P8-11); harapan: **orang bisa menemukan pasangan lewat game ini**. Butuh: kota bersama banyak pemain (sekarang 1 dunia = 2 pemain), keamanan wajib (18+, blokir & lapor, filter chat, moderasi, data pribadi tertutup, UU PDP), biaya server naik. Opsi: **A (rekomendasi)** fase baru "Versi Publik" setelah v1.0 Pemain A & Pemain B; **B** ubah arah sekarang (publik dari awal); **C** publik tanpa fitur cari pasangan (untuk pasangan yang sudah jadian). Catatan: memori "repo private sebelum rilis" (P16-09b) tetap berlaku untuk kode; publik di sini = gamenya, bukan kode.
 - *(teknis, 2026-12-05, dari P1B-06b1)* `verify` lokal hanya menjalankan snapshot HP untuk spec khusus HP; isi dunia baru bisa mengubah **versi HP saja** dari snapshot desktop (layar lebih lebar, contoh `air-tepi-dekat` kena batu manual) sehingga CI merah sekali (run 47507036466). Ide: saat isi dunia berubah (`src/world`, `public/assets/world`, `scripts/world`), `e2e:affected` ikut menjalankan proyek HP untuk spec bersnapshot yang terdampak.
 - *(teknis, 2026-12-03, dari P1B-05g)* Di SwiftShader, **tangkapan layar pertama** sesudah jam manual masih makan ±0,8 dtk per frame yang digambar selama jam manual (skenario cipratan 16–24 dtk; tangkapan berikutnya 0,3 dtk). Bukan audio/kamera, dan jam nyata sebentar sebelum freeze tidak membantu. Selidiki compositor Chromium headless (mis. `--disable-gpu-compositing`, `--enable-begin-frame-control`, atau tangkap langsung dari kanvas) supaya batas tangkap 60 dtk tidak perlu.
 - *(teknis, 2026-12-03, pantau)* Tes tersangkut 60 dtk saat **membuka konteks browser** (`Failed to find browser context`) tidak muncul lagi sejak `advance()` menunggu GPU (run 47043978463 & 47048878840, 0 retry). Kalau muncul lagi, selidiki sisi Chromium/SwiftShader

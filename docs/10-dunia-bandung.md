@@ -3,6 +3,12 @@
 ## 1. Konsep
 Bandung versi 2.5D low-poly (ala Back to Nature) yang hangat dan sedikit "fantasi" (ada 4 musim, salju tipis di musim dingin). Dunia dibagi menjadi **area** yang saling terhubung, seperti Harvest Moon: jalan ke ujung peta/pintu → layar fade → masuk area lain.
 
+**Tempat ibadah, aula & urusan nikah (masukan user 2026-12-08)**: ada **masjid**, **gereja**, **gedung serbaguna/aula**, **KUA** & **Catatan Sipil**; tempat ibadah & aula bisa dipakai untuk nikah, dan berkas nikah diurus dulu di KUA/Catatan Sipil (`16`).
+
+**Lapak pancing di sungai (masukan user 2026-12-08)**: di dekat sungai besar atau curug ada penjual pancing (lapak kecil: alat pancing & umpan air tawar), selain toko nelayan di Pantai.
+
+**Peta padat isi (masukan user 2026-12-08)**: lahan yang isinya cuma rumput hijau boleh ada, tapi **secukupnya**. Sebagian besar wilayah harus ada isinya: rumah, kebun/sawah, pohon, jalan, toko, warung, bangku, pagar, tanda jalan. Berlaku saat mengisi pulau (P1B-10) & peta final (P12).
+
 ## 2. Daftar Area
 
 ### Area awal (v1)
@@ -15,6 +21,7 @@ Bandung versi 2.5D low-poly (ala Back to Nature) yang hangat dan sedikit "fantas
 | `braga` | **Braga** | Pusat kota & kerja | Kafe tempat kerja barista, galeri, toko perhiasan (cincin), toko furnitur, bank |
 | `gedung_sate` | **Gedung Sate & Gasibu** | Balai kota & festival | Lapangan festival, kantor kelurahan, Museum Geologi (donasi), pasar minggu Gasibu |
 | `alun_alun` | **Alun-alun & Asia-Afrika** | Sosial & transport | Papan permintaan warga, halte angkot utama, Gedung Merdeka, jajanan malam |
+| `pantai` | **Pantai** (selatan pulau) | Mancing laut & santai | **Rumah & toko pancing nelayan** (alat pancing, umpan, dll.; masukan user 2026-12-08), perahu & dermaga kecil, warung ikan bakar |
 
 ### Area lanjutan (dibuka lewat progres / Proyek Revitalisasi)
 | ID | Area | Fungsi | Cara buka |
@@ -237,4 +244,5 @@ Logika murni ada di `src/world/stream/logic.ts` (`wanted`, `ring`, `evict`). `Ch
   - air sedalam `abyss` 1,6–2,5 m ke atas jadi pekat penuh;
   - arus sungai memudar dalam `coast.mouth` m setelah masuk laut;
   - pola air mengalir & air diam kini berbaur menurut kecepatan arus (`WATER.flow.blend`), tidak lagi berganti mendadak.
+- **Tanpa LOD jauh (P1B-09c2, ADR-042)**: kamera game tidak pernah melihat melewati cincin 3×3. Ini dijaga `viewReach()`, `STREAM.drop` & tesnya. Anggaran `RENDER_BUDGET` (≤ 200 draw call, ≤ 400 rb segitiga) diuji di tiap tingkat kualitas.
 - **Cakrawala**: area berlaut tidak memakai rok tanah. Gantinya bidang air dalam (`buildHorizon`, `horizonMesh`) mengelilingi peta sejauh `horizon` m, berlubang tepat seukuran peta, lalu memudar ke kabut.

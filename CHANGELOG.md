@@ -48,6 +48,7 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 - Tombol (keputusan user): **Lompat = Spasi**, **Pakai alat = C**, Push-to-talk tetap V, B kosong.
 
 ### Ditambah
+- **P1B-09c2** **Tanpa lubang di luar cincin chunk (3b/3, ADR-042)**: LOD jauh tidak dibuat karena kamera game tidak pernah memandang sejauh itu. `viewReach()` menghitung jangkauan pandang terburuk (zoom maks, layar terlebar, geser kamera, tanah 10 m lebih rendah): ±62 m, selalu di dalam cincin mesh 64 m. Tes unit menjaga syarat itu, termasuk beda tinggi tanah pulau. Anggaran render `RENDER_BUDGET` (≤ 200 draw call, ≤ 400 rb segitiga) kini diuji E2E di ketiga tingkat kualitas di 4 desa; terukur 32–48 draw call dan 234–304 rb segitiga.
 - **P1B-09c1** **Laut sebagai batas pulau (3a/3)**:
   - **Grid baru `sea`**: jarak petak laut dari garis pantai, dipanggang & dibelah per chunk.
   - **Batas renang**: berenang lebih dari 10 m dari pantai tertahan, dengan pesan "Ombaknya makin gede, balik ke pantai yuk!". Batas ini tercapai sebelum tepi peta, dan di darat tidak ada tembok tak terlihat.

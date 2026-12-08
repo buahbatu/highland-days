@@ -69,6 +69,12 @@ Poin didapat dari interaksi, aktivitas bareng, hadiah, quest romantis, dan bonus
 - **Penerima memilih**: **Terima** (jadian 💗, kenangan terbuka) · **"Aku butuh waktu dulu"** (jawaban ditunda, ditanya lagi setelah 3 hari game) · **Tolak** dengan halus. Ditolak **tidak menurunkan tahap** dan romansa hanya turun sedikit (pilar tanpa hukuman berat); boleh mencoba lagi setelah **jeda 7 hari game** dengan bunga baru.
 - **Lamaran (Pacaran → Tunangan)**: sama-sama bisa melamar; butuh cincin, Restu orang tua Pemain B, dan durasi pacaran; bisa diterima, ditunda, atau ditolak dengan jeda yang sama.
 - **Menikah**: setelah tunangan & persiapan selesai (gedung, undangan, baju; `19`).
+- **Persiapan nikah tidak instan (masukan user 2026-12-08)**, dimainkan **berdua** supaya seru untuk pasangan:
+  1. **Urus berkas** dulu: ke **KUA** (akad di masjid/KUA) atau **Catatan Sipil/Dukcapil** (pemberkatan di gereja). Tanpa berkas, tanggal nikah belum bisa dipesan.
+  2. **Rencana anggaran (budget plan) bersama**: pilih paket **katering**, **WO** (wedding organizer), dekorasi, undangan, baju/riasan, dokumentasi, suvenir. Total dibandingkan dengan dompet bersama/tabungan; kalau kurang, nabung dulu atau pilih paket lebih sederhana. Keputusan butuh persetujuan kedua pemain.
+  3. **Tempat**: **masjid**, **gereja**, atau **gedung serbaguna/aula** (resepsi). Tempat ibadah & aula bisa dipakai untuk nikah.
+  4. Hari H: upacara + resepsi sesuai pilihan paket (tamu = NPC yang dekat), lalu bulan madu.
+  5. **Resepsi ada "movie"-nya (masukan user 2026-12-08)**: cutscene sinematik (akad/pemberkatan, masuk pelaminan, salaman tamu, foto bersama; tidak bisa di-skip, P8-09) + **video perjalanan cinta** di layar resepsi yang otomatis dirangkai dari momen selama main (foto in-game, pertama kenal, jadian, lamaran).
 - Meter tidak turun drastis. Hanya ada **decay** sangat kecil kalau lama tidak berinteraksi, dan tidak pernah membuat tahap turun.
 - Tahap 1–4 dibumbui **kenangan asli kalian** (`43`).
 

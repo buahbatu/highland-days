@@ -37,7 +37,9 @@
 > Orang tua Pemain B ditampilkan **sesuai data personal** (boleh tinggal di rumah berbeda, ADR-028); keduanya tetap hangat & hadir, restu datang dari keduanya.
 > Orang tua Pemain B punya **meter "Restu"** khusus (0–10 hati) untuk Pemain A, naik lewat main ke rumah, bawa oleh-oleh, bantu tugas rumah, dan ngobrol. Restu ≥ 6 hati jadi syarat lamaran (`16`).
 
-Target rilis (v1.0, ADR-027): **±25 NPC** hidup penuh (jadwal, dialog, heart event, hadiah, ulang tahun). Cadangan bila terpaksa rilis lebih awal: minimal **15 NPC** + peta sudah luas. Usulan tambahan (2026-11-25): **peternak sapi perah** (Lembang) & **pemancing + toko alat pancing** (situ). Potret: pixel art 64×64, 5 ekspresi (biasa, senang, sedih, kaget, marah). Slot teman asli: data dikumpulkan user, diminta sebelum P8.
+**Prinsip (masukan user 2026-12-08)**: NPC & toko harus **lengkap** supaya banyak kegiatan; setiap kawasan punya warga & toko sesuai fungsinya, jangan dipangkas demi rilis cepat.
+
+Target rilis (v1.0, ADR-027): **±25 NPC** hidup penuh (jadwal, dialog, heart event, hadiah, ulang tahun). Cadangan bila terpaksa rilis lebih awal: minimal **15 NPC** + peta sudah luas. Usulan tambahan (2026-11-25): **peternak sapi perah** (Lembang) & **pemancing + toko alat pancing** (situ). **Masukan user 2026-12-08**: pemancing itu jadi **nelayan di Pantai** yang tinggal di rumah di pantai dan menjual **alat pancing, umpan, dll.** di tokonya (nama sementara usulan: Mang Ujang, menunggu persetujuan Pemain A). Selain itu ada **penjual pancing kedua di dekat sungai besar / curug** (lapak kecil di tepi sungai: alat pancing & umpan air tawar; masukan user 2026-12-08). Potret: pixel art 64×64, 5 ekspresi (biasa, senang, sedih, kaget, marah). Slot teman asli: data dikumpulkan user, diminta sebelum P8.
 
 ## 3. Jadwal
 Jadwal per hari dalam seminggu, bisa di-override oleh musim, cuaca, dan festival.
