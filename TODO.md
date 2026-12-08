@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 51 | 63 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 52 | 63 | 🟡 |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
@@ -38,7 +38,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **93** | **268** | |
+| **Total** | | | **94** | **268** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -68,7 +68,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 event tanggal asli (rahasia dari yang berulang tahun) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-07a5a (mulai 2026-12-08)
+**Sedang dikerjakan:** —
 **Task berikutnya:** P1B-07a5b
 
 ---
@@ -182,7 +182,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-07a4a** Aset realistis PBR (4a/5, dipecah 2026-12-07 dari P1B-07a4) · **rumput 3D dihapus** (Pemain A 2026-12-07: "rumput 3D malah kayak spam, cukup tanah yang warna hijau"; yang 3D hanya bunga, pohon, semak, tanaman, bambu, alang-alang, dll.): gerumbul rumput instanced & pipeline-nya dibuang, padang cukup tekstur tanah rumput yang sudah ada, teksturnya diperhalus (variasi skala besar supaya pola tidak tampak berulang dari jauh); angin & menyibak untuk bunga/alang-alang tetap · Ref: 42, 04 · ✅ 2026-12-07 · rumput 3D dihapus (ADR-041), tanah alami anti-berulang (salinan diputar + variasi warna besar), segitiga turun (CI 47799301882)
 - [x] **P1B-07a4b** Aset realistis PBR (4b/5) · bunga: kepala bunga **foto** (Poly Haven `flower_gazania` dll. CC0) diwarnai per palet `FLOWERS.colors`, tangkai & daun bertekstur foto; tetap ikut angin & menyibak · Ref: 42 · ✅ 2026-12-07 · atlas foto periwinkle/gazania/dandelion (6 kepala + daun + tangkai), bunga padang 12 segitiga, pot & semak ikut (CI 47831345712)
 - [x] **P1B-07a4c** Aset realistis PBR (4c/5) · alang-alang & teratai bertekstur foto CC0 (daun alang-alang, kepala alang-alang, daun & bunga teratai), tetap ikut angin/menyibak & kerapatan per tingkat; **kalau versi 3D bertekstur foto tetap tidak realistis, alang-alang 3D dihapus** (Pemain A 2026-12-07) · Ref: 42 · ✅ 2026-12-08 · helai & malai alang-alang + daun & bunga teratai dari foto Poly Haven di atlas bunga (sel 8–11), alang-alang dinilai cukup realistis jadi dipertahankan (CI 47869137200)
-- [~] **P1B-07a5a** Aset realistis PBR (5a/5, dipecah 2026-12-08 dari P1B-07a5 "bangunan & perabot interior bermaterial realistis") · **dinding & atap dari foto PBR ambientCG**: plester, bata ekspos, papan kayu, bilik, genteng tanah liat (asli & versi abu yang bisa diwarnai), seng; warna/normal/kekasaran/AO dari foto (bukan lukisan kode), skala ubin sesuai ukuran nyata; tercatat di `CREDITS.md` · Ref: 42, 10 · mulai 2026-12-08
+- [x] **P1B-07a5a** Aset realistis PBR (5a/5, dipecah 2026-12-08 dari P1B-07a5 "bangunan & perabot interior bermaterial realistis") · **dinding & atap dari foto PBR ambientCG**: plester, bata ekspos, papan kayu, bilik, genteng tanah liat (asli & versi abu yang bisa diwarnai), seng; warna/normal/kekasaran/AO dari foto (bukan lukisan kode), skala ubin sesuai ukuran nyata; tercatat di `CREDITS.md` · Ref: 42, 10 · ✅ 2026-12-08 · papan, plester, bata, genteng (asli & abu berwarna), seng dari foto ambientCG; bilik tetap lukisan (foto anyaman tak mirip bilik) (CI 47945152398)
 - [ ] **P1B-07a5b** Aset realistis PBR (5b/5) · **pintu, jendela & atap berdetail**: kusen bervolume, kaca memantul, daun pintu berpanel, jendela nako/krepyak khas rumah Indonesia, lisplang & talang, bubungan genteng · Ref: 42, 10
 - [ ] **P1B-07a5c** Aset realistis PBR (5c/5) · **interior & perabot bermaterial realistis**: lantai keramik/kayu & dinding dalam dari foto PBR, kayu/kain/logam perabot (tekstur ambientCG/Poly Haven), detail perabot seperlunya · Ref: 42, 10
 - [ ] **P1B-07a5d** Aset realistis PBR (5d/5) · **model khas Bandung rakitan sendiri** (mis. atap julang ngapak, warung bilik, pos ronda, gerobak), semua aset tercatat di `CREDITS.md` · Ref: 42, 10
