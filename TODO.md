@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 65 | 70 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 65 | 73 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **114** | **289** | |
+| **Total** | | | **114** | **292** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-10 migrasi peta lama ke dunia pulau (mulai 2026-12-09; P1C selesai 2026-12-09)
-**Task berikutnya:** P1B-11 · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter)
+**Sedang dikerjakan:** P1B-10a format vektor untuk isi peta lama + interior (mulai 2026-12-09; P1C selesai 2026-12-09)
+**Task berikutnya:** P1B-10b · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter)
 
 ---
 
@@ -200,7 +200,10 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-09b** Dunia pulau (2/3): **streaming chunk** · cincin 3×3 chunk di sekitar pemain dimuat (data & mesh per chunk: tanah, air, hiasan, prop), dibuang LRU, pramuat ke arah gerak, tanpa layar loading; logika murni + tes unit; anggaran segitiga medan per cincin 3×3 (pengganti tes anggaran per area untuk area streaming); E2E jalan menyeberang batas chunk (chunk termuat/terbuang, tidak tersendat) · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48069550823 hijau; cincin 3×3, LRU 12, 1 chunk/frame, tepi tanpa celah
 - [x] **P1B-09c1** Dunia pulau (3a/3): **laut sebagai batas** · laut dalam tidak bisa diseberangi (batas renang dari garis pantai, tanpa tembok tak terlihat di darat, pesan ramah); cakrawala laut di luar peta; tampilan laut (ombak di pantai, tanpa teratai/alang-alang di laut, muara tidak jadi kanal); tes unit + E2E · Ref: 04 (ADR-032), 10 · ✅ 2026-12-08 · CI 48077456096 hijau; batas renang 10 m, cakrawala laut, ombak pantai, muara memudar
 - [x] **P1B-09c2** Dunia pulau (3b/3): **tanpa lubang di luar cincin & anggaran per tingkat** · semula "LOD jauh"; diubah ADR-042 (2026-12-08) karena kamera game tidak pernah memandang melewati cincin 3×3: jangkauan pandang terburuk dihitung & dites < tepi cincin; anggaran draw call & segitiga diuji E2E di tiap tingkat kualitas; LOD jauh baru dibuat kalau ada kamera jauh (P12) · Ref: 04 (ADR-032, ADR-039, ADR-042), 10 · ✅ 2026-12-08 · CI 48084727402 hijau; jangkauan pandang 62 m < 64 m, draw call 32–48 & segitiga ≤304 rb per tingkat
-- [~] **P1B-10** Migrasi: Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`; tes aturan dunia baru (masukan user 2026-12-05: danau taman Buahbatu "jelek, kayak surut" & "bentuk airnya gak natural": kolam taman dibentuk ulang lengkung alami, permukaan air penuh sampai bibir tepi, bukan cekung kotak-kotak) · Ref: 10 · masukan user 2026-12-08: jangan banyak lahan rumput kosong, sebagian besar wilayah harus ada isinya (docs/10 §1) · 🟡 mulai 2026-12-09
+- [~] **P1B-10a** Migrasi (1/4, dipecah 2026-12-09 dari P1B-10 "migrasi Lembang, Buahbatu, sandbox & interior ke format baru sebagai pulau awal; pensiunkan `.tmj`/atlas petak/`edge`"): **format vektor memuat semua isi peta lama** · pembantu `VectorBuilder` (bangunan + pintu, perabot, benda padat, keluar interior, lantai interior) + interior `kos_a` & `rumah_pemain` pindah ke format vektor (id & koordinat sama) · Ref: 10, 04 (ADR-031, ADR-032) · 🟡 mulai 2026-12-09
+- [ ] **P1B-10b** Migrasi (2/4) · **Lembang & Buahbatu ke format vektor** (id & koordinat sama, tanpa petak): sungai/curug & tebing alami, **kolam taman Buahbatu lengkung alami dengan air penuh sampai bibir tepi** (masukan user 2026-12-05: "jelek, kayak surut", "bentuk airnya gak natural"); E2E & snapshot disesuaikan · Ref: 10
+- [ ] **P1B-10c** Migrasi (3/4) · **Lembang & Buahbatu menjadi kawasan di pulau `bandung`** (tanpa area terpisah & tanpa `edge`): kebun warga, toko bibit, rumah Kang Asep & kandang di dataran tinggi Lembang; kompleks rumah pemain, taman & jajanan di Buahbatu; titik awal pemain di pulau; jalur kamera judul pindah ke pulau; peta padat isi (masukan user 2026-12-08: jangan banyak lahan rumput kosong, docs/10 §1) · Ref: 10, 40
+- [ ] **P1B-10d** Migrasi (4/4) · **pensiunkan `.tmj`, atlas petak, `edge` & `scripts/maps`** (pemuat & tes lama dihapus), tes aturan dunia baru (semua area vektor, setiap pintu punya tujuan, terjangkau) · Ref: 10, 50
 - [ ] **P1B-11** Performa HP (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call): anggaran ADR-039 per tingkat kualitas (unduhan inti, memori tekstur GPU, draw call, segitiga, bayangan), LOD 3 tingkat, instancing (termasuk **instancing pohon**, dipindah dari P1B-07a2b karena butuh pudar-oklusi berbasis shader); tes FPS, draw call & memori otomatis per tingkat kualitas · Ref: 02 §9, 04 (ADR-039), 50
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
