@@ -7,6 +7,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 
 ## [Unreleased]
 
+### Diperbaiki
+- **P1B-12** **Jalan tanah tidak lagi memotong jalan aspal**: setapak tanah yang tersambung ke aspal (atau melintasi paving/batu) kini berhenti rapi di tepi permukaan keras; permukaan alami selalu dicat lebih dulu, aspal/paving/batu/lantai kayu terakhir. Data pulau Bandung & sandbox dipanggang ulang. Unit test + snapshot persimpangan.
+
 ### Ditambah
 - **P2-04a** **Day Tick berurutan** tiap pergantian hari bersama (06:00 game): 7 langkah sesuai urutan docs (Kotak Kirim → tanaman → ternak → cicilan → cuaca → jadwal NPC → simpan, isinya menyusul per sistem), mengejar hari yang terlewat maks. 7 hari (sisanya diringkas), tidak pernah dobel atau mundur; event `world/dayTicked` untuk ringkasan hari. Unit test + E2E.
 
