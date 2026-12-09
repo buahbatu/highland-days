@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 71 | 78 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 72 | 79 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **120** | **297** | |
+| **Total** | | | **121** | **298** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-11a proksi bayangan per sel (mulai 2026-12-09)
-**Task berikutnya:** P1B-11b · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter)
+**Sedang dikerjakan:** P1B-11b1 bangunan & prop pudar digabung (mulai 2026-12-09)
+**Task berikutnya:** P1B-11b2 · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter)
 
 ---
 
@@ -206,9 +206,10 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-10c2** Migrasi (3b/4) · **Buahbatu di pulau** · kompleks rumah pemain, taman & jajanan jadi kawasan `bandung` (area `buahbatu` & `edge` dihapus); pintu keluar interior (`rumah_pemain`, `kos_a`) menuju pulau; E2E Buahbatu memakai koordinat pulau · Ref: 10, 40 · ✅ 2026-12-09 · Buahbatu di (206, 196); pintu `targetPlace`; streamer pulau disimpan saat di interior (keluar rumah 3 dtk → 40 ms); CI 48237424882 hijau
 - [x] **P1B-10c3** Migrasi (3c/4) · **titik awal & isi pulau** · titik awal pemain di pulau; jalur kamera judul pindah ke pulau (kebun Lembang → curug → sungai → pantai); lahan di antara kawasan diisi (peta padat isi, masukan user 2026-12-08, docs/10 §1) · Ref: 10, 40 · ✅ 2026-12-09 · pinus, rumpun, bambu, kebun teh tea_row, kampung, sawah, semak/batu sel 32 m; kamera judul keliling pulau; CI 48245390906 hijau
 - [x] **P1B-10d** Migrasi (4/4) · **pensiunkan `.tmj`, atlas petak, `edge` & `scripts/maps`** (pemuat & tes lama dihapus), tes aturan dunia baru (semua area vektor, setiap pintu punya tujuan, terjangkau) · Ref: 10, 50 · ✅ 2026-12-09 · CI 48250539719 hijau; .tmj/atlas/edge/scripts/maps dihapus, tes aturan dunia (pintu sah, semua area terjangkau); kos tersambung ke rumah Dago
-- **P1B-11** Performa HP *(dipecah 11a–11d, 2026-12-09)* (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call; sejak P1B-10c2 Buahbatu di pulau terukur 315, setelah isian pulau P1B-10c3 335; sementara dibatasi 350 di E2E): anggaran ADR-039 per tingkat kualitas (unduhan inti, memori tekstur GPU, draw call, segitiga, bayangan), LOD 3 tingkat, instancing (termasuk **instancing pohon**, dipindah dari P1B-07a2b karena butuh pudar-oklusi berbasis shader); tes FPS, draw call & memori otomatis per tingkat kualitas · Ref: 02 §9, 04 (ADR-039), 50
-  - [~] **P1B-11a** **Proksi bayangan per sel**: pass bayangan memakai satu mesh posisi-saja per sel 32 m & sisi material (layer khusus kamera bayangan), mesh gabungan buram berhenti digambar ulang satu per satu → Buahbatu 335 → ≤ 200 draw call, batas sementara E2E (350) kembali ke anggaran; hook `renderBreakdown` untuk mengukur sumber draw call · Ref: 04 (ADR-039), 50 · 🟡 mulai 2026-12-09
-  - [ ] **P1B-11b** **Instancing pohon & pudar-oklusi berbasis shader**: pohon/pinus/bambu jadi InstancedMesh per sel (daun & batang), bangunan ikut digabung per sel dengan pudar-oklusi di shader (bukan klon material) · Ref: 04 (ADR-039), 42 §5b3
+- **P1B-11** Performa HP *(dipecah 11a–11d, 11b → 11b1/11b2; 2026-12-09)* (termasuk pudar-oklusi berbasis shader supaya bangunan ikut digabung; Buahbatu 266 → ≤ 200 draw call; sejak P1B-10c2 Buahbatu di pulau terukur 315, setelah isian pulau P1B-10c3 335; sementara dibatasi 350 di E2E): anggaran ADR-039 per tingkat kualitas (unduhan inti, memori tekstur GPU, draw call, segitiga, bayangan), LOD 3 tingkat, instancing (termasuk **instancing pohon**, dipindah dari P1B-07a2b karena butuh pudar-oklusi berbasis shader); tes FPS, draw call & memori otomatis per tingkat kualitas · Ref: 02 §9, 04 (ADR-039), 50
+  - [x] **P1B-11a** **Proksi bayangan per sel**: pass bayangan memakai satu mesh posisi-saja per sel 32 m & sisi material (layer khusus kamera bayangan), mesh gabungan buram berhenti digambar ulang satu per satu → Buahbatu 335 → ≤ 200 draw call, batas sementara E2E (350) kembali ke anggaran; hook `renderBreakdown` untuk mengukur sumber draw call · Ref: 04 (ADR-039), 50 · ✅ 2026-12-09 · CI 48254418684 hijau; Buahbatu 335 → 143, Lembang 177 → 113, pusat 102 → 54 draw call; snapshot tetap
+  - [~] **P1B-11b1** **Bangunan & prop pudar digabung**: warna material dipanggang ke warna verteks (material beda warna saja jadi satu), bangunan/prop pudar tanpa LOD ikut digabung per chunk; pudar-oklusi tanpa klon permanen (rentang verteks pemilik dikempiskan + salinan transparan sementara, raycast kotak → segitiga) · Ref: 04 (ADR-039), 50 · 🟡 mulai 2026-12-09
+  - [ ] **P1B-11b2** **Instancing pohon**: pohon/pinus/bambu jadi InstancedMesh per sel & tingkat LOD (daun & batang), pudar-oklusi per instans · Ref: 04 (ADR-039), 42 §5b3
   - [ ] **P1B-11c** **LOD 3 tingkat** bangunan, pohon & prop besar (penuh ≤ 25–30 m, sederhana ≤ 60 m, kartu/impostor di kejauhan) · Ref: 04 (ADR-039)
   - [ ] **P1B-11d** **Anggaran per tingkat kualitas** (tabel ADR-039 di config: unduhan inti, tekstur, memori tekstur GPU, draw call, segitiga, bayangan) + tes otomatis FPS, draw call, segitiga & memori per tingkat (Rendah/Seimbang/Tinggi) · Ref: 02 §9, 04 (ADR-039), 50
 
