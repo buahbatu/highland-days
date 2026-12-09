@@ -7,6 +7,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 
 ## [Unreleased]
 
+### Ditambah
+- **P2-01** **Jam bersama dari waktu nyata**: 1 hari game = 60 menit nyata, hari berganti pukul 06:00 game, kalender Senin–Minggu, 28 hari per musim, 4 musim per tahun; detak UI tiap 10 menit game, koreksi selisih jam server ala NTP (`SharedClock`); Command `world/syncClock` + event `world/dayStarted` (logika murni & unit test).
+
 ### Diubah
 - **P1B-11d** **Anggaran per tingkat kualitas** (ADR-039) kini di config & dites: draw call, segitiga, memori tekstur GPU & peta bayangan untuk Rendah/Seimbang/Tinggi. Medan dipecah per 32 m sehingga bagian di luar layar tidak digambar (segitiga pusat pulau 327 rb → ±167 rb); tingkat Rendah mematikan bayangan & tidak memecah lereng curam, Seimbang memakai peta bayangan 1024. Hook tes baru `textureMemory()` & `frameTime()`.
 

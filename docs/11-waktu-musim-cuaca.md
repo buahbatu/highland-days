@@ -21,6 +21,7 @@ const hariKe = Math.floor(menitGame / 1440); // hari sejak epoch
 - `EPOCH_MS` tetap (satu angka di `balance.ts`), sama untuk semua server, sehingga jam tidak bergeser walau server di-restart.
 - Klien memakai jam server: saat bergabung, klien mengukur selisih jam perangkat dengan jam server (rata-rata beberapa ping, ala NTP) lalu menghitung jam sendiri. `world:tick` dari server (tiap menit game) hanya mengoreksi selisih. Sebelum server dunia ada (P2–P4), klien memakai jam perangkat dengan rumus yang sama.
 - Waktu **tidak pernah berhenti**: tidak ada pause saat membuka menu, dialog, atau cutscene (dunia dipakai bersama).
+- **Implementasi (P2-01)**: logika murni `src/systems/time/logic.ts` + unit test. `gameTimeAt(ms)` → jam, menit, hari ke-, hari dalam musim (1–28), hari pekan (Senin–Minggu), musim, tahun; **hari kalender berganti pukul 06:00 game** (`TIME.dayStartMinute`), jadi 00:00–05:59 masih milik hari sebelumnya. `uiMinutes`/`msUntilUiTick` untuk detak UI tiap 10 menit game, `nextDayStartMs` untuk Day Tick, `clockOffset` (median selisih jam server dari beberapa sampel ala NTP, sampel rusak dibuang) dan `SharedClock` (jam perangkat + selisih). Angka di `TIME` (`balance.ts`): `epochMs` (Senin 5 Jan 2026 00:00 UTC), `msPerGameMinute` 2500, `uiTickMinutes` 10, `clockSamples` 5. State jam (`world.clock`) diubah lewat Command `world/syncClock { nowMs }` yang memancarkan event `world/dayStarted` saat hari berganti (dipakai Day Tick P2-04).
 
 ## 2. Kalender
 - 1 minggu = 7 hari (**Senin–Minggu**).
