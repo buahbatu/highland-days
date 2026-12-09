@@ -7,6 +7,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 
 ## [Unreleased]
 
+### Diubah
+- **P1B-11d** **Anggaran per tingkat kualitas** (ADR-039) kini di config & dites: draw call, segitiga, memori tekstur GPU & peta bayangan untuk Rendah/Seimbang/Tinggi. Medan dipecah per 32 m sehingga bagian di luar layar tidak digambar (segitiga pusat pulau 327 rb → ±167 rb); tingkat Rendah mematikan bayangan & tidak memecah lereng curam, Seimbang memakai peta bayangan 1024. Hook tes baru `textureMemory()` & `frameTime()`.
+
 ### Diperbaiki
 - **P1B-11b1** **Bangunan & prop digabung lebih rapat**: warna material dipanggang ke warna verteks sehingga dinding/atap/kusen yang hanya beda warna digambar sekali; bangunan & prop pudar (tanpa LOD) ikut digabung per chunk, pudar-oklusinya memakai salinan transparan sementara (rentang verteks dikempiskan, dikembalikan persis). Buahbatu 143 → ±112 draw call, Lembang 113 → ±107; tes E2E bangunan gabungan memudar.
 
