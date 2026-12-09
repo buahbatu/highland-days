@@ -34,7 +34,7 @@ Hasilnya:
 Mengikuti pola **shaflow**, akun GitHub **`buahbatu`**:
 | Alat | Cara |
 |---|---|
-| `git` | `git config --local` → `user.name=buahbatu`, email akun proyek, `credential.https://github.com.helper` yang mengambil token dinamis dari `gh auth token -u buahbatu` |
+| `git` | `git config --local` → `user.name=highlanddays`, email akun proyek, `credential.https://github.com.helper` yang mengambil token dinamis dari `gh auth token -u highlanddays` (cadangan `-u buahbatu`: nama login lama yang masih tersimpan di keyring `gh` perangkat ini) |
 | `gh` | `node scripts/platform.ts gh …` (inject `GH_TOKEN` dari keyring, akun aktif global tidak diganti) |
 | `vercel` | `node scripts/platform.ts vercel …` (`--global-config .vercel-cli`) |
 | `supabase` | `node scripts/platform.ts supabase …` (`SUPABASE_ACCESS_TOKEN` dari `.env.local`) |
@@ -176,9 +176,9 @@ User bekerja **bergantian** di laptop (saat di luar) dan PC (saat di rumah), **t
 
 | Yang disinkron | Ke mana | Kapan |
 |---|---|---|
-| Kode, TODO, docs | repo game `buahbatu/highland-days` | awal sesi: `npm run sync` (hook `SessionStart`); sebelum pindah: `npm run sync:save` (hook `SessionEnd` + manual) |
-| Memori Claude (`~/.claude/projects/<folder>/memory`) | repo **private** `buahbatu/highland-days-memori` | awal sesi, saat simpan, dan **tiap file memori ditulis** (hook `PostToolUse` Write/Edit) |
-| `.env.local` | repo **private** `buahbatu/highland-days-rahasia` (salinan di `~/.highland-days/rahasia/env.local`) | awal sesi & saat simpan |
+| Kode, TODO, docs | repo game `highlanddays/highland-days` | awal sesi: `npm run sync` (hook `SessionStart`); sebelum pindah: `npm run sync:save` (hook `SessionEnd` + manual) |
+| Memori Claude (`~/.claude/projects/<folder>/memory`) | repo **private** `highlanddays/highland-days-memori` | awal sesi, saat simpan, dan **tiap file memori ditulis** (hook `PostToolUse` Write/Edit) |
+| `.env.local` | repo **private** `highlanddays/highland-days-rahasia` (salinan di `~/.highland-days/rahasia/env.local`) | awal sesi & saat simpan |
 
 Riwayat repo game ditulis ulang bersih pada 2026-12-09 (P1C-03, ADR-043). Salinan lama yang belum dibersihkan hanya ada di arsip privat `highland-days-lama`, `highland-days-lama-memori`, `highland-days-lama-rahasia` (dihapus setelah token punya scope `delete_repo`) dan cadangan lokal `~/.highland-days/backup/`. Klon lama dari sebelum tanggal itu tidak boleh di-push lagi: hapus lalu `git clone` ulang.
 
