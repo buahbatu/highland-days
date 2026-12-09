@@ -7,6 +7,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 
 ## [Unreleased]
 
+### Diperbaiki
+- **P1B-11a** **Pass bayangan jauh lebih ringan**: bayangan bangunan, pagar, prop & semak kini digambar dari satu proksi per sel 32 m (layer khusus kamera bayangan) alih-alih setiap mesh gabungan satu per satu; Buahbatu 335 → ±143 draw call, Lembang 177 → ±113, pusat pulau 102 → ±54. Batas sementara E2E (350) dikembalikan ke anggaran 200 draw call & 400 rb segitiga; hook tes baru `renderBreakdown()` merinci asal draw call.
+
 ### Dihapus
 - **P1B-10d** **Format peta petak lama dipensiunkan**: pemuat `.tmj` (`parseArea`, skema Tiled), atlas petak `tilesets/ground.png`, `TILE_PX`/`MAP_LAYERS`/`ATLAS_INSET`, field `tileset` di data area, objek tepi peta `edge` (dan pemicunya di WorldScene), serta generator `scripts/maps/` & perintah `npm run maps`. Semua area kini dimuat dari dunia vektor; daftar area `maps/index.json` dibuat `scripts/world/manifest.ts` (`npm run world`).
 
