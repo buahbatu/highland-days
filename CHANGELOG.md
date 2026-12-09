@@ -8,6 +8,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 ## [Unreleased]
 
 ### Ditambah
+- **P2-03** **Siang & malam mengikuti jam game**: cahaya, langit & kabut berganti halus sesuai jam bersama; malam hari jendela rumah menyala hangat, lensa lampu jalan berpendar dan ada genangan cahaya di jalan di bawahnya (padam bertahap saat subuh, tidak menyala di dalam ruangan). E2E siang/malam & snapshot Buahbatu malam.
+
+### Ditambah
 - **P2-02** **HUD jam & kalender** di kanan atas: jam (per 10 menit game), hari, tanggal, musim (titik warna) & tahun dari jam bersama, rapi di desktop & HP tanpa menutupi tombol; penggerak jam dunia menyinkronkan state tiap detak; E2E isi, batas 06:00, tata letak HP & snapshot.
 
 ### Ditambah
