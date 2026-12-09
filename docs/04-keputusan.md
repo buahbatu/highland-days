@@ -374,6 +374,13 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Alasan**: pemangkasan frustum per sel kecil menekan segitiga tanpa instancing baru (instancing tetap di P1B-11); draw call naik sedikit saja karena hanya 3 model yang dipecah.
 - **Konsekuensi**: terukur ≤ 400 rb segitiga di semua desa tes anggaran; Buahbatu 335 draw call (batas sementara 350, diturunkan di P1B-11).
 
+### ADR-046 · Pohon tetap digabung per pohon, bukan instancing; draw call ditekan lewat proksi bayangan & warna verteks (2026-12-09; P1B-11a/11b)
+- **Status**: Diterima. Mengubah ADR-039 poin "objek berulang (… pohon …) memakai instancing" khusus untuk pohon; bunga & alang-alang tetap instanced.
+- **Konteks**: P1B-11 hendak memasang instancing pohon. Pengukuran `renderBreakdown()` menunjukkan beban utama ternyata **pass bayangan** (Buahbatu: 230 dari 335 draw call) dan bangunan yang materialnya hanya beda warna, bukan pohon. Percobaan instancing pohon (InstancedMesh per jenis × tingkat LOD, per chunk lalu per sel 32 m, LOD dipilih per pohon tiap frame) justru **menaikkan** draw call: Buahbatu 112 → 125–135, Lembang 107 → 120–130 (segitiga Lembang sampai 407 rb), hutan pinus 71 → 80–83. Tiap batch hanya berisi sedikit pohon, sedangkan pohon yang digabung per pohon masih ter-culling satu per satu.
+- **Keputusan**: (1) Pohon tetap `LOD` per pohon dengan tiap tingkat digabung per material (P1B-07a2b). (2) Pass bayangan memakai **proksi per sel** (P1B-11a). (3) Warna material dipanggang ke **warna verteks** sehingga bangunan/prop yang hanya beda warna digambar sekali, dan prop pudar tanpa LOD ikut digabung per chunk dengan pudar-oklusi lewat salinan sementara (P1B-11b1). (4) Instancing pohon baru dipertimbangkan lagi bila kepadatan pohon sejenis jauh lebih tinggi (mis. hutan rapat ratusan pohon sejenis per sel), dengan pengukuran ulang.
+- **Alasan**: angka terukur; draw call di semua titik uji sekarang ±54–112, jauh di bawah anggaran 200.
+- **Konsekuensi**: P1B-11b2 dibatalkan (`[-]` di TODO); hook tes `renderBreakdown()` tetap ada untuk pengukuran berikutnya.
+
 ## Template ADR Baru
 ```
 ### ADR-0XX · Judul singkat
