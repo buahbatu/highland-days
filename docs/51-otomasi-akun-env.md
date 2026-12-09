@@ -153,6 +153,8 @@ AI selesai task
 - GitHub Secrets (diset oleh `npm run setup`, nilai lewat stdin): `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `VERCEL_AUTOMATION_BYPASS_SECRET`.
 - Kalau deploy production gagal smoke test → AI melakukan rollback (`vercel rollback`) lalu lapor.
 
+- **Kuota penyimpanan Actions (2026-12-09)**: hanya repo **privat** yang dihitung ke kuota penyimpanan akun (artifact + cache). Semua artifact CI disimpan **3 hari** saja (`retention-days: 3`): snapshot Linux & durasi langsung ditarik setelah run selesai, laporan Playwright hanya untuk diagnosa. Artifact & cache lama di repo arsip privat `highland-days-lama` (±18 GB) dihapus lewat API setelah email peringatan 90%. Sebelum repo game dijadikan privat (P16-09b), cek ulang ukuran artifact aktif (`gh api repos/{owner}/{repo}/actions/artifacts`).
+
 ## 7. Keamanan
 - `.env.local`, `.envrc` (kalau berisi nilai), `.vercel/`, `supabase/.temp/` masuk `.gitignore`.
 - Pasang **secret scanning** sebelum commit (`gitleaks` via pre-commit hook). Commit diblok kalau ada token.
