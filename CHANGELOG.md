@@ -8,6 +8,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 ## [Unreleased]
 
 ### Ditambah
+- **P2-02** **HUD jam & kalender** di kanan atas: jam (per 10 menit game), hari, tanggal, musim (titik warna) & tahun dari jam bersama, rapi di desktop & HP tanpa menutupi tombol; penggerak jam dunia menyinkronkan state tiap detak; E2E isi, batas 06:00, tata letak HP & snapshot.
+
+### Ditambah
 - **P2-01** **Jam bersama dari waktu nyata**: 1 hari game = 60 menit nyata, hari berganti pukul 06:00 game, kalender Senin–Minggu, 28 hari per musim, 4 musim per tahun; detak UI tiap 10 menit game, koreksi selisih jam server ala NTP (`SharedClock`); Command `world/syncClock` + event `world/dayStarted` (logika murni & unit test).
 
 ### Diubah

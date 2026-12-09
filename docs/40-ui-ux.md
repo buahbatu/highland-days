@@ -24,6 +24,7 @@
 ```
 - Kiri atas: needs + mood.
 - Kanan atas: hari/tanggal/jam, cuaca, uang, status pasangan.
+  - **Kartu jam (P2-02)**: `ClockHud` (`src/ui/hud/ClockHud.tsx`) = kartu krem berbingkai kayu senada tombol pengaturan: jam besar (`10:00`, berdetak tiap 10 menit game), "Senin, 1 Semi", "Tahun 1", titik warna musim (Semi merah muda, Panas kuning, Gugur jingga, Dingin biru). Label aksesibel lengkap (`role="status"`). Disembunyikan saat panel debug terbuka (pojok yang sama). Data dari `world.clock` (state) yang diteruskan ke `uiStore.clock`; penggerak `WorldClock` (`src/systems/time/runtime.ts`) mengirim `world/syncClock` saat mulai (diam, tanpa event ganti hari) lalu tiap detak 10 menit game. Build tes membekukan jam di Senin 1 Semi 10:00 (sama dengan jam cahaya bawaan) supaya snapshot stabil; hook `setWorldTime(ms)` & `worldTimeAt(hari, jam, menit)`.
 - Bawah: hotbar 10 slot + tombol HP.
 - Prompt interaksi muncul di dekat objek ("E Siram", "E Ngobrol").
 - HUD bisa disembunyikan (mode foto/sinematik).
