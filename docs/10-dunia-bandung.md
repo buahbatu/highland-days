@@ -9,6 +9,8 @@ Bandung versi 2.5D low-poly (ala Back to Nature) yang hangat dan sedikit "fantas
 
 **Peta padat isi (masukan user 2026-12-08)**: lahan yang isinya cuma rumput hijau boleh ada, tapi **secukupnya**. Sebagian besar wilayah harus ada isinya: rumah, kebun/sawah, pohon, jalan, toko, warung, bangku, pagar, tanda jalan. Berlaku saat mengisi pulau (P1B-10) & peta final (P12).
 
+**Peta rapi & tertata secara masuk akal (prinsip user 2026-12-10)**: "mapnya harus rapih dan tertata … kalopun dibikin berantakan, bikin lah yang masuk akal … biar realistis dan enak mainnya." Tata kota mengikuti logika kota sungguhan: **hierarki jalan** jelas (jalan utama → jalan lingkungan → gang/setapak) yang tersambung wajar di persimpangan; blok & kavling teratur, rumah menghadap jalan dengan halaman/pagar; permukaan tidak saling memotong (setapak berhenti di tepi aspal); benda tidak saling menembus atau menumpuk (jendela vs pintu, prop vs dinding). Kesan "berantakan" hanya boleh yang punya alasan dunia nyata (kampung padat, gang sempit, warung menempel rumah, kabel listrik), bukan acak. Dipakai saat menata & menilai screenshot peta (P1B, P12).
+
 ## 2. Daftar Area
 
 ### Area awal (v1)

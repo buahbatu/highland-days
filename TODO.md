@@ -24,7 +24,7 @@
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
 | P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 74 | 79 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
-| P2 | Waktu, Cuaca & Save Lokal | v0.1 | 3 | 9 | 🟡 |
+| P2 | Waktu, Cuaca & Save Lokal | v0.1 | 3 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
 | P5 | Akun Publik & Server Dunia | v0.3 | 0 | 11 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **126** | **298** | |
+| **Total** | | | **126** | **300** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -54,7 +54,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 |---|---|---|
 | P1 | 🟢 | P1-04 karakter 3D, P1-04b tampilan PS1, P1-04c pemuat aset 3D, P1-04e bangunan 3D, P1-05 collision, P1-06 kamera |
 | P1B | 🔴 | semua (renderer, medan, air, aset, karakter, streaming, performa) |
-| P2 | 🟢 | P2-04 Day Tick, P2-07 skema save & migrasi, P2-08 save/load |
+| P2 | 🟢 | P2-04a Day Tick, P2-04b energi & tidur, P2-07 skema save & migrasi, P2-08 save/load |
 | P3 | 🟢 | — |
 | P4 | 🟢 | P4-06 karier generik, P4-08 simulasi ekonomi |
 | P5 | 🔴 | semua (Supabase, RLS, login, cloud save) |
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
-**Task berikutnya:** P2-04 · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
+**Sedang dikerjakan:** P2-04a Day Tick pipeline (mulai 2026-12-10)
+**Task berikutnya:** P1B-12 (jalan tanah vs aspal), P1B-13 (jendela belang & tekstur rumah berkedip), lalu P2-04b · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
 
 ---
 
@@ -212,6 +212,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
   - [-] **P1B-11b2** **Instancing pohon**: pohon/pinus/bambu jadi InstancedMesh per sel & tingkat LOD (daun & batang), pudar-oklusi per instans · Ref: 04 (ADR-039), 42 §5b3 · ❌ 2026-12-09 · dibatalkan: diukur, instancing pohon menaikkan draw call (Buahbatu 112 → 125–135, Lembang 107 → 120–130, segitiga Lembang 407 rb) karena batch per jenis × LOD berisi sedikit pohon; pohon tetap digabung per pohon (ADR-046)
   - [!] **P1B-11c** **LOD 3 tingkat** bangunan, pohon & prop besar (penuh ≤ 25–30 m, sederhana ≤ 60 m, kartu/impostor di kejauhan) · Ref: 04 (ADR-039) · ⏸️ menunggu pilihan user: diukur, bangunan hanya ±11–34 rb segitiga & LOD bangunan memecah batch gabungan (draw call naik); segitiga sudah ditekan lewat medan per 32 m (P1B-11d). Opsi: (a) batalkan, (b) LOD bangunan hanya bayangan, (c) ganti jadi LOD medan jauh. Rekomendasi: (a)
   - [x] **P1B-11d** **Anggaran per tingkat kualitas** (tabel ADR-039 di config: unduhan inti, tekstur, memori tekstur GPU, draw call, segitiga, bayangan) + tes otomatis FPS, draw call, segitiga & memori per tingkat (Rendah/Seimbang/Tinggi) · Ref: 02 §9, 04 (ADR-039), 50 · ✅ 2026-12-09 · CI 48334126786 hijau; TIER_BUDGET dites per tingkat, medan per 32 m (pusat 327 rb → 167 rb segitiga), Rendah tanpa bayangan, Seimbang bayangan 1024
+- [ ] **P1B-12** Jalan tanah tidak memotong jalan aspal (masukan user 2026-12-10: "kalo ada jalan tanah join ke aspal … motong aspal … jalan aspal kampung; harusnya jalan tanah ga motong aspal"): urutan cat permukaan `paintAt` (`src/world/vector/bake.ts`) dibuat berdasarkan prioritas material (tanah/setapak di bawah, aspal/paving/batu selalu di atas) supaya persimpangan berhenti rapi di tepi aspal; unit test + snapshot persimpangan · Ref: 10, 42 · dikerjakan tepat setelah P2-04a (pilihan user)
+- [ ] **P1B-13** Jendela rumah belang-belang / bertabrakan dengan pintu & tekstur rumah berkedip (komplain user 2026-12-10: "jendela rumah ada yg kayak belang2 gt kyk nabrak sm pintu"; "beberapa tekstur rumah itu kayak kedip2"): telusuri semua permukaan rumah yang sebidang (z-fighting: kaca/kusen vs dinding/pintu, lapisan dinding/atap bertumpuk) & bayangan berbintik di dinding (shadow acne/bias); cari rumah & sisi yang kena (dugaan: kaca/kusen jendela bertumpuk dengan pintu atau dinding → z-fighting, makin terlihat sejak kaca menyala malam P2-03), atur ulang penempatan jendela supaya tidak menumpuk pintu (jarak minimum) & beri jarak kaca ke dinding; unit test aturan jarak + snapshot depan rumah siang & malam · Ref: 42 · komplain: dikerjakan setelah P1B-12
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
 - [x] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · ✅ 2026-12-08 · CI 48084727402 hijau; + P6B backoffice, rencana monetisasi, nama baru (P1C-06)
@@ -230,7 +232,9 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P2-01** Logic **jam bersama** dari waktu nyata (1 hari game ≈ 1 jam nyata, ADR-043) & kalender (menit → hari → musim → tahun) + test · Ref: 11 · ✅ 2026-12-09 · CI 48347555461 hijau; jam dari waktu nyata (2,5 dtk/menit), hari ganti 06:00, kalender, SharedClock ala NTP, Command world/syncClock
 - [x] **P2-02** HUD jam/tanggal/musim (Preact) · Ref: 11, 40 · ✅ 2026-12-10 · CI 48355219842 hijau; kartu jam kanan atas (per 10 menit), hari, tanggal, musim & tahun, rapi di HP
 - [x] **P2-03** Siklus siang/malam (cahaya matahari & ambient 3D + lampu) · Ref: 11 · ✅ 2026-12-10 · CI 48390231169 hijau; cahaya ikut jam bersama, jendela, lensa & genangan cahaya lampu jalan menyala bertahap saat malam (tanpa PointLight)
-- [ ] **P2-04** Tidur = pulihkan energi **tanpa lompat waktu** (ADR-043), Day Tick pipeline per hari bersama (kerangka berurutan), lelah di malam hari, ringkasan hari · Ref: 11
+- [~] **P2-04a** Day Tick pipeline per hari bersama: langkah berurutan (docs/11 §3), kejar hari terlewat maks. 7 (sisanya diringkas), tidak dobel/mundur, `world/dayTick` + `world/dayTicked` · Ref: 11 · 🟡 mulai 2026-12-10
+- [ ] **P2-04b** Energi dasar pemain + tidur di kasur **tanpa lompat waktu** (ADR-043; pulih cepat, bangun kapan saja), lelah setelah 24:00 (energi turun lebih cepat, status "Ngantuk", tanpa pingsan/hukuman), bar energi kecil di HUD · Ref: 11, 16 · dasar untuk P3-04 & P9-01
+- [ ] **P2-04c** Ringkasan hari: notifikasi saat pergantian hari (online) atau sekali saat masuk (sejak terakhir main), dari `world/dayTicked` · Ref: 11, 40
 - [ ] **P2-05** Generator cuaca seeded per musim + test · Ref: 11
 - [ ] **P2-06** Efek visual cuaca: hujan, kabut, salju, angin (partikel + pooling) · Ref: 11
 - [ ] **P2-07** Skema save zod + `schemaVersion` + kerangka migrasi + test · Ref: 32
@@ -412,9 +416,9 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ---
 
 ## P12 · Kendaraan & Peta Bandung
-- [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42 · peta padat isi, rumput kosong secukupnya (masukan user 2026-12-08)
+- [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42 · peta padat isi, rumput kosong secukupnya (masukan user 2026-12-08); **tata jalan kota tersusun rapi** (lihat masukan 2026-12-10 di P12-03)
 - [ ] **P12-02** Art & map final: Gedung Sate, Alun-alun, Pasar Baru + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42
-- [ ] **P12-03** Art & map final: **Buahbatu ⭐** (kawasan hunian dengan kavling rumah pemain, deretan jajanan Jl. Buahbatu) + nama tempat asli dari OSM (ADR-023) · Ref: 10, 14
+- [ ] **P12-03** Art & map final: **Buahbatu ⭐** (kawasan hunian dengan kavling rumah pemain, deretan jajanan Jl. Buahbatu) + nama tempat asli dari OSM (ADR-023) · Ref: 10, 14 · masukan user 2026-12-10: "susunan kotanya masih kurang bagus, masih kosong bgt … jalanan berantakan gak tersusun, kayak pedesaan" → **tata ulang jaringan jalan** (hierarki jelas: jalan utama → jalan lingkungan → gang, blok/kavling teratur, persimpangan rapi) & **isi padat** (rumah berderet, toko, warung, pohon peneduh, tiang, tanda); mulai dengan render beberapa usulan tata kota untuk dipilih user
 - [ ] **P12-04** Angkot + halte (fast travel berbayar, jam operasi, Mang Oleh) · Ref: 14
 - [ ] **P12-05** Sistem kendaraan: naik/turun, tile `road`, kecepatan, bensin, parkir · Ref: 14 · kalau kamera kendaraan bisa memandang lebih jauh dari cincin chunk, buat LOD jauh (ADR-042; tes `viewReach` akan gagal sebagai pengingat)
 - [ ] **P12-06** Sepeda & motor + dealer · Ref: 14
