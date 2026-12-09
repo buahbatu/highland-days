@@ -238,8 +238,6 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 
 ---
 
-## Template ADR Baru
-```
 ### ADR-034 · Verifikasi lebih cepat: E2E lokal desktop, CI 8 bagian (keputusan user, 2026-11-30)
 - **Status**: Diterima. Mengubah alur verifikasi di AGENTS.md §3 langkah 5 dan `docs/50`.
 - **Konteks**: Satu task (P1B-04b) memakan beberapa jam hanya untuk verifikasi: E2E lokal 394 tes di 1 worker ±1 jam, CI 4 bagian ±30 menit per run. Semua kegagalan di task itu juga terjadi di desktop.
@@ -369,6 +367,15 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Alasan**: satu bahasa di klien & server membuat aturan game hanya ditulis sekali (Command yang sama dijalankan klien untuk prediksi dan server untuk kebenaran). Colyseus sudah menyelesaikan bagian sulit (room, reconnect, delta state) tanpa mengikat ke layanan berbayar. Fly.io bisa diatur penuh lewat CLI (sesuai aturan otomasi `51`) dan punya region Singapura. LiveKit menyelesaikan voice banyak orang + TURN dalam satu layanan dengan jalur pindah ke self-host.
 - **Konsekuensi**: dokumen `01`, `02`, `11`, `30`, `31`, `32` ditulis ulang untuk dunia publik. Task P5-06 membuat prototipe server (Room `world`, JWT Supabase, health check, deploy Fly dari CI). P6-02 memakai grid chunk untuk interest management. P6-11 menguji beban dengan ratusan klien bot dan menetapkan angka kapasitas final; kalau 150 tidak tercapai di performance-1x, Room dipecah per wilayah pulau (tetap satu dunia bagi pemain, pindah Room saat menyeberang batas). Dependensi baru (`colyseus`, `@colyseus/sdk`, `livekit-client`, `livekit-server-sdk`) baru dipasang di task yang memakainya.
 
+### ADR-045 · Isi pulau ringan: semak, batu & baris teh digabung per sel 32 m (2026-12-09; P1B-10c3)
+- **Status**: Diterima. **Melengkapi** ADR-030 poin 5 ("geometri statis digabung per chunk & per material").
+- **Konteks**: P1B-10c3 mengisi pulau (semak, batu, kebun teh, kampung, pohon). Geometri statis digabung satu mesh per material per chunk 64 m, sehingga hampir semua semak & batu di cincin 3×3 chunk ikut digambar walau di luar layar: segitiga terlihat naik ke 670 rb (anggaran ADR-039: 400 rb).
+- **Keputusan**: (1) Prop isian alam yang banyak & kecil (`STATIC_CELL.models`: `bush`, `rock`, `tea_row`) digabung per **sel 32 m** di dalam chunk; prop lain (pagar, lampu, tiang, papan, jalan) tetap satu gabungan per chunk supaya draw call kota tidak naik. (2) Kebun teh memakai prop prosedural **`tea_row`** (satu baris gumpalan daun halus, ±100 segitiga per gumpalan) alih-alih ratusan semak aset (474 segitiga/semak). (3) Isian pulau ditempatkan oleh penyebar berseed (`scripts/world/scatter.ts`) dengan zona larangan, jadi hasil panggang selalu sama.
+- **Alasan**: pemangkasan frustum per sel kecil menekan segitiga tanpa instancing baru (instancing tetap di P1B-11); draw call naik sedikit saja karena hanya 3 model yang dipecah.
+- **Konsekuensi**: terukur ≤ 400 rb segitiga di semua desa tes anggaran; Buahbatu 335 draw call (batas sementara 350, diturunkan di P1B-11).
+
+## Template ADR Baru
+```
 ### ADR-0XX · Judul singkat
 - **Status**: Diusulkan / Diterima / Diganti oleh ADR-0YY
 - **Konteks**: masalah apa
