@@ -24,7 +24,7 @@
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
 | P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 74 | 79 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
-| P2 | Waktu, Cuaca & Save Lokal | v0.1 | 0 | 9 | ⬜ |
+| P2 | Waktu, Cuaca & Save Lokal | v0.1 | 1 | 9 | ⬜ |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
 | P5 | Akun Publik & Server Dunia | v0.3 | 0 | 11 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **123** | **298** | |
+| **Total** | | | **124** | **298** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P2-01 jam bersama dari waktu nyata (mulai 2026-12-09)
-**Task berikutnya:** P2-02 · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
+**Sedang dikerjakan:** P2-02 HUD jam/tanggal/musim (mulai 2026-12-09)
+**Task berikutnya:** P2-03 · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
 
 ---
 
@@ -227,8 +227,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ---
 
 ## P2 · Waktu, Cuaca & Save Lokal
-- [~] **P2-01** Logic **jam bersama** dari waktu nyata (1 hari game ≈ 1 jam nyata, ADR-043) & kalender (menit → hari → musim → tahun) + test · Ref: 11 · 🟡 mulai 2026-12-09
-- [ ] **P2-02** HUD jam/tanggal/musim (Preact) · Ref: 11, 40
+- [x] **P2-01** Logic **jam bersama** dari waktu nyata (1 hari game ≈ 1 jam nyata, ADR-043) & kalender (menit → hari → musim → tahun) + test · Ref: 11 · ✅ 2026-12-09 · CI 48347555461 hijau; jam dari waktu nyata (2,5 dtk/menit), hari ganti 06:00, kalender, SharedClock ala NTP, Command world/syncClock
+- [~] **P2-02** HUD jam/tanggal/musim (Preact) · Ref: 11, 40 · 🟡 mulai 2026-12-09
 - [ ] **P2-03** Siklus siang/malam (cahaya matahari & ambient 3D + lampu) · Ref: 11
 - [ ] **P2-04** Tidur = pulihkan energi **tanpa lompat waktu** (ADR-043), Day Tick pipeline per hari bersama (kerangka berurutan), lelah di malam hari, ringkasan hari · Ref: 11
 - [ ] **P2-05** Generator cuaca seeded per musim + test · Ref: 11
