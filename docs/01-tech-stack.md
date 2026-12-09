@@ -10,7 +10,7 @@
 | Bundler | **Vite** | Dev server cepat, hot reload |
 | UI menu | **Preact** + CSS | Menu kompleks (inventory, toko, lemari, HP) jauh lebih gampang dibuat dengan DOM |
 | Validasi data | **zod** | Konten JSON & save divalidasi saat load |
-| Peta | Skrip TypeScript `scripts/maps/` → `.tmj` *(sementara)*; diganti **dunia vektor** `scripts/world/` → data chunk (ADR-031, P1B-04) | Dunia organik bebas grid, mudah dites |
+| Peta | **Dunia vektor**: skrip TypeScript `scripts/world/` → data JSON + chunk (ADR-031; `.tmj` dipensiunkan di P1B-10d) | Dunia organik bebas grid, mudah dites |
 | Pathfinding NPC | **EasyStar.js** | A* grid ringan |
 | Storage lokal | **IndexedDB** via `idb-keyval` | Kapasitas lebih besar dari localStorage |
 | Akun & data | **Supabase** | Auth, Postgres, Storage dalam satu tempat; Free selama uji, Pro saat rilis (`32`) |

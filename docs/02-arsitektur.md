@@ -15,8 +15,8 @@ highland-days/
 ├─ maps/                       # sumber Tiled (.tmx/.tsx), BUKAN yang di-load game
 ├─ public/
 │  └─ assets/
-│     ├─ maps/                 # hasil export Tiled (.tmj/.json)
-│     ├─ tilesets/
+│     ├─ maps/                 # index.json: daftar area (dibuat npm run world)
+│     ├─ world/                # dunia vektor hasil bake (<area>.json + chunk pulau)
 │     ├─ sprites/              # atlas objek, item, tanaman
 │     ├─ characters/           # layer LPC (body, hair, outfit...)
 │     ├─ portraits/

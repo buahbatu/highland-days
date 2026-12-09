@@ -7,6 +7,12 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 
 ## [Unreleased]
 
+### Dihapus
+- **P1B-10d** **Format peta petak lama dipensiunkan**: pemuat `.tmj` (`parseArea`, skema Tiled), atlas petak `tilesets/ground.png`, `TILE_PX`/`MAP_LAYERS`/`ATLAS_INSET`, field `tileset` di data area, objek tepi peta `edge` (dan pemicunya di WorldScene), serta generator `scripts/maps/` & perintah `npm run maps`. Semua area kini dimuat dari dunia vektor; daftar area `maps/index.json` dibuat `scripts/world/manifest.ts` (`npm run world`).
+
+### Ditambah
+- **P1B-10d** Tes aturan dunia baru (`tests/maps.test.ts`): daftar area = semua dunia hasil bake, tidak ada sisa `.tmj`/atlas/`scripts/maps`, setiap pintu bertujuan sah, dan **setiap area (kecuali sandbox) terjangkau lewat pintu** dari titik mulai game. Kamar kos `kos_a` kini punya pintu masuk dari rumah kos di Dago (pulau) dan keluarnya kembali ke sana dengan kartu "Dago"; pesan "belum dibuka" diuji lewat pintu toko bibit.
+
 ### Diubah
 - **P1B-10c3** **Pulau Bandung terisi**: hutan pinus di lereng Tangkuban, rumpun pohon & bambu di tepi sungai, kebun teh (prop baru `tea_row`) di dataran tinggi & Ciwidey, kampung kecil, sawah, padang bunga, semak & batu di lahan antar-kawasan (penyebar berseed `scripts/world/scatter.ts`); mata air di hulu sungai barat. Kamera layar judul kini terbang keliling pulau (Lembang → curug → sungai → pantai → Buahbatu → Dago). Semak, batu & baris teh digabung per sel 32 m agar tetap dalam anggaran segitiga.
 - **P1B-10c2** **Buahbatu jadi kawasan di pulau Bandung**: kompleks rumah pemain, taman, jajanan & warung kini berdiri di dataran rendah tenggara pulau, tersambung jalan aspal dari pusat kota; area `buahbatu` terpisah & tepi petanya dihapus. Keluar dari Rumahku langsung ke pulau dengan kartu perjalanan "Buahbatu". Permainan baru dimulai di Buahbatu pulau.
