@@ -8,6 +8,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 ## [Unreleased]
 
 ### Ditambah
+- **P2-04a** **Day Tick berurutan** tiap pergantian hari bersama (06:00 game): 7 langkah sesuai urutan docs (Kotak Kirim → tanaman → ternak → cicilan → cuaca → jadwal NPC → simpan, isinya menyusul per sistem), mengejar hari yang terlewat maks. 7 hari (sisanya diringkas), tidak pernah dobel atau mundur; event `world/dayTicked` untuk ringkasan hari. Unit test + E2E.
+
+### Ditambah
 - **P2-03** **Siang & malam mengikuti jam game**: cahaya, langit & kabut berganti halus sesuai jam bersama; malam hari jendela rumah menyala hangat, lensa lampu jalan berpendar dan ada genangan cahaya di jalan di bawahnya (padam bertahap saat subuh, tidak menyala di dalam ruangan). E2E siang/malam & snapshot Buahbatu malam.
 
 ### Ditambah

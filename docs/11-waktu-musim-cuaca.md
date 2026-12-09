@@ -41,6 +41,7 @@ const hariKe = Math.floor(menitGame / 1440); // hari sejak epoch
   5. Cuaca besok di-generate (seeded per server & hari)
   6. Jadwal NPC & event hari ini
   7. Simpan dunia ke database
+- **Implementasi kerangka (P2-04a)**: `src/systems/time/dayTick.ts` + unit test. Urutan langkah `DAY_TICK_STEPS` (`shipping` → `crops` → `animals` → `installments` → `weather` → `npcSchedule` → `saveWorld`), masing-masing handler murni `(draft, hari) => event[]` di `DAY_TICK_HANDLERS` (masih kosong; diisi oleh sistemnya: P3 tanaman, P2-05 cuaca, P2-08 simpan, dst.). `hari` = waktu 06:00 hari itu (tanggal, hari pekan, musim). State `world.lastTickDay` (indeks hari terakhir yang sudah diproses, `null` untuk dunia baru) + Command `world/dayTick { nowMs }`: hari setelah `lastTickDay` sampai hari ini dijalankan berurutan, maks. `DAY_TICK.maxCatchUpDays` (7) hari terakhir, sisanya dihitung `skipped` (diringkas); hari tidak pernah diproses dua kali dan waktu mundur diabaikan; dunia baru hanya mencatat hari ini. Setelah selesai memancarkan `world/dayTicked { days, skipped }` (dipakai ringkasan hari P2-04c). `WorldClock.sync()` mengirim `world/dayTick` setelah `world/syncClock` (saat mulai & tiap detak 10 menit), jadi Day Tick jalan otomatis saat 06:00. Sampai server dunia ada (P6), Command ini dijalankan klien; nanti server yang menjalankannya dengan handler yang sama.
 - Ringkasan hari (penjualan, quest, ulang tahun warga) muncul sebagai notifikasi saat pemain online pada pergantian hari, atau sekali saat login berikutnya (ringkasan sejak terakhir main).
 
 ## 4. Siang / Malam
