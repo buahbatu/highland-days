@@ -8,6 +8,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 ## [Unreleased]
 
 ### Diperbaiki
+- **P1B-11b1** **Bangunan & prop digabung lebih rapat**: warna material dipanggang ke warna verteks sehingga dinding/atap/kusen yang hanya beda warna digambar sekali; bangunan & prop pudar (tanpa LOD) ikut digabung per chunk, pudar-oklusinya memakai salinan transparan sementara (rentang verteks dikempiskan, dikembalikan persis). Buahbatu 143 → ±112 draw call, Lembang 113 → ±107; tes E2E bangunan gabungan memudar.
+
+### Diperbaiki
 - **P1B-11a** **Pass bayangan jauh lebih ringan**: bayangan bangunan, pagar, prop & semak kini digambar dari satu proksi per sel 32 m (layer khusus kamera bayangan) alih-alih setiap mesh gabungan satu per satu; Buahbatu 335 → ±143 draw call, Lembang 177 → ±113, pusat pulau 102 → ±54. Batas sementara E2E (350) dikembalikan ke anggaran 200 draw call & 400 rb segitiga; hook tes baru `renderBreakdown()` merinci asal draw call.
 
 ### Dihapus
