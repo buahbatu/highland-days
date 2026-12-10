@@ -37,7 +37,7 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 - **P2-01** **Jam bersama dari waktu nyata**: 1 hari game = 60 menit nyata, hari berganti pukul 06:00 game, kalender Senin–Minggu, 28 hari per musim, 4 musim per tahun; detak UI tiap 10 menit game, koreksi selisih jam server ala NTP (`SharedClock`); Command `world/syncClock` + event `world/dayStarted` (logika murni & unit test).
 
 ### Diubah
-- **P0-16** **CI tahan gangguan pemasangan browser**: langkah `playwright install --with-deps` kini dicoba ulang sampai 3 kali (dengan `apt-get update` di antaranya), karena gangguan apt di mesin GitHub sempat menggagalkan 4 putaran CI dalam sehari padahal semua tes lolos.
+- **P0-16** **CI tahan gangguan pemasangan browser**: mesin GitHub `ubuntu-latest` kini Ubuntu 26.04 dan paket font `fonts-unifont`/`xfonts-cyrillic` dari daftar Playwright sering tidak tersedia, sehingga `playwright install --with-deps` gagal (5 putaran CI dalam sehari, semua tes sebenarnya lolos). `scripts/ci/browsers.sh` mencoba 2x, lalu memasang chromium + semua paket sistem yang tersedia dan melewati yang hilang (tercatat di log).
 - **P1B-11d** **Anggaran per tingkat kualitas** (ADR-039) kini di config & dites: draw call, segitiga, memori tekstur GPU & peta bayangan untuk Rendah/Seimbang/Tinggi. Medan dipecah per 32 m sehingga bagian di luar layar tidak digambar (segitiga pusat pulau 327 rb → ±167 rb); tingkat Rendah mematikan bayangan & tidak memecah lereng curam, Seimbang memakai peta bayangan 1024. Hook tes baru `textureMemory()` & `frameTime()`.
 
 ### Diperbaiki
