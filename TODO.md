@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 77 | 81 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 78 | 81 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 4 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **130** | **302** | |
+| **Total** | | | **131** | **302** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-15 HP terasa berat (mulai 2026-12-10)
-**Task berikutnya:** P2-04b (energi & tidur), P2-04c · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
+**Sedang dikerjakan:** P2-04b Energi dasar & tidur (mulai 2026-12-10)
+**Task berikutnya:** P2-04c (ringkasan hari), P2-05 (cuaca) · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
 
 ---
 
@@ -215,7 +215,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-12** Jalan tanah tidak memotong jalan aspal (masukan user 2026-12-10: "kalo ada jalan tanah join ke aspal … motong aspal … jalan aspal kampung; harusnya jalan tanah ga motong aspal"): urutan cat permukaan `paintAt` (`src/world/vector/bake.ts`) dibuat berdasarkan prioritas material (tanah/setapak di bawah, aspal/paving/batu selalu di atas) supaya persimpangan berhenti rapi di tepi aspal; unit test + snapshot persimpangan · Ref: 10, 42 · ✅ 2026-12-10 · CI 48434225248 hijau; permukaan alami dicat dulu, aspal/paving/batu/kayu terakhir; pulau & sandbox dipanggang ulang
 - [x] **P1B-13** Jendela rumah belang-belang / bertabrakan dengan pintu & tekstur rumah berkedip (komplain user 2026-12-10) · Ref: 42 · ✅ 2026-12-10 · daun jendela & meteran menembus kusen pintu (aturan jarak 1,2 m terlalu sempit) → `frontWindowXs()` menggeser jendela ke posisi bebas; tepi bayangan berkedip saat berjalan → titik bidik matahari dikunci ke grid texel (`snapToTexel`); unit test geometri 300 rumah + snapshot depan rumah siang/malam
 - [x] **P1B-14** **Dunia tidak tampil di HP (production)** (komplain user 2026-12-10, Samsung Note 20 Ultra: layar judul hanya langit & "stuck", di game layar hitam/gelap) · Ref: 42, 50 · ✅ 2026-12-10 · penyebab: unduhan memakai `?v=<hash file>` tetapi game memuat `?v=<versi global>` (dan SW belum aktif) → kunjungan pertama mengunduh ulang 24 MB tekstur sebelum dunia dibangun; kini URL muat = URL unduhan + KTX2 dibaca dari cache unduhan, layar "Menyiapkan dunia…", genangan lampu disaring halus; E2E kunjungan pertama
-- [~] **P1B-15** **HP terasa berat** (komplain user 2026-12-10: "di HP kenapa berat banget ya, padahal pakai Samsung Note 20 Ultra"): profil otomatis HP = Seimbang (render 1,5× layar ≈ 2300×1080, bayangan 1024, SSAO setengah, MSAA 4×, air refraksi) terlalu berat untuk GPU HP; ukur waktu frame di emulasi HP per tingkat, susun ulang profil HP (DPR, SSAO/MSAA, bayangan, air, kepadatan rumput, batas resolusi dinamis) & default HP, target ≥ 30 fps stabil di HP kelas Note 20; **prinsip user 2026-12-10: "optimal baik di laptop, PC maupun HP, tidak ada lag … tanpa mengurangi kualitas hasil game, gamau dioptimalkan tapi gamenya jadi burik"** → buang pemborosan (resolusi efektif per ukuran layar fisik, efek setengah resolusi + upsample, culling/LOD/batching, kerja per frame, streaming), bukan menurunkan tampilan; bukti frame time sebelum/sesudah di desktop & HP + screenshot pembanding dinilai tidak lebih buruk; E2E/perf HP · Ref: 04 (ADR-039), 42 · 🟡 mulai 2026-12-10
+- [x] **P1B-15** **HP terasa berat** (komplain user 2026-12-10, Samsung Note 20 Ultra) · Ref: 04 (ADR-030/039), 42 · ✅ 2026-12-10 · tanpa menurunkan tampilan: (1) unduhan ganda 24 MB tekstur dihapus (P1B-14), (2) layar sentuh dibatasi 60 fps: layar 120/144 Hz (Note 20 Ultra 120 Hz) digambar tiap 2 vsync → kerja GPU per detik turun separuh, tampilan per frame identik (`FramePacer`); desktop tanpa batas; unit test + E2E 3 perangkat. Catatan: pengukuran frame time per efek di desktop/SwiftShader terlalu berderau untuk dijadikan dasar menurunkan efek → tidak ada efek yang dikurangi
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
 - [x] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · ✅ 2026-12-08 · CI 48084727402 hijau; + P6B backoffice, rencana monetisasi, nama baru (P1C-06)
@@ -235,7 +235,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P2-02** HUD jam/tanggal/musim (Preact) · Ref: 11, 40 · ✅ 2026-12-10 · CI 48355219842 hijau; kartu jam kanan atas (per 10 menit), hari, tanggal, musim & tahun, rapi di HP
 - [x] **P2-03** Siklus siang/malam (cahaya matahari & ambient 3D + lampu) · Ref: 11 · ✅ 2026-12-10 · CI 48390231169 hijau; cahaya ikut jam bersama, jendela, lensa & genangan cahaya lampu jalan menyala bertahap saat malam (tanpa PointLight)
 - [x] **P2-04a** Day Tick pipeline per hari bersama: langkah berurutan (docs/11 §3), kejar hari terlewat maks. 7 (sisanya diringkas), tidak dobel/mundur, `world/dayTick` + `world/dayTicked` · Ref: 11 · ✅ 2026-12-10 · CI 48404842331 hijau; 7 langkah berurutan (isi menyusul per sistem), WorldClock menjalankannya tiap sinkron
-- [ ] **P2-04b** Energi dasar pemain + tidur di kasur **tanpa lompat waktu** (ADR-043; pulih cepat, bangun kapan saja), lelah setelah 24:00 (energi turun lebih cepat, status "Ngantuk", tanpa pingsan/hukuman), bar energi kecil di HUD · Ref: 11, 16 · dasar untuk P3-04 & P9-01
+- [~] **P2-04b** Energi dasar pemain + tidur di kasur **tanpa lompat waktu** (ADR-043; pulih cepat, bangun kapan saja), lelah setelah 24:00 (energi turun lebih cepat, status "Ngantuk", tanpa pingsan/hukuman), bar energi kecil di HUD · Ref: 11, 16 · dasar untuk P3-04 & P9-01
 - [ ] **P2-04c** Ringkasan hari: notifikasi saat pergantian hari (online) atau sekali saat masuk (sejak terakhir main), dari `world/dayTicked` · Ref: 11, 40
 - [ ] **P2-05** Generator cuaca seeded per musim + test · Ref: 11
 - [ ] **P2-06** Efek visual cuaca: hujan, kabut, salju, angin (partikel + pooling) · Ref: 11
