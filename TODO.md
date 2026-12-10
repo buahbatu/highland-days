@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 16 | 🟡 |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 79 | 87 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 82 | 87 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **135** | **309** | |
+| **Total** | | | **138** | **309** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,7 +70,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-19 Malam hitam total di HP Samsung Note 20 Ultra (komplain, mulai 2026-12-10)
+**Sedang dikerjakan:** P1B-19b Perbaikan tepat malam hitam di HP (menunggu tabel diagnosa dari HP user) · P0-16 aset ke Cloudflare Pages
 **Task berikutnya:** P0-16 (hemat kuota Vercel + aset ke Cloudflare Pages), P1B-16 (cahaya lampu jalan), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
@@ -221,10 +221,10 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-17** **Alang-alang tumbuh di jalan setapak & di depan bangku taman** (komplain user 2026-12-10, screenshot taman Buahbatu: "kenapa alang2nya depan kursi gini, gamasuk akal … kalo bikin penataan tuh ya yg masuk akal"): alang-alang hanya di rumput tepi air, tidak di permukaan yang diinjak (jalan setapak/tanah/batu/aspal/paving), menjauh ≥ 0,9 m dari kotak tabrakan benda (bangku, tiang, pagar) & jalan/jembatan; alang-alang manual sandbox yang tertanam di lantai jembatan dipindah ke tepi sungai · Ref: 10 §1 · ✅ 2026-12-10 · syarat baru di scatter: bukan permukaan injakan (bobot lapisan ≤ 0,08) & ≥ 0,9 m dari kotak tabrakan/jalan/jembatan; unit + E2E 3 perangkat; CI 48543924878 hijau
 - [ ] **P1B-18** **Dermaga kayu di Pantai + nelayan** (permintaan user 2026-12-10: "bikin darmaga ya … harus ada npc disana"): dermaga papan kayu PBR di pantai selatan pulau (tiang pancang, papan bercelah, tali & pelampung, 1–2 perahu kecil tertambat bergoyang ombak) yang bisa dijalani sampai ujung & jadi tempat mancing laut nanti, plus **lapak/gubuk nelayan** di pangkal dermaga (toko pancing: alat pancing, umpan, beli ikan) dengan tempat berdiri NPC; penataan masuk akal (dermaga tegak lurus garis pantai, ujung di air cukup dalam, jalan setapak dari jalan terdekat). NPC **nelayan Pantai** (tokoh fiksi; usulan: bapak nelayan ramah berlogat Sunda yang jual umpan, beli ikan hasil pancingan, nanti sewa perahu) dihidupkan dengan jadwal & dialog di P8-10 saat sistem NPC ada; sampai itu tempatnya sudah siap · Ref: 10 (kawasan pantai), 18
 - **P1B-19** **Malam hitam total di HP** *(dipecah 2026-12-10: 19a diagnosa & pengaman, 19b perbaikan tepat setelah hasil diagnosa dari HP user)* (komplain user 2026-12-10, Samsung Note 20 Ultra / GPU Mali-G77, semua kualitas, efek cahaya nyala maupun mati: pukul 21:10 layar hitam, hanya genangan lampu & siluet yang terlihat; dengan efek nyala bloom menyebarkan hitam ke seluruh layar = ciri nilai NaN di shader GPU presisi rendah; tidak terjadi di PC/emulator): (1) halaman diagnosa `?diag=1` di production yang merender malam sambil mematikan bagian grafis satu per satu & menampilkan GPU, presisi, kecerahan & porsi hitam per bagian, supaya penyebab pasti terbukti dari HP user; (2) pengaman langit malam (rumus langit siang tidak dihitung saat malam); (3) perbaikan tepat sesuai hasil diagnosa · Ref: 42, 50 · mulai 2026-12-10
-  - [~] **P1B-19a** Halaman diagnosa `?diag=1` (bisa di production) + langit malam tanpa rumus siang · mulai 2026-12-10
-  - [ ] **P1B-19b** Perbaikan tepat penyebab malam hitam sesuai tabel diagnosa dari HP user + uji ulang di HP user
-- [~] **P1B-20** **Tulisan UI bisa diseleksi/disorot** (komplain user 2026-12-10, screenshot desktop: "ini tuh game, harusnya gada tulisan yg bisa di select"): seluruh halaman `user-select: none`, tanpa sorot biru & menu tekan-lama di HP, gambar tidak bisa diseret; kolom isian teks tetap bisa diseleksi · mulai 2026-12-10
-- [~] **P1B-21** **Bagian atas tembok pagar berkedip/bergaris** (komplain user 2026-12-10, screenshot Buahbatu malam): permukaan tutup/genteng tembok pagar bertumpuk (z-fighting) atau bayangan bergaris; cari penyebab & perbaiki tanpa menurunkan tampilan, buktikan dengan screenshot dekat · mulai 2026-12-10
+  - [x] **P1B-19a** Halaman diagnosa `?diag=1` (bisa di production) + langit malam tanpa rumus siang · ✅ 2026-12-10 · diag baca piksel async (PBO) tanpa menahan GPU, tunggu 2 dtk; CI 48579571039
+  - [!] **P1B-19b** Perbaikan tepat penyebab malam hitam sesuai tabel diagnosa dari HP user + uji ulang di HP user · blocked: menunggu screenshot tabel `?diag=1&hour=21.2` dari Note 20 Ultra (tidak bisa ditiru di emulator)
+- [x] **P1B-20** **Tulisan UI bisa diseleksi/disorot** (komplain user 2026-12-10, screenshot desktop: "ini tuh game, harusnya gada tulisan yg bisa di select"): seluruh halaman `user-select: none`, tanpa sorot biru & menu tekan-lama di HP, gambar tidak bisa diseret; kolom isian teks tetap bisa diseleksi · ✅ 2026-12-10 · user-select none + tanpa sorot/menu tekan-lama; E2E desktop+HP
+- [x] **P1B-21** **Bagian atas tembok pagar berkedip/bergaris** (komplain user 2026-12-10, screenshot Buahbatu malam): permukaan tutup/genteng tembok pagar bertumpuk (z-fighting) atau bayangan bergaris; cari penyebab & perbaiki tanpa menurunkan tampilan, buktikan dengan screenshot dekat · ✅ 2026-12-10 · tiang 0,30→0,34 m agar tak sebidang dengan tutup bata; unit test bidang bertumpuk + screenshot dekat
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
 - [x] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · ✅ 2026-12-08 · CI 48084727402 hijau; + P6B backoffice, rencana monetisasi, nama baru (P1C-06)
