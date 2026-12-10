@@ -20,7 +20,7 @@
 
 | Fase | Nama | Versi | Selesai | Total | Status |
 |---|---|---|---|---|---|
-| P0 | Setup Proyek & Otomasi | v0.1 | 15 | 16 | 🟡 |
+| P0 | Setup Proyek & Otomasi | v0.1 | 15 | 17 | 🟡 |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
 | P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 83 | 90 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 15 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **139** | **316** | |
+| **Total** | | | **139** | **317** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -71,7 +71,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** P1B-16 Cahaya lampu jalan sungguhan (komplain, mulai 2026-12-10) · P0-16 aset ke Cloudflare Pages (menunggu CI)
-**Task berikutnya:** P1B-21b (tepi bayangan berkedip), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
+**Task berikutnya:** P0-17 (percepat tes), P1B-21b (tepi bayangan berkedip), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
 
@@ -92,6 +92,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 - [x] **P0-12** GitHub Actions CI (`verify`) + deploy Preview/Production otomatis + smoke test URL + rollback · Ref: 51, 50 · ✅ 2026-11-23 · CI verify+deploy hijau; production https://highland-days.vercel.app; preview terlindungi + smoke via bypass; baseline Linux; rollback dipasang tapi belum pernah terpicu
 - [x] **P0-13** Jalankan `npm run setup` end-to-end → push pertama → title screen online di Vercel (dibuktikan smoke E2E ke URL production) · Ref: 51 · ✅ 2026-11-23 · setup e2e 12 ok idempotent; 20 commit & run CI oleh akun buahbatu (global tetap satuteknologi-id); CI hijau 0 warning; smoke production 4/4 + screenshot dinilai
 - [~] **P0-16** **Hemat kuota Vercel: aset berat dilayani Cloudflare Pages** (pertanyaan user 2026-12-10: Fast Data Transfer 36 GB / 100 GB per 30 hari; user minta dipindah sekarang, bukan saat rilis): (1) tekstur/model/audio diunggah CI ke proyek Cloudflare Pages `highland-days-aset` (tanpa biaya transfer keluar), game & HTML tetap di Vercel; alamat aset ditanam saat build (`VITE_ASSET_ORIGIN`), service worker ikut menyimpan aset dari asal itu; (2) aset ber-hash `?v=` di-cache 1 tahun `immutable`; (3) smoke test deploy preview hanya desktop, deploy preview dilewati untuk push ringan/hijau; (4) gagal smoke di production → game & aset di-rollback bersama; ADR-047 · Ref: 51, 04, 01 · mulai 2026-12-10
+- [ ] **P0-17** **Percepat tes tanpa mengurangi cakupan** (permintaan user 2026-12-11: "test kita lumayan lama, ada cara biar lebih cepat tanpa mempengaruhi kualitas?"; ukuran awal: 235 E2E desktop × rata-rata 12 dtk = ±48 menit kerja, ±16 menit dengan 3 worker di i7-2600): (1) satu dunia dipakai bersama per berkas spec (game dibuka sekali, keadaan direset lewat API antar tes; tes tetap sama), target −30–40%; (2) cache browser Playwright + paket sistem di CI (tanpa pasang ulang per bagian, sekaligus bebas gangguan apt); (3) CI dijalankan satu per satu agar tidak saling antre jatah 20 job; (4) merge ke `main` lebih sering agar `e2e:affected` hanya menjalankan spec terdampak; dilarang: mengurangi tes, menurunkan resolusi screenshot, melonggarkan toleransi; buktikan waktu sebelum/sesudah lokal & CI · Ref: 50, 51
 
 **Kriteria selesai P0:** `npm run verify` hijau; push ke `main` otomatis memakai akun proyek ini, lolos CI, dan ter-deploy; smoke E2E ke URL production lolos. User hanya mengisi token di `.env.local`.
 
