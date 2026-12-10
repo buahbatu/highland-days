@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 16 | 🟡 |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 83 | 88 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 83 | 89 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **139** | **310** | |
+| **Total** | | | **139** | **311** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -71,7 +71,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** P1B-16 Cahaya lampu jalan sungguhan (komplain, mulai 2026-12-10) · P0-16 aset ke Cloudflare Pages (menunggu CI)
-**Task berikutnya:** P1B-22 (gerak mulus di HP), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
+**Task berikutnya:** P1B-21b (tepi bayangan berkedip), P1B-22 (gerak mulus di HP), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
 
@@ -225,6 +225,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
   - [x] **P1B-19b** Perbaikan tepat penyebab malam hitam sesuai tabel diagnosa dari HP user + uji ulang di HP user · ✅ 2026-12-10 · tabel diagnosa Note 20 Ultra (Mali-G77): semua bagian 0% hitam, terang ±49 → pengaman langit malam P1B-19a sudah menyelesaikan; tak perlu perubahan lain
 - [x] **P1B-20** **Tulisan UI bisa diseleksi/disorot** (komplain user 2026-12-10, screenshot desktop: "ini tuh game, harusnya gada tulisan yg bisa di select"): seluruh halaman `user-select: none`, tanpa sorot biru & menu tekan-lama di HP, gambar tidak bisa diseret; kolom isian teks tetap bisa diseleksi · ✅ 2026-12-10 · user-select none + tanpa sorot/menu tekan-lama; E2E desktop+HP
 - [x] **P1B-21** **Bagian atas tembok pagar berkedip/bergaris** (komplain user 2026-12-10, screenshot Buahbatu malam): permukaan tutup/genteng tembok pagar bertumpuk (z-fighting) atau bayangan bergaris; cari penyebab & perbaiki tanpa menurunkan tampilan, buktikan dengan screenshot dekat · ✅ 2026-12-10 · tiang 0,30→0,34 m agar tak sebidang dengan tutup bata; unit test bidang bertumpuk + screenshot dekat
+- [ ] **P1B-21b** **Tepi bayangan berbintik & berkedip saat bergerak** (komplain user 2026-12-11, crop bangunan biru Buahbatu malam: "ini masih kedip2 nih"): bayangan lembut three (PCF) hanya 5 sampel diputar noise layar (`interleavedGradientNoise(gl_FragCoord)`), pola menempel di layar sehingga berkilau saat kamera/karakter bergerak; ganti sampel tetap lebih rapat (filter keras GPU 3×3/4×4) yang halus & stabil, biaya dicek per tingkat kualitas; screenshot dekat + beberapa frame bergerak sebelum/sesudah · Ref: 42, 50
 - [ ] **P1B-22** **Gerak patah-patah di HP → mulus seperti game pada umumnya** (komplain user 2026-12-10, Note 20 Ultra: "gerak patah2 itu akibat sinyal atau apa", "mitigasinya gimana biar mulus"; bukan jaringan, gerak dihitung lokal): (1) pengukur FPS/frame time `?fps=1` yang bisa dibuka di production + catatan setiap sentakan & penyebabnya (chunk dibangun, shader disusun, GC); (2) semua shader (termasuk varian malam & lampu) disusun di layar loading; (3) pembangunan chunk dicicil dengan jatah waktu per frame; (4) gerak & kamera langkah waktu tetap + interpolasi; (5) frame dikunci stabil (bukan naik-turun), resolusi dinamis menahan frame rata tanpa menurunkan kualitas; (6) tanpa alokasi per frame di jalur panas; buktikan frame time sebelum/sesudah (p95, sentakan >50 ms) di emulasi HP + angka dari HP user · Ref: 42, 50
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)

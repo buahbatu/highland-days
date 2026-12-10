@@ -399,3 +399,9 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Alasan**: kenapa
 - **Konsekuensi**: dampaknya
 ```
+
+### ADR-048 · Lampu jalan memakai SpotLight sungguhan dalam jumlah tetap di sekitar pemain (2026-12-11; P1B-16)
+- **Status**: Diterima (komplain user 2026-12-10: "cahaya lampu nya masih kurang bagus … kurang kyk cahaya lampu"). Merevisi catatan docs/11 §4 "tanpa PointLight (hemat HP)".
+- **Konteks**: Genangan gradien di tanah tidak menerangi pemain, dinding, maupun prop, sehingga terasa seperti noda. Lampu sungguhan untuk setiap tiang terlalu mahal di HP, dan mengubah jumlah lampu membuat semua shader disusun ulang (tersendat).
+- **Keputusan**: Sejumlah tetap SpotLight tanpa bayangan per tingkat kualitas (Rendah 2 · Seimbang 4 · Tinggi 6) dipindah tiap frame ke kepala lampu terdekat dengan bobot memudar menurut jarak & antrean, sehingga pergantian tidak terlihat. Genangan gradien dipertahankan lebih lemah untuk lampu jauh. Sorot lebar (±63°) sesuai lampu PJU sungguhan (masukan user: "sorotan lampu memang besar").
+- **Alasan**: Cahaya terlihat nyata (aspal, paving, dinding & pemain ikut terang) dengan biaya terukur +0,1–0,2 ms/frame; tanpa penyusunan ulang shader saat bermain.
