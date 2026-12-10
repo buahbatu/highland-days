@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 16 | 🟡 |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 83 | 87 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 83 | 88 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **139** | **309** | |
+| **Total** | | | **139** | **310** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -71,7 +71,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** P1B-16 Cahaya lampu jalan sungguhan (komplain, mulai 2026-12-10) · P0-16 aset ke Cloudflare Pages (menunggu CI)
-**Task berikutnya:** P0-16 (hemat kuota Vercel + aset ke Cloudflare Pages), P1B-16 (cahaya lampu jalan), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
+**Task berikutnya:** P1B-22 (gerak mulus di HP), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
 
@@ -225,6 +225,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
   - [x] **P1B-19b** Perbaikan tepat penyebab malam hitam sesuai tabel diagnosa dari HP user + uji ulang di HP user · ✅ 2026-12-10 · tabel diagnosa Note 20 Ultra (Mali-G77): semua bagian 0% hitam, terang ±49 → pengaman langit malam P1B-19a sudah menyelesaikan; tak perlu perubahan lain
 - [x] **P1B-20** **Tulisan UI bisa diseleksi/disorot** (komplain user 2026-12-10, screenshot desktop: "ini tuh game, harusnya gada tulisan yg bisa di select"): seluruh halaman `user-select: none`, tanpa sorot biru & menu tekan-lama di HP, gambar tidak bisa diseret; kolom isian teks tetap bisa diseleksi · ✅ 2026-12-10 · user-select none + tanpa sorot/menu tekan-lama; E2E desktop+HP
 - [x] **P1B-21** **Bagian atas tembok pagar berkedip/bergaris** (komplain user 2026-12-10, screenshot Buahbatu malam): permukaan tutup/genteng tembok pagar bertumpuk (z-fighting) atau bayangan bergaris; cari penyebab & perbaiki tanpa menurunkan tampilan, buktikan dengan screenshot dekat · ✅ 2026-12-10 · tiang 0,30→0,34 m agar tak sebidang dengan tutup bata; unit test bidang bertumpuk + screenshot dekat
+- [ ] **P1B-22** **Gerak patah-patah di HP → mulus seperti game pada umumnya** (komplain user 2026-12-10, Note 20 Ultra: "gerak patah2 itu akibat sinyal atau apa", "mitigasinya gimana biar mulus"; bukan jaringan, gerak dihitung lokal): (1) pengukur FPS/frame time `?fps=1` yang bisa dibuka di production + catatan setiap sentakan & penyebabnya (chunk dibangun, shader disusun, GC); (2) semua shader (termasuk varian malam & lampu) disusun di layar loading; (3) pembangunan chunk dicicil dengan jatah waktu per frame; (4) gerak & kamera langkah waktu tetap + interpolasi; (5) frame dikunci stabil (bukan naik-turun), resolusi dinamis menahan frame rata tanpa menurunkan kualitas; (6) tanpa alokasi per frame di jalur panas; buktikan frame time sebelum/sesudah (p95, sentakan >50 ms) di emulasi HP + angka dari HP user · Ref: 42, 50
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
 - [x] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · ✅ 2026-12-08 · CI 48084727402 hijau; + P6B backoffice, rencana monetisasi, nama baru (P1C-06)
@@ -514,6 +515,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ## 💡 Backlog Ide
 - **Jalur kamera judul pindah ke pulau Bandung** (P1C-06b): setelah pulau terisi bangunan & kebun teh, ganti `src/content/title-flight.json` ke `bandung` dengan rute kebun teh Lembang → curug → sungai → pantai (tes cincin chunk sudah siap).
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
+- *(dari user, 2026-12-10: "game ini mau kita jadikan seperti game instalan … PC, Android, kalo bisa iOS")* **Versi instalan**, satu kode yang sama: (1) **PWA dipoles** (sudah ada manifest + service worker): tombol "Pasang game" di layar judul, ikon & splash, aset disimpan permanen (persist storage), main offline sampai layar judul; (2) **Android** → Play Store lewat TWA/Capacitor (biaya daftar Google sekali ±US$25); (3) **PC** → installer Windows/Steam lewat Tauri (ringan, ±10 MB) atau Electron; (4) **iOS** → App Store lewat Capacitor (Apple Developer US$99/tahun, build di Mac/cloud, review lebih ketat). Catatan: pembelian diamond di dalam app toko wajib lewat Google Play Billing / Apple IAP (potongan 15–30%), rating usia & moderasi chat wajib untuk fitur 18+/kenalan; rekomendasi: PWA sekarang-sekarang (murah), Android + PC saat rilis v1, iOS setelahnya.
 - *(dari user, 2026-12-10: token Cloudflare berizin penuh, "dimaksimalkan penggunaannya")* **Fitur Cloudflare lain** selain hosting aset (P0-16): (1) **Turnstile** (captcha tanpa teka-teki, gratis) di daftar akun 18+ & kode undangan untuk menahan bot (fase akun); (2) **Web Analytics** tanpa cookie untuk melihat jumlah pemain & perangkat tanpa melacak orang (backoffice); (3) **R2** untuk unggahan pemain (foto profil/screenshot) & cadangan data dunia, tanpa biaya transfer keluar; (4) **WAF/rate limit** di depan API multiplayer kalau dipindah ke domain sendiri.
 - *(temuan 2026-12-10)* **E2E `travel.spec.ts` "pintu kos … Dago" gagal di lokal saat 3 worker paralel** (lolos berurutan & di CI; sudah terjadi sebelum P2-03): perjalanan ke pulau Dago lebih dari 10 dtk saat GPU/CPU dibagi. Opsi: batas waktu per perangkat, tandai `test.describe.configure({ mode: 'serial' })`, atau percepat muat area tujuan.
 - *(dari user, 2026-12-08, ADR-043 poin 10)* **Toko premium / monetisasi**: beli uang game, **diamond** (mata uang premium), & **percepat waktu** milik sendiri (tanaman, bangunan, energi; jam dunia tetap bersama). Perlu desain + riset payment gateway Indonesia, PSE/pajak, refund & anti pay-to-win sebelum dijadikan fase. Dashboard backoffice (P6B-05) sudah disiapkan untuk menambah uang/diamond/item
