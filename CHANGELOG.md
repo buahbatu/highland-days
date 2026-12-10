@@ -8,6 +8,7 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 ## [Unreleased]
 
 ### Ditambah
+- **P2-05** **Generator cuaca**: cuaca harian (Cerah, Berawan, Hujan, Badai, Kabut, Berangin, Salju) dihitung dari seed dunia + hari sesuai tabel peluang per musim (salju hanya musim Dingin, hari festival selalu cerah). Deterministik, jadi semua pemain di dunia yang sama mendapat cuaca sama, dan prakiraan besok sudah tersedia. Dicatat tiap Day Tick di state dunia. Efek visualnya menyusul di P2-06. Unit test sebaran + E2E.
 - **P2-04c** **Ringkasan hari**: setiap pergantian hari (06:00 game) muncul kartu kecil di atas layar berisi tanggal baru dan salam pagi; saat kembali setelah lama, "Selama kamu pergi, N hari berlalu"; musim/tahun baru diumumkan. Hilang sendiri setelah 8 detik atau ditutup dengan ×. Logika murni + unit test + E2E 3 perangkat.
 - **P2-04b** **Energi & tidur di kasur**: bar ⚡ energi kecil di bawah jam. Energi turun pelan seiring waktu dan lebih cepat setelah tengah malam (muncul "Ngantuk"). Tekan E di kasur untuk tidur: karakter berbaring, energi pulih cepat, **waktu tetap berjalan** (tidak dilompati), dan bergerak/E membangunkan kapan saja. Tanpa pingsan atau hukuman; energi 0 hanya membuat jalan lebih pelan. Offline tidak menguras energi. Logika murni + Command `player/sleep` · `player/wake` · `player/settleNeeds` + unit test + E2E.
 
