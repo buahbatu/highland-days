@@ -24,7 +24,7 @@
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
 | P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 78 | 81 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
-| P2 | Waktu, Cuaca & Save Lokal | v0.1 | 5 | 11 | 🟡 |
+| P2 | Waktu, Cuaca & Save Lokal | v0.1 | 6 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
 | P5 | Akun Publik & Server Dunia | v0.3 | 0 | 11 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **132** | **302** | |
+| **Total** | | | **133** | **302** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P2-04c Ringkasan hari (mulai 2026-12-10)
-**Task berikutnya:** P2-05 (cuaca), P2-06 (efek cuaca) · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
+**Sedang dikerjakan:** P2-05 Generator cuaca (mulai 2026-12-10)
+**Task berikutnya:** P2-06 (efek cuaca), P2-07 (skema save) · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
 
 ---
 
@@ -236,8 +236,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P2-03** Siklus siang/malam (cahaya matahari & ambient 3D + lampu) · Ref: 11 · ✅ 2026-12-10 · CI 48390231169 hijau; cahaya ikut jam bersama, jendela, lensa & genangan cahaya lampu jalan menyala bertahap saat malam (tanpa PointLight)
 - [x] **P2-04a** Day Tick pipeline per hari bersama: langkah berurutan (docs/11 §3), kejar hari terlewat maks. 7 (sisanya diringkas), tidak dobel/mundur, `world/dayTick` + `world/dayTicked` · Ref: 11 · ✅ 2026-12-10 · CI 48404842331 hijau; 7 langkah berurutan (isi menyusul per sistem), WorldClock menjalankannya tiap sinkron
 - [x] **P2-04b** Energi dasar pemain + tidur di kasur **tanpa lompat waktu** (ADR-043; pulih cepat, bangun kapan saja), lelah setelah 24:00 (energi turun lebih cepat, status "Ngantuk", tanpa pingsan/hukuman), bar energi kecil di HUD · Ref: 11, 16 · ✅ 2026-12-10 · energi turun/jam (×2,5 setelah 24:00), tidur +60/jam tanpa lompat waktu, bar HUD, E2E + CI 48486868057
-- [~] **P2-04c** Ringkasan hari: notifikasi saat pergantian hari (online) atau sekali saat masuk (sejak terakhir main), dari `world/dayTicked` · Ref: 11, 40
-- [ ] **P2-05** Generator cuaca seeded per musim + test · Ref: 11
+- [x] **P2-04c** Ringkasan hari: notifikasi saat pergantian hari (online) atau sekali saat masuk (sejak terakhir main), dari `world/dayTicked` · Ref: 11, 40 · ✅ 2026-12-10 · kartu atas-tengah 8 dtk (tanggal, N hari berlalu, musim/tahun baru), E2E + CI 48506976951
+- [~] **P2-05** Generator cuaca seeded per musim + test · Ref: 11
 - [ ] **P2-06** Efek visual cuaca: hujan, kabut, salju, angin (partikel + pooling) · Ref: 11
 - [ ] **P2-07** Skema save zod + `schemaVersion` + kerangka migrasi + test · Ref: 32
 - [ ] **P2-08** Save/load IndexedDB + autosave saat tidur + indikator "Tersimpan ✓" · Ref: 32, 40 · sementara sebelum server dunia (P5/P6), nanti jadi cache lokal
