@@ -383,6 +383,13 @@ Setiap keputusan teknis/desain penting dicatat di sini supaya tidak diperdebatka
 - **Alasan**: angka terukur; draw call di semua titik uji sekarang ±54–112, jauh di bawah anggaran 200.
 - **Konsekuensi**: P1B-11b2 dibatalkan (`[-]` di TODO); hook tes `renderBreakdown()` tetap ada untuk pengukuran berikutnya.
 
+### ADR-047 · Aset berat dilayani Cloudflare Pages, game tetap di Vercel (keputusan user, 2026-12-10; P0-16)
+- **Status**: Diterima. Melengkapi baris "Hosting game" di docs/01.
+- **Konteks**: Fast Data Transfer Vercel Hobby mencapai 36 GB / 100 GB per 30 hari saat uji (sebagian besar unduhan aset game ±64 MB oleh smoke test CI & pemain uji). Dengan banyak pemain (ADR-043) batas 100 GB cepat habis. User minta dipindah sekarang, bukan menunggu P16.
+- **Keputusan**: (1) Folder `public/assets` (tekstur, model, audio, peta) diunggah ke project Cloudflare Pages `highland-days-aset` di setiap deploy (`scripts/assets-cdn.ts`, wrangler disematkan versinya dan dijalankan lewat npx, bukan dependency). (2) Build deploy memakai `VITE_ASSET_ORIGIN` → `assetUrl()`, transcoder KTX2 & service worker mengambil aset dari asal itu; tanpa variabel (dev, E2E lokal) aset tetap dari asal game. (3) Production memakai asal tetap `https://highland-days-aset.pages.dev` supaya cache pemain (`?v=hash`) bertahan antar rilis; preview memakai URL deploy Pages-nya sendiri. (4) `_headers`: CORS `*`, cache 1 tahun `immutable`. (5) Rollback production ikut mengembalikan deploy aset sebelumnya. (6) CI memakai token Cloudflare berizin sempit (Pages Write saja); token akun penuh hanya di `.env.local`.
+- **Alasan**: Cloudflare Pages tidak menagih data keluar dan tanpa kartu kredit, alamat `pages.dev` layak production (alamat publik R2 `r2.dev` dibatasi lajunya & R2 butuh domain sendiri), semua file muat (terbesar 11 MB < 25 MB, 193 file < 20 rb). Kecepatan unduh terukur setara Vercel.
+- **Konsekuensi**: Vercel kini hanya melayani HTML/JS/font kecil. Risiko kecil yang diterima: selama ±beberapa menit di antara unggah aset dan aktifnya app production baru, pemain yang sedang mengunduh bisa menerima isi berkas baru untuk URL `?v=` lama (path sama). Berkas yang berubah biasanya kompatibel; kalau perubahan format peta/aset tidak kompatibel, path berkas diberi versi baru. Font, ikon & logo tetap dari Vercel (kecil).
+
 ## Template ADR Baru
 ```
 ### ADR-0XX · Judul singkat

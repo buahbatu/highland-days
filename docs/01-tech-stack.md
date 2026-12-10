@@ -17,6 +17,7 @@
 | Server dunia *(mulai P5-06)* | **Node.js + Colyseus** di **Fly.io** Singapura | Server otoritatif satu bahasa dengan game: logika & Command dipakai ulang (ADR-044) |
 | Voice *(mulai P11)* | **LiveKit** (SFU WebRTC, Cloud → bisa self-host) | Voice banyak pemain + TURN dalam satu layanan (ADR-044) |
 | Hosting game | **Vercel** | Static hosting + serverless functions + cron; Hobby selama uji, **Pro** saat ada monetisasi (Hobby hanya non-komersial) |
+| Hosting aset berat | **Cloudflare Pages** (`highland-days-aset.pages.dev`) | Tekstur, model, audio & peta tanpa biaya data keluar; diunggah CI tiap deploy (ADR-047) |
 | Testing | **Vitest** (unit), **Playwright** (smoke, opsional) | |
 | Kualitas | **ESLint** + **Prettier** | |
 
@@ -71,6 +72,9 @@ Buat `.env.example` (di-commit) dan `.env.local` (JANGAN di-commit).
 |---|---|---|
 | `VITE_SUPABASE_URL` | Client | Tidak |
 | `VITE_SUPABASE_ANON_KEY` | Client (anon/publishable key) | Tidak (dilindungi RLS) |
+| `CLOUDFLARE_API_TOKEN` | CI (token sempit Pages Write) · `.env.local` (token akun) | **YA** |
+| `CLOUDFLARE_ACCOUNT_ID` | CI · `.env.local` | Tidak |
+| `VITE_ASSET_ORIGIN` | build deploy (diisi CI) | Tidak |
 | `SUPABASE_URL` | Vercel function | Tidak |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel function saja | **YA** |
 | `CRON_SECRET` | Vercel Cron | **YA** |
