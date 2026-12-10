@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 16 | 🟡 |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 83 | 89 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 83 | 90 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -35,12 +35,12 @@
 | P9 | Kebutuhan, Mood & Hubungan | v0.6 | 0 | 12 | ⬜ |
 | P10 | Aktivitas | v0.7 | 0 | 12 | ⬜ |
 | P11 | Voice | v0.8 | 0 | 7 | ⬜ |
-| P12 | Kendaraan & Peta Bandung | v0.9 | 0 | 10 | ⬜ |
+| P12 | Kendaraan & Peta Bandung | v0.9 | 0 | 11 | ⬜ |
 | P13 | Properti, Kredit & Pernikahan | v0.10 | 0 | 15 | ⬜ |
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
-| P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
+| P15 | Festival, Event & Endgame | v0.12 | 0 | 15 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **139** | **311** | |
+| **Total** | | | **139** | **316** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -71,7 +71,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** P1B-16 Cahaya lampu jalan sungguhan (komplain, mulai 2026-12-10) · P0-16 aset ke Cloudflare Pages (menunggu CI)
-**Task berikutnya:** P1B-21b (tepi bayangan berkedip), P1B-22 (gerak mulus di HP), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
+**Task berikutnya:** P1B-21b (tepi bayangan berkedip), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
 
@@ -225,8 +225,9 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
   - [x] **P1B-19b** Perbaikan tepat penyebab malam hitam sesuai tabel diagnosa dari HP user + uji ulang di HP user · ✅ 2026-12-10 · tabel diagnosa Note 20 Ultra (Mali-G77): semua bagian 0% hitam, terang ±49 → pengaman langit malam P1B-19a sudah menyelesaikan; tak perlu perubahan lain
 - [x] **P1B-20** **Tulisan UI bisa diseleksi/disorot** (komplain user 2026-12-10, screenshot desktop: "ini tuh game, harusnya gada tulisan yg bisa di select"): seluruh halaman `user-select: none`, tanpa sorot biru & menu tekan-lama di HP, gambar tidak bisa diseret; kolom isian teks tetap bisa diseleksi · ✅ 2026-12-10 · user-select none + tanpa sorot/menu tekan-lama; E2E desktop+HP
 - [x] **P1B-21** **Bagian atas tembok pagar berkedip/bergaris** (komplain user 2026-12-10, screenshot Buahbatu malam): permukaan tutup/genteng tembok pagar bertumpuk (z-fighting) atau bayangan bergaris; cari penyebab & perbaiki tanpa menurunkan tampilan, buktikan dengan screenshot dekat · ✅ 2026-12-10 · tiang 0,30→0,34 m agar tak sebidang dengan tutup bata; unit test bidang bertumpuk + screenshot dekat
-- [ ] **P1B-21b** **Tepi bayangan berbintik & berkedip saat bergerak** (komplain user 2026-12-11, crop bangunan biru Buahbatu malam: "ini masih kedip2 nih"): bayangan lembut three (PCF) hanya 5 sampel diputar noise layar (`interleavedGradientNoise(gl_FragCoord)`), pola menempel di layar sehingga berkilau saat kamera/karakter bergerak; ganti sampel tetap lebih rapat (filter keras GPU 3×3/4×4) yang halus & stabil, biaya dicek per tingkat kualitas; screenshot dekat + beberapa frame bergerak sebelum/sesudah · Ref: 42, 50
+- [~] **P1B-21b** **Tepi bayangan berbintik & berkedip saat bergerak** (komplain user 2026-12-11, crop bangunan biru Buahbatu malam: "ini masih kedip2 nih"): bayangan lembut three (PCF) hanya 5 sampel diputar noise layar (`interleavedGradientNoise(gl_FragCoord)`), pola menempel di layar sehingga berkilau saat kamera/karakter bergerak; ganti sampel tetap lebih rapat (filter keras GPU 3×3/4×4) yang halus & stabil, biaya dicek per tingkat kualitas; screenshot dekat + beberapa frame bergerak sebelum/sesudah · Ref: 42, 50 · mulai 2026-12-11
 - [ ] **P1B-22** **Gerak patah-patah di HP → mulus seperti game pada umumnya** (komplain user 2026-12-10, Note 20 Ultra: "gerak patah2 itu akibat sinyal atau apa", "mitigasinya gimana biar mulus"; bukan jaringan, gerak dihitung lokal): (1) pengukur FPS/frame time `?fps=1` yang bisa dibuka di production + catatan setiap sentakan & penyebabnya (chunk dibangun, shader disusun, GC); (2) semua shader (termasuk varian malam & lampu) disusun di layar loading; (3) pembangunan chunk dicicil dengan jatah waktu per frame; (4) gerak & kamera langkah waktu tetap + interpolasi; (5) frame dikunci stabil (bukan naik-turun), resolusi dinamis menahan frame rata tanpa menurunkan kualitas; (6) tanpa alokasi per frame di jalur panas; buktikan frame time sebelum/sesudah (p95, sentakan >50 ms) di emulasi HP + angka dari HP user · Ref: 42, 50
+- [ ] **P1B-23** **Ombak pantai realistis** (permintaan user 2026-12-11: "air pantai bisa dibikin lebih realistis? ada ombaknya, dorongan air sampe ke pasir, dorongannya random kayak ombak asli"): (1) gelombang laut bergulung (Gerstner) yang makin tinggi mendekati pantai lalu pecah berbuih; (2) **sapuan ombak** (swash) berupa lapisan air tipis yang menjalar naik di lereng pasir lalu surut, jangkauan & waktu acak per ombak dan per titik pantai (kadang satu ombak besar), deterministik dari jam dunia sehingga semua pemain melihat ombak yang sama; (3) pasir basah gelap mengilap di bekas sapuan yang mengering pelan + sisa buih di batas sapuan; (4) suara ombak mengikuti sapuan bila sistem audio mendukung; ringan di HP (dihitung di shader, tanpa draw call berat); buktikan screenshot berurutan + frame time · Ref: 10, 42, 50
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
 - [x] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · ✅ 2026-12-08 · CI 48084727402 hijau; + P6B backoffice, rencana monetisasi, nama baru (P1C-06)
@@ -429,6 +430,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ---
 
 ## P12 · Kendaraan & Peta Bandung
+- [ ] **P12-00** **Perluasan pulau Bandung** (permintaan user 2026-12-11: "map nya diperluas lagi, tambahin daerahnya biar lebih luas"): pulau 320 × 320 m diperbesar bertahap (target ±1 × 1 km, dibuktikan memori & frame time HP tetap aman lewat chunk streaming) dengan tata kota masuk akal seperti peta sungguhan (jalan utama menghubungkan kawasan, bukan petak terpisah); kawasan baru di luar daftar P12-01/02: **Ujungberung** (sawah & pencak silat), **Pangalengan** (kebun teh & danau), **Jatinangor** (kampus & kos mahasiswa), **Pasteur/Sukajadi** (pertokoan), **tepi sungai selatan** (kawasan rendah, lokasi banjir P15-13) + garis **Sesar Lembang** fiksi untuk gempa P15-14; urutan & isi tiap kawasan dibahas dengan user sebelum dibangun · Ref: 10, 42, 30
 - [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42 · peta padat isi, rumput kosong secukupnya (masukan user 2026-12-08); **tata jalan kota tersusun rapi** (lihat masukan 2026-12-10 di P12-03)
 - [ ] **P12-02** Art & map final: Gedung Sate, Alun-alun, Pasar Baru + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42
 - [ ] **P12-03** Art & map final: **Buahbatu ⭐** (kawasan hunian dengan kavling rumah pemain, deretan jajanan Jl. Buahbatu) + nama tempat asli dari OSM (ADR-023) · Ref: 10, 14 · masukan user 2026-12-10: "susunan kotanya masih kurang bagus, masih kosong bgt … jalanan berantakan gak tersusun, kayak pedesaan" → **tata ulang jaringan jalan** (hierarki jelas: jalan utama → jalan lingkungan → gang, blok/kavling teratur, persimpangan rapi) & **isi padat** (rumah berderet, toko, warung, pohon peneduh, tiang, tanda); mulai dengan render beberapa usulan tata kota untuk dipilih user
@@ -493,6 +495,9 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P15-10** Meter Kesempurnaan Hidup + konten tahun 3+ (legendaris, event langka) · Ref: 21
 - [ ] **P15-11** Legacy anak (kelulusan, jalan hidup) · Ref: 17
 - [ ] **P15-12** NPC lengkap (20–25) + heart events · Ref: 18
+- [ ] **P15-13** **Bencana (1/3): sistem & banjir** (permintaan user 2026-12-11, keputusan: kerugian sedang & bisa dipulihkan, jarang + peringatan dini; ADR-049): kejadian dunia bersama data-driven (`src/content/disasters.json`), deterministik dari seed dunia + cuaca (banjir hanya musim hujan setelah hujan lebat berhari-hari, di kawasan rendah/tepi sungai), **prakiraan & sirene 1–2 hari game sebelumnya** di HP/radio; efek: air naik bertahap, tanaman rusak, perabot lantai basah, toko tutup sementara; **tanpa korban jiwa/cedera, tanpa kehilangan permanen**; mitigasi: tanggul karung pasir, sumur resapan, saluran dibersihkan, rumah panggung, pindahkan barang ke atas · Ref: 11, 13, 14
+- [ ] **P15-14** **Bencana (2/3): gempa** · sangat jarang tanpa peringatan pasti (ada edukasi & latihan evakuasi), guncangan kamera + suara, kerusakan bangunan ringan–sedang sesuai **perkuatan bangunan** (rangka tahan gempa, perabot diikat), tas siaga mengurangi kerugian barang · Ref: 14
+- [ ] **P15-15** **Bencana (3/3): pemulihan & gotong royong** · **tujuan utama: hubungan hangat antar pemain** (user: "intinya bikin orang-orang di dalam game jadi hangat hubungannya"): mitigasi terbaik dikerjakan bersama (tanggul satu RT, kerja bakti saluran), menolong tetangga memberi kedekatan & reputasi, cara kecil untuk peduli (menengok, kirim makanan, pinjamkan barang, tampung sementara), NPC ikut gotong royong; acara pemulihan bersama pemain lain (bersih-bersih, dapur umum, bantuan), **asuransi rumah & panen** (ekonomi P4/P13), biaya & waktu perbaikan, relawan dapat reputasi; laporan kerugian & "apa yang bisa dicegah" setelah bencana · Ref: 13, 21
 
 **Kriteria selesai P15:** selalu ada tujuan baru setiap musim dan tahun. 🎉 **Rilis v0.12**
 
