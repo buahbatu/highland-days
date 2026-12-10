@@ -22,25 +22,25 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 16 | 17 | 🟡 |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 84 | 90 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 84 | 92 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
-| P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
-| P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 8 | ⬜ |
+| P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 13 | ⬜ |
+| P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 10 | ⬜ |
 | P5 | Akun Publik & Server Dunia | v0.3 | 0 | 11 | ⬜ |
-| P6 | Dunia Online Bersama (MMO ringan) | v0.3 | 0 | 11 | ⬜ |
+| P6 | Dunia Online Bersama (MMO ringan) | v0.3 | 0 | 13 | ⬜ |
 | P6B | Keamanan, Komunitas & Backoffice | v0.3 | 0 | 9 | ⬜ |
 | P7 | Karakter & Outfit | v0.4 | 0 | 9 | ⬜ |
-| P8 | HP, NPC, Dialog & Quest | v0.5 | 0 | 13 | ⬜ |
-| P9 | Kebutuhan, Mood & Hubungan | v0.6 | 0 | 12 | ⬜ |
-| P10 | Aktivitas | v0.7 | 0 | 12 | ⬜ |
+| P8 | HP, NPC, Dialog & Quest | v0.5 | 0 | 14 | ⬜ |
+| P9 | Kebutuhan, Mood & Hubungan | v0.6 | 0 | 13 | ⬜ |
+| P10 | Aktivitas | v0.7 | 0 | 14 | ⬜ |
 | P11 | Voice | v0.8 | 0 | 7 | ⬜ |
-| P12 | Kendaraan & Peta Bandung | v0.9 | 0 | 11 | ⬜ |
-| P13 | Properti, Kredit & Pernikahan | v0.10 | 0 | 15 | ⬜ |
+| P12 | Kendaraan & Peta Bandung | v0.9 | 0 | 16 | ⬜ |
+| P13 | Properti, Kredit & Pernikahan | v0.10 | 0 | 16 | ⬜ |
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
-| P15 | Festival, Event & Endgame | v0.12 | 0 | 15 | ⬜ |
+| P15 | Festival, Event & Endgame | v0.12 | 0 | 19 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **141** | **317** | |
+| **Total** | | | **141** | **338** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -71,7 +71,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
 **Sedang dikerjakan:** P1B-21b Tepi bayangan berkedip (komplain, mulai 2026-12-11)
-**Task berikutnya:** P0-17 (percepat tes), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
+**Task berikutnya:** P1B-24 (jembatan ikut garis jalan), P0-17 (percepat tes), P1B-25 (variasi rumah), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
 
@@ -226,8 +226,10 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
   - [x] **P1B-19b** Perbaikan tepat penyebab malam hitam sesuai tabel diagnosa dari HP user + uji ulang di HP user · ✅ 2026-12-10 · tabel diagnosa Note 20 Ultra (Mali-G77): semua bagian 0% hitam, terang ±49 → pengaman langit malam P1B-19a sudah menyelesaikan; tak perlu perubahan lain
 - [x] **P1B-20** **Tulisan UI bisa diseleksi/disorot** (komplain user 2026-12-10, screenshot desktop: "ini tuh game, harusnya gada tulisan yg bisa di select"): seluruh halaman `user-select: none`, tanpa sorot biru & menu tekan-lama di HP, gambar tidak bisa diseret; kolom isian teks tetap bisa diseleksi · ✅ 2026-12-10 · user-select none + tanpa sorot/menu tekan-lama; E2E desktop+HP
 - [x] **P1B-21** **Bagian atas tembok pagar berkedip/bergaris** (komplain user 2026-12-10, screenshot Buahbatu malam): permukaan tutup/genteng tembok pagar bertumpuk (z-fighting) atau bayangan bergaris; cari penyebab & perbaiki tanpa menurunkan tampilan, buktikan dengan screenshot dekat · ✅ 2026-12-10 · tiang 0,30→0,34 m agar tak sebidang dengan tutup bata; unit test bidang bertumpuk + screenshot dekat
-- [~] **P1B-21b** **Tepi bayangan berbintik & berkedip saat bergerak** (komplain user 2026-12-11, crop bangunan biru Buahbatu malam: "ini masih kedip2 nih"): bayangan lembut three (PCF) hanya 5 sampel diputar noise layar (`interleavedGradientNoise(gl_FragCoord)`), pola menempel di layar sehingga berkilau saat kamera/karakter bergerak; ganti sampel tetap lebih rapat (filter keras GPU 3×3/4×4) yang halus & stabil, biaya dicek per tingkat kualitas; screenshot dekat + beberapa frame bergerak sebelum/sesudah · Ref: 42, 50 · mulai 2026-12-11
+- [~] **P1B-21b** **Tepi bayangan berbintik & berkedip saat bergerak** (komplain user 2026-12-11, crop bangunan biru Buahbatu malam: "ini masih kedip2 nih"): bayangan lembut three (PCF) hanya 5 sampel diputar noise layar (`interleavedGradientNoise(gl_FragCoord)`), pola menempel di layar sehingga berkilau saat kamera/karakter bergerak; ganti sampel tetap lebih rapat (filter keras GPU 3×3/4×4) yang halus & stabil, biaya dicek per tingkat kualitas; screenshot dekat + beberapa frame bergerak sebelum/sesudah; **diperluas** (komplain lanjutan 2026-12-11, crop lis atap gedung biru: "ini masih kedip2 lho", "kerjain yang serius"): z-fighting di semua prop kotak (atap datar pelat ↔ parapet & sudut parapet, kusen jendela, kanopi pintu, AC, lisplang atap perisai, tangga, papan pengumuman, warung, ruangan, sekat) diperbaiki + uji permanen `faces.test.ts` (semua prop & 36 varian gedung wajib nol permukaan sebidang) · Ref: 42, 50 · mulai 2026-12-11
 - [ ] **P1B-22** **Gerak patah-patah di HP → mulus seperti game pada umumnya** (komplain user 2026-12-10, Note 20 Ultra: "gerak patah2 itu akibat sinyal atau apa", "mitigasinya gimana biar mulus"; bukan jaringan, gerak dihitung lokal): (1) pengukur FPS/frame time `?fps=1` yang bisa dibuka di production + catatan setiap sentakan & penyebabnya (chunk dibangun, shader disusun, GC); (2) semua shader (termasuk varian malam & lampu) disusun di layar loading; (3) pembangunan chunk dicicil dengan jatah waktu per frame; (4) gerak & kamera langkah waktu tetap + interpolasi; (5) frame dikunci stabil (bukan naik-turun), resolusi dinamis menahan frame rata tanpa menurunkan kualitas; (6) tanpa alokasi per frame di jalur panas; buktikan frame time sebelum/sesudah (p95, sentakan >50 ms) di emulasi HP + angka dari HP user · Ref: 42, 50
+- [ ] **P1B-24** **Jembatan presisi mengikuti garis jalan** (komplain user 2026-12-11, screenshot jembatan kayu miring terhadap jalan setapak: "kenapa masih banyak jembatan yang tidak presisi sesuai garis jalan"): jembatan otomatis (`autoBridges` di `bake.ts`) selalu lurus sumbu x/y padahal jalan menyeberang miring → jembatan berorientasi bebas (sudut = arah ruas jalan, pusat & panjang dari titik masuk/keluar air + pijakan), model, tinggi pijakan (`bridgeAt`/`deckAt`), pegangan & tabrakan ikut berputar; ujung jembatan menyatu dengan jalan di kedua tepi; uji unit (semua jembatan di semua peta: sumbu jembatan sejajar ruas jalan ≤ 2°, ujung di atas jalan) + E2E berjalan menyeberang jembatan miring + snapshot · Ref: 10, 42
+- [ ] **P1B-25** **Variasi model rumah & gedung, bukan cuma beda warna** (pertanyaan user 2026-12-11: "model2 rumah juga nanti bakal lebih banyak dan bervariasi kan ya? gak monoton cuma beda warna"): kini semua gedung = satu kotak + 4 jenis atap; tambah kit modular: denah L/U & dua massa, teras/balkon/carport, pagar depan, kanopi & jendela beragam, rumah panggung Sunda, ruko berderet, kos, minimarket, warung tenda; varian dipilih acak terkendali per kavling (benih) supaya deret rumah tidak kembar; render pembanding dinilai user dulu; tanpa z-fighting (`faces.test.ts`) & frame time HP dibuktikan · Ref: 10, 42, 14
 - [ ] **P1B-23** **Ombak pantai realistis** (permintaan user 2026-12-11: "air pantai bisa dibikin lebih realistis? ada ombaknya, dorongan air sampe ke pasir, dorongannya random kayak ombak asli"): (1) gelombang laut bergulung (Gerstner) yang makin tinggi mendekati pantai lalu pecah berbuih; (2) **sapuan ombak** (swash) berupa lapisan air tipis yang menjalar naik di lereng pasir lalu surut, jangkauan & waktu acak per ombak dan per titik pantai (kadang satu ombak besar), deterministik dari jam dunia sehingga semua pemain melihat ombak yang sama; (3) pasir basah gelap mengilap di bekas sapuan yang mengering pelan + sisa buih di batas sapuan; (4) suara ombak mengikuti sapuan bila sistem audio mendukung; ringan di HP (dihitung di shader, tanpa draw call berat); buktikan screenshot berurutan + frame time · Ref: 10, 42, 50
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
@@ -273,6 +275,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P3-10** Ternak: kandang ayam & sapi, makan, elus, hati, produk + test; **ayam bertelur** tiap hari: telur bisa **dimasak** atau **dierami** (dimasukkan ke inkubator/dierami induk → menetas jadi anak ayam beberapa hari kemudian), permintaan user · Ref: 12
 - [ ] **P3-11** Peliharaan (kucing/anjing; pemain memilih jenis & memberi nama sendiri) + mesin olahan dasar (selai, yogurt) · Ref: 12
 - [ ] **P3-11b** **Rumah penuh kucing** (keputusan user 2026-11-25): bisa punya **banyak kucing**; **beli** di pet shop → langsung diberi nama; **bawa pulang kucing kampung** (diberi makan/didekati beberapa hari) → nama baru bisa diberikan setelah **meter Nyaman** penuh (betah di rumah); kucing bisa diberi ikan (P10-01), dielus, tidur di rumah · Ref: 12
+- [ ] **P3-12** **Pohon buah musiman** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): mangga, rambutan, durian, jambu berbuah sesuai musim di kebun & pekarangan; buah bisa dipetik, dimakan, dijual, atau **dibagikan ke tetangga** (tetangga membalas dengan masakan/hadiah, poin kedekatan) · Ref: 12, 16
 
 **Kriteria selesai P3:** loop tanam → siram → panen → kirim → dapat uang berjalan selama 1 musim penuh.
 
@@ -287,6 +290,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P4-06** Sistem karier generik (level, shift, performa, promosi, time-skip) + test · Ref: 13
 - [ ] **P4-07** Karier Kuliner level 1–3 + minigame Racik Kopi · Ref: 13, 20
 - [ ] **P4-08** Script `simulate-economy.ts` + balancing awal · Ref: 13, 50
+- [ ] **P4-09** **Pedagang keliling & pasar pagi** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): tukang roti dengan lagunya, bakso tok-tok, sayur keliling lewat depan rumah pada jam tertentu (rute & suara khas, bisa dihentikan untuk beli); **pasar tradisional** buka subuh–jam 9 dengan lapak sayur, ikan, jajanan pasar; alasan pemain keluar rumah & bertemu tetangga · Ref: 13, 18, 41
+- [ ] **P4-10** **Lapak/warung milik pemain** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): pemain menyewa lapak atau membuka warung di rumah, menata etalase (masakan, hasil panen, kerajinan, harga sendiri); **tetap bisa dibeli saat pemilik offline** (transaksi tercatat & aman di server), papan ulasan ramah, anti-curang harga · Ref: 13, 30, 32
 
 **Kriteria selesai P4:** bisa hidup dari bertani **atau** kerja di kafe; kurva uang mendekati target. 🎉 **Rilis v0.2**
 
@@ -321,6 +326,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P6-09** Reconnect, antrean Command, overlay koneksi putus · Ref: 30
 - [ ] **P6-10** E2E multi-pemain otomatis (beberapa browser context) + masuk CI · Ref: 30, 50
 - [ ] **P6-11** Uji beban server dunia (ratusan klien bot) + target kapasitas per server · Ref: 30, 50
+- [ ] **P6-12** **Titip ke tetangga saat offline** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): sebelum keluar, pemain menitipkan siram tanaman, memberi makan kucing/ternak, atau menjaga warung ke tetangga/teman yang menerima; tugas titipan muncul di HP penerima, selesai = ucapan terima kasih otomatis + poin kedekatan; batas wajar & bisa ditolak · Ref: 30, 16
+- [ ] **P6-13** **Papan "butuh bantuan" warga** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): pemain memasang permintaan tolong (angkat barang pindahan, antar makanan, cari kucing hilang, bantu panen) di papan desa/HP; pemain lain mengambil & menyelesaikan; imbalan reputasi, gelar **Warga Teladan**; moderasi & laporan (P6B) · Ref: 30, 19
 
 **Kriteria selesai P6:** banyak pemain bisa bertemu, ngobrol & bertani di satu dunia yang sama dari perangkat berbeda. 🎉 **Rilis v0.3: DUNIA ONLINE**
 
@@ -375,6 +382,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P8-12** Bab 1 "Pendatang Baru" · Ref: 19
 - [ ] **P8-13** Bab 2 "Kenalan" (fiksi, ADR-043): quest sosial yang mengajak pemain baru menyapa & melakukan kegiatan bareng pemain lain (mancing, panen, ngopi) · Ref: 19
 - [ ] **P8-14** Bab 3 "Ngopi di Braga" · Ref: 19
+- [ ] **P8-15** **Buku harian otomatis** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): app HP merangkum hari pemain (siapa yang ditemui, hadiah, foto hari itu, momen spesial, festival), bisa ditambah catatan sendiri; lama-lama jadi kenangan bersama yang bisa dibuka ulang · Ref: 40, 16
 
 **Kriteria selesai P8:** kota terasa hidup, ada cerita yang bisa diikuti sampai Bab 3. 🎉 **Rilis v0.5**
 
@@ -393,6 +401,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P9-10** Quest romantis (≥ 10) · Ref: 19
 - [ ] **P9-11** Bab 4 & 5 (PDKT → jadian, antar pemain) + event "Main ke Rumah" (rumah pemain) + album kenangan bersama dari foto in-game · Ref: 19, 16
 - [ ] **P9-12** Album Kenangan (foto, teks, audio) di app Album · Ref: 43, 31
+- [ ] **P9-13** **Masuk angin & dirawat teman** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): kehujanan tanpa payung/terlalu lelah → masuk angin ringan (stamina pulih lebih lambat, bersin), sembuh dengan istirahat, jamu, atau **dirawat teman/pasangan** (kerokan, teh jahe, bubur) yang menambah kedekatan; tanpa hukuman berat · Ref: 16, 11
 
 **Kriteria selesai P9:** dua pemain bisa kenalan, PDKT & jadian di dunia bersama dengan momen yang berkesan (semua dengan persetujuan kedua pihak). 🎉 **Rilis v0.6**
 
@@ -411,6 +420,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P10-09b** **Pemandian air hangat** (permintaan user 2026-11-26), terinspirasi pemandian air panas sekitar Tangkuban/Ciater: kolam berbatu beruap di lereng gunung, berendam memulihkan stamina & mengurangi capek, hangat sampai malam; berendam berdua menaikkan kedekatan (+ event malam berbintang); buka sepanjang tahun, paling ramai musim hujan · Ref: 10, 20
 - [ ] **P10-10** Minigame Catur/Congklak & Tebak Gambar (versus pasangan) + **pojok game Revy Komputer** (arcade/balapan 2–4 pemain, tempat kencan & nongkrong; masukan user 2026-12-08) · Ref: 20
 - [ ] **P10-11** Serangga & forage (masukan user 2026-12-07: **bunga 3D di padang bisa dipetik** → masuk tas, hilang dari tanah, tumbuh lagi beberapa hari kemudian; terlihat sama oleh semua pemain) · Ref: 20
+- [ ] **P10-12** **Olahraga sore di lapangan desa** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): voli, sepak bola, bulu tangkis gang; 2–10 pemain dan/atau NPC, tim acak atau pilih teman, skor sederhana, penonton bisa bersorak; jadwal sore hari di lapangan desa (P12-00a) · Ref: 20, 30
+- [ ] **P10-13** **Ngaliwet bareng** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): minigame masak co-op nasi liwet (cuci beras, bumbu, kayu bakar, aduk) di saung sawah/kebun; hasilnya dimakan bersama beralas daun pisang memberi buff & poin kedekatan untuk semua yang ikut · Ref: 20, 16
 
 **Kriteria selesai P10:** banyak hal untuk dilakukan selain bertani. 🎉 **Rilis v0.7**
 
@@ -432,6 +443,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 
 ## P12 · Kendaraan & Peta Bandung
 - [ ] **P12-00** **Perluasan pulau Bandung** (permintaan user 2026-12-11: "map nya diperluas lagi, tambahin daerahnya biar lebih luas"): pulau 320 × 320 m diperbesar bertahap (target ±1 × 1 km, dibuktikan memori & frame time HP tetap aman lewat chunk streaming) dengan tata kota masuk akal seperti peta sungguhan (jalan utama menghubungkan kawasan, bukan petak terpisah); kawasan baru di luar daftar P12-01/02: **Ujungberung** (sawah & pencak silat), **Pangalengan** (kebun teh & danau), **Jatinangor** (kampus & kos mahasiswa), **Pasteur/Sukajadi** (pertokoan), **tepi sungai selatan** (kawasan rendah, lokasi banjir P15-13) + garis **Sesar Lembang** fiksi untuk gempa P15-14; urutan & isi tiap kawasan dibahas dengan user sebelum dibangun · Ref: 10, 42, 30
+- [ ] **P12-00a** **Pesawahan, desa-desa & sungai besar musiman** (permintaan user 2026-12-11: "daerah pesawahan, jembatan yang menghubungi 2 desa yang dipisahkan oleh sungai yg besar, debit airnya mengikuti musim, kalo lagi kering kita bisa turun, isinya batu2 besar"): (1) **pesawahan** terasering di lereng + petak datar berpematang, saluran irigasi, air sawah memantulkan langit, padi berganti warna menurut musim (tanam hijau → menguning → panen → bera), saung & orang-orangan sawah; (2) **beberapa desa fiktif** (3–4 atau lebih, jumlah menyesuaikan luas lahan; user 2026-12-11: "jangan 2 desa, itu hanya perumpamaan, bebas bisa 3 atau 4 atau lebih") tersebar di kedua sisi sungai & lereng, masing-masing berkarakter (rumah, masjid/mushola, warung, lapangan) dan saling terhubung jalan desa; (3) **sungai besar** (lebar ±25–40 m) dengan dasar berbatu realistis: batu andesit besar membulat, kerikil, gosong pasir, alur utama berkelok; (4) **debit mengikuti musim** (nilai harian halus dari logika murni + unit test, tanpa lompatan): musim hujan penuh, keruh kecokelatan, deras & suara gemuruh; kemarau surut tinggal alur kecil di tengah, batu besar & gosong pasir muncul, tepi basah gelap; (5) **bisa turun ke dasar sungai saat surut** lewat jalan setapak/tangga batu, melompati batu, tabrakan & pijakan ikut tinggi air; saat deras pemain tidak bisa masuk dan didorong pelan ke tepi (tanpa hukuman, ADR-049); (6) **jembatan penghubung antar desa** (gantung/beton, lebih dari satu sesuai kebutuhan jalan) presisi dengan jalan (P1B-24); siapkan kait banjir P15-13; uji: logika debit per hari, E2E turun ke dasar sungai saat kemarau & tertahan saat hujan, snapshot hujan vs kemarau, frame time HP · Ref: 10, 11, 42
+- [ ] **P12-00b** **Gunung dengan jalur pendakian ke puncak** (permintaan user 2026-12-11: "gunung yang bisa di daki ke puncaknya, ada jalur pendakiannya"): gunung fiktif di tepi pulau dengan **jalur pendakian** berkelok (tanah, akar, tangga batu, pegangan tali di bagian curam), **pos 1–3** (papan pos, saung, warung kecil di pos 1), penanda jalur, vegetasi berubah menurut ketinggian (kebun → hutan pinus → semak & edelweis fiktif → puncak berbatu), **kabut & suhu makin dingin**, stamina terpakai saat menanjak; **puncak** dengan pemandangan seluruh pulau, tugu puncak, momen matahari terbit; tempat berkemah (kait P10); medan hanya bisa didaki lewat jalur (tebing di luar jalur tidak bisa dipanjat, P1B-04d1); mendaki bersama pemain lain jadi aktivitas hangat (foto puncak bersama, ADR-049); uji: E2E jalan dari kaki gunung sampai puncak lewat jalur tanpa tersangkut, tidak bisa memotong lewat tebing, snapshot pos & puncak, frame time & memori HP · Ref: 10, 42, 20
 - [ ] **P12-01** Art & map final: Dago, Braga, Cihampelas + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42 · peta padat isi, rumput kosong secukupnya (masukan user 2026-12-08); **tata jalan kota tersusun rapi** (lihat masukan 2026-12-10 di P12-03)
 - [ ] **P12-02** Art & map final: Gedung Sate, Alun-alun, Pasar Baru + nama tempat asli dari OSM (ADR-023) · Ref: 10, 42
 - [ ] **P12-03** Art & map final: **Buahbatu ⭐** (kawasan hunian dengan kavling rumah pemain, deretan jajanan Jl. Buahbatu) + nama tempat asli dari OSM (ADR-023) · Ref: 10, 14 · masukan user 2026-12-10: "susunan kotanya masih kurang bagus, masih kosong bgt … jalanan berantakan gak tersusun, kayak pedesaan" → **tata ulang jaringan jalan** (hierarki jelas: jalan utama → jalan lingkungan → gang, blok/kavling teratur, persimpangan rapi) & **isi padat** (rumah berderet, toko, warung, pohon peneduh, tiang, tanda); mulai dengan render beberapa usulan tata kota untuk dipilih user
@@ -442,6 +455,9 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P12-08** App Ojek + App Peta lengkap · Ref: 14, 40
 - [ ] **P12-09** Kustom kendaraan (warna, stiker, helm) · Ref: 14
 - [ ] **P12-10** Karier tambahan: Kreatif & Pariwisata + **karier IT di Revy Komputer** (bos Mami Revy: teknisi paruh waktu dengan minigame rakit PC/servis HP → teknisi → programmer → buka jasa sendiri; kursus komputer menaikkan skill; servis HP pemain yang rusak, mis. kecebur saat mancing; masukan user 2026-12-08) · Ref: 13, 18
+- [ ] **P12-11** **Rel kereta & stasiun** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): rel melintas pulau, kereta lewat berkala dengan suara & palang perlintasan berbunyi (pemain tertahan aman di palang), stasiun dengan peron & loket; naik kereta = perjalanan cepat antar wilayah, momen pemandangan dari jendela · Ref: 10, 14
+- [ ] **P12-12** **Kampus ternama Bandung, kursus malam & perpustakaan** (saran AI dipilih user 2026-12-11: "semuanya sikat"; user: "kampusnya masukin, kampus2 ternama di bdg aja ya, kayak unpad, unikom; posisi jarak atau letak atau di daerahnya mengikuti aslinya"; pilar hubungan hangat ADR-049): kampus memakai **nama asli** & **letak relatif mengikuti peta Bandung sungguhan** (nama tempat asli dari OSM, ADR-023), mis. ITB di Ganesha–Dago, Unpad Dipatiukur, Unikom Dipatiukur, UPI di Setiabudi, Unpar di Ciumbuleuit, Itenas, Maranatha, Polban, Telkom University di Bojongsoang (selatan, dekat Buahbatu), UIN Cibiru; jarak antar kampus & kawasan diskalakan konsisten dengan pulau; **logo asli** di gerbang & papan nama (keputusan user, ADR-050: daftar merek di `brands.json`, atribusi tidak berafiliasi di CREDITS), isi & tokoh di dalamnya fiktif (ADR-043); fungsi: kursus/kuliah malam (jahit, komputer, masak, bahasa, pertanian) menaikkan skill & membuka karier, perpustakaan untuk membaca buku (skill, resep, ensiklopedia), belajar bareng · Ref: 10, 13, 21
+- [ ] **P12-13** **Pool travel Bandung: Daytrans, Jackal Holiday, Lintas Shuttle** (permintaan user 2026-12-11: "jgn lupa ada pool travel daytrans, jackalholiday, lintas shuttle, masukin logo mereka"; ADR-050): pool dengan **nama & logo asli** di letak mengikuti aslinya (diskalakan ke pulau), kantor loket, ruang tunggu, armada minibus berlivery warna khas tiap travel parkir & berangkat terjadwal; naik travel = perjalanan antar wilayah/keluar pulau (kait mudik & Lebaran), tiket lewat HP; logo dari `brands.json` (bisa dicabut satu langkah), atribusi tidak berafiliasi di CREDITS · Ref: 10, 14, 04 (ADR-050)
 
 **Kriteria selesai P12:** keliling Bandung (sampai Buahbatu) pakai motor sambil bonceng pasangan. 🎉 **Rilis v0.9**
 
@@ -463,6 +479,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P13-11** Dompet & aset bersama, pindah serumah · Ref: 13, 14
 - [ ] **P13-12** Mobil + kredit mobil · Ref: 14
 - [ ] **P13-13** Rumah Impian (bangun di tanah sendiri) · Ref: 14
+- [ ] **P13-14** **Hajatan & kondangan antar pemain** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): pemain yang menikah menyebar undangan lewat HP; tamu datang berpakaian rapi, memberi amplop/kado (tercatat aman), makan prasmanan, foto bersama pengantin, panggung orgen tunggal/kecapi; dekorasi janur & tenda; tuan rumah dapat buku tamu kenangan · Ref: 16, 19
 
 **Kriteria selesai P13:** menikah di game, punya rumah sendiri dengan KPR. 🎉 **Rilis v0.10**
 
@@ -499,6 +516,10 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P15-13** **Bencana (1/3): sistem & banjir** (permintaan user 2026-12-11, keputusan: kerugian sedang & bisa dipulihkan, jarang + peringatan dini; ADR-049): kejadian dunia bersama data-driven (`src/content/disasters.json`), deterministik dari seed dunia + cuaca (banjir hanya musim hujan setelah hujan lebat berhari-hari, di kawasan rendah/tepi sungai), **prakiraan & sirene 1–2 hari game sebelumnya** di HP/radio; efek: air naik bertahap, tanaman rusak, perabot lantai basah, toko tutup sementara; **tanpa korban jiwa/cedera, tanpa kehilangan permanen**; mitigasi: tanggul karung pasir, sumur resapan, saluran dibersihkan, rumah panggung, pindahkan barang ke atas · Ref: 11, 13, 14
 - [ ] **P15-14** **Bencana (2/3): gempa** · sangat jarang tanpa peringatan pasti (ada edukasi & latihan evakuasi), guncangan kamera + suara, kerusakan bangunan ringan–sedang sesuai **perkuatan bangunan** (rangka tahan gempa, perabot diikat), tas siaga mengurangi kerugian barang · Ref: 14
 - [ ] **P15-15** **Bencana (3/3): pemulihan & gotong royong** · **tujuan utama: hubungan hangat antar pemain** (user: "intinya bikin orang-orang di dalam game jadi hangat hubungannya"): mitigasi terbaik dikerjakan bersama (tanggul satu RT, kerja bakti saluran), menolong tetangga memberi kedekatan & reputasi, cara kecil untuk peduli (menengok, kirim makanan, pinjamkan barang, tampung sementara), NPC ikut gotong royong; acara pemulihan bersama pemain lain (bersih-bersih, dapur umum, bantuan), **asuransi rumah & panen** (ekonomi P4/P13), biaya & waktu perbaikan, relawan dapat reputasi; laporan kerugian & "apa yang bisa dicegah" setelah bencana · Ref: 13, 21
+- [ ] **P15-16** **Momen alam langka serempak** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): kunang-kunang di sawah malam kemarau, pelangi selepas hujan, hujan meteor, gerhana; terjadi serempak untuk seluruh server dengan pemberitahuan halus sehingga pemain saling mengabari & berkumpul menonton · Ref: 11, 19
+- [ ] **P15-17** **Pasar malam keliling** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): beberapa hari tiap musim datang ke lapangan desa; bianglala, komidi putar, lempar gelang, jajanan (arum manis, jagung bakar, cilok), lampu warna-warni; tempat kencan & nongkrong · Ref: 19, 20
+- [ ] **P15-18** **Event warga: nobar & mati lampu** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): nonton bareng di pos ronda (layar tancap/TV, sorak bersama); event acak mati lampu malam: warga keluar rumah, lilin & senter, langit penuh bintang, ngobrol di teras · Ref: 19
+- [ ] **P15-19** **Kerja bakti Minggu** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): ajakan kerja bakti di papan RT/HP: bersihkan selokan, angkat sampah, rapikan taman; hasilnya **menurunkan risiko & dampak banjir** (P15-13) dan memperindah desa; konsumsi bersama setelahnya · Ref: 19, 21
 
 **Kriteria selesai P15:** selalu ada tujuan baru setiap musim dan tahun. 🎉 **Rilis v0.12**
 
@@ -520,6 +541,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ---
 
 ## 💡 Backlog Ide
+- *(saran AI 2026-12-11, dipilih user "semuanya sikat")* → sudah jadi task: P3-12, P4-09, P4-10, P6-12, P6-13, P8-15, P9-13, P10-12, P10-13, P12-11, P12-12, P13-14, P15-16..19
 - **Jalur kamera judul pindah ke pulau Bandung** (P1C-06b): setelah pulau terisi bangunan & kebun teh, ganti `src/content/title-flight.json` ke `bandung` dengan rute kebun teh Lembang → curug → sungai → pantai (tes cincin chunk sudah siap).
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
 - *(dari user, 2026-12-10: "game ini mau kita jadikan seperti game instalan … PC, Android, kalo bisa iOS")* **Versi instalan**, satu kode yang sama: (1) **PWA dipoles** (sudah ada manifest + service worker): tombol "Pasang game" di layar judul, ikon & splash, aset disimpan permanen (persist storage), main offline sampai layar judul; (2) **Android** → Play Store lewat TWA/Capacitor (biaya daftar Google sekali ±US$25); (3) **PC** → installer Windows/Steam lewat Tauri (ringan, ±10 MB) atau Electron; (4) **iOS** → App Store lewat Capacitor (Apple Developer US$99/tahun, build di Mac/cloud, review lebih ketat). Catatan: pembelian diamond di dalam app toko wajib lewat Google Play Billing / Apple IAP (potongan 15–30%), rating usia & moderasi chat wajib untuk fitur 18+/kenalan; rekomendasi: PWA sekarang-sekarang (murah), Android + PC saat rilis v1, iOS setelahnya.
