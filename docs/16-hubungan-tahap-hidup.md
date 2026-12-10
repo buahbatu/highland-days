@@ -13,6 +13,7 @@
 - Rentang 0–100. Turun pelan (jangan bikin repot).
 - Need rendah **tidak membunuh**; efeknya: XP lebih kecil, performa kerja turun, beberapa interaksi tidak tersedia.
 - Energi 0 → jalan pelan sampai istirahat; tidak ada pingsan (`11` §3).
+- **Sudah ada (P2-04b)**: Energi saja (turun per waktu, lebih cepat setelah 24:00; naik saat tidur di kasur), bar di HUD, jalan ×0,6 saat 0. Detail & angka: `11` §3. Need lain, sumber energi dari kerja/alat/makanan, dan mood menyusul (P3-04, P9-01).
 
 ## 2. Mood & Moodlet
 Mood (😄 Bahagia / 🙂 Baik / 😐 Biasa / 😞 Sedih / 😤 Kesal / 😴 Lelah) dihitung dari need + **moodlet** aktif.

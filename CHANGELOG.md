@@ -7,6 +7,9 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 
 ## [Unreleased]
 
+### Ditambah
+- **P2-04b** **Energi & tidur di kasur**: bar ⚡ energi kecil di bawah jam. Energi turun pelan seiring waktu dan lebih cepat setelah tengah malam (muncul "Ngantuk"). Tekan E di kasur untuk tidur: karakter berbaring, energi pulih cepat, **waktu tetap berjalan** (tidak dilompati), dan bergerak/E membangunkan kapan saja. Tanpa pingsan atau hukuman; energi 0 hanya membuat jalan lebih pelan. Offline tidak menguras energi. Logika murni + Command `player/sleep` · `player/wake` · `player/settleNeeds` + unit test + E2E.
+
 ### Diperbaiki
 - **P1B-15** **HP lebih ringan tanpa mengurangi tampilan**: di HP/tablet game kini menggambar paling banyak 60 frame per detik. Layar 120/144 Hz (misalnya Samsung Note 20 Ultra) sebelumnya menggambar 120 frame per detik, dua kali kerja GPU tanpa beda yang terlihat, sehingga HP cepat panas lalu melambat. Kini digambar tiap 2 vsync, rata. Layar 60/90 Hz dan desktop tidak berubah. Ditambah hilangnya unduhan ganda 24 MB (P1B-14). Unit test + E2E 3 perangkat.
 - **P1B-13** **Jendela tidak lagi menabrak pintu & bayangan dinding tidak berkedip**: daun jendela dan meteran listrik sempat menembus kusen pintu (tampak belang-belang karena dua permukaan bertumpuk). Kini posisi jendela depan dihitung dari lebar pintu, jendela (dengan daun jendelanya) dan meteran: jendela yang menabrak digeser ke tempat bebas terdekat, dan hanya dihilangkan bila tak muat. Titik bidik bayangan matahari dikunci ke grid texel peta bayangan, jadi tepi bayangan di dinding tidak lagi berkedip saat pemain berjalan. Unit test geometri 300 kombinasi rumah + snapshot depan rumah siang & malam.
