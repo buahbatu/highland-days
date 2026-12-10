@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 74 | 79 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 75 | 81 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 4 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **127** | **300** | |
+| **Total** | | | **128** | **302** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-12 Jalan tanah tidak memotong aspal (mulai 2026-12-10)
-**Task berikutnya:** P1B-13 (jendela belang & tekstur rumah berkedip), lalu P2-04b · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
+**Sedang dikerjakan:** P1B-14 Dunia tidak tampil di HP (mulai 2026-12-10)
+**Task berikutnya:** P1B-13 (jendela belang & tekstur rumah berkedip), P1B-15 (HP berat), lalu P2-04b · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
 
 ---
 
@@ -212,8 +212,10 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
   - [-] **P1B-11b2** **Instancing pohon**: pohon/pinus/bambu jadi InstancedMesh per sel & tingkat LOD (daun & batang), pudar-oklusi per instans · Ref: 04 (ADR-039), 42 §5b3 · ❌ 2026-12-09 · dibatalkan: diukur, instancing pohon menaikkan draw call (Buahbatu 112 → 125–135, Lembang 107 → 120–130, segitiga Lembang 407 rb) karena batch per jenis × LOD berisi sedikit pohon; pohon tetap digabung per pohon (ADR-046)
   - [!] **P1B-11c** **LOD 3 tingkat** bangunan, pohon & prop besar (penuh ≤ 25–30 m, sederhana ≤ 60 m, kartu/impostor di kejauhan) · Ref: 04 (ADR-039) · ⏸️ menunggu pilihan user: diukur, bangunan hanya ±11–34 rb segitiga & LOD bangunan memecah batch gabungan (draw call naik); segitiga sudah ditekan lewat medan per 32 m (P1B-11d). Opsi: (a) batalkan, (b) LOD bangunan hanya bayangan, (c) ganti jadi LOD medan jauh. Rekomendasi: (a)
   - [x] **P1B-11d** **Anggaran per tingkat kualitas** (tabel ADR-039 di config: unduhan inti, tekstur, memori tekstur GPU, draw call, segitiga, bayangan) + tes otomatis FPS, draw call, segitiga & memori per tingkat (Rendah/Seimbang/Tinggi) · Ref: 02 §9, 04 (ADR-039), 50 · ✅ 2026-12-09 · CI 48334126786 hijau; TIER_BUDGET dites per tingkat, medan per 32 m (pusat 327 rb → 167 rb segitiga), Rendah tanpa bayangan, Seimbang bayangan 1024
-- [~] **P1B-12** Jalan tanah tidak memotong jalan aspal (masukan user 2026-12-10: "kalo ada jalan tanah join ke aspal … motong aspal … jalan aspal kampung; harusnya jalan tanah ga motong aspal"): urutan cat permukaan `paintAt` (`src/world/vector/bake.ts`) dibuat berdasarkan prioritas material (tanah/setapak di bawah, aspal/paving/batu selalu di atas) supaya persimpangan berhenti rapi di tepi aspal; unit test + snapshot persimpangan · Ref: 10, 42 · 🟡 mulai 2026-12-10
-- [ ] **P1B-13** Jendela rumah belang-belang / bertabrakan dengan pintu & tekstur rumah berkedip (komplain user 2026-12-10: "jendela rumah ada yg kayak belang2 gt kyk nabrak sm pintu"; "beberapa tekstur rumah itu kayak kedip2"): telusuri semua permukaan rumah yang sebidang (z-fighting: kaca/kusen vs dinding/pintu, lapisan dinding/atap bertumpuk) & bayangan berbintik di dinding (shadow acne/bias); cari rumah & sisi yang kena (dugaan: kaca/kusen jendela bertumpuk dengan pintu atau dinding → z-fighting, makin terlihat sejak kaca menyala malam P2-03), atur ulang penempatan jendela supaya tidak menumpuk pintu (jarak minimum) & beri jarak kaca ke dinding; unit test aturan jarak + snapshot depan rumah siang & malam · Ref: 42 · komplain: dikerjakan setelah P1B-12
+- [x] **P1B-12** Jalan tanah tidak memotong jalan aspal (masukan user 2026-12-10: "kalo ada jalan tanah join ke aspal … motong aspal … jalan aspal kampung; harusnya jalan tanah ga motong aspal"): urutan cat permukaan `paintAt` (`src/world/vector/bake.ts`) dibuat berdasarkan prioritas material (tanah/setapak di bawah, aspal/paving/batu selalu di atas) supaya persimpangan berhenti rapi di tepi aspal; unit test + snapshot persimpangan · Ref: 10, 42 · ✅ 2026-12-10 · CI 48434225248 hijau; permukaan alami dicat dulu, aspal/paving/batu/kayu terakhir; pulau & sandbox dipanggang ulang
+- [ ] **P1B-13** Jendela rumah belang-belang / bertabrakan dengan pintu & tekstur rumah berkedip (komplain user 2026-12-10: "jendela rumah ada yg kayak belang2 gt kyk nabrak sm pintu"; "beberapa tekstur rumah itu kayak kedip2"): telusuri semua permukaan rumah yang sebidang (z-fighting: kaca/kusen vs dinding/pintu, lapisan dinding/atap bertumpuk) & bayangan berbintik di dinding (shadow acne/bias); cari rumah & sisi yang kena (dugaan: kaca/kusen jendela bertumpuk dengan pintu atau dinding → z-fighting, makin terlihat sejak kaca menyala malam P2-03), atur ulang penempatan jendela supaya tidak menumpuk pintu (jarak minimum) & beri jarak kaca ke dinding; unit test aturan jarak + snapshot depan rumah siang & malam · Ref: 42 · komplain: dikerjakan setelah P1B-14
+- [~] **P1B-14** **Dunia tidak tampil di HP (production)** (komplain user 2026-12-10, Samsung Note 20 Ultra: "kenapa di hp saya gini padahal download udah 100%" → di game layar hitam, hanya HUD & tombol; "halaman masuknya gini stuck, tapi kalau diklik langsung masuk game" → layar judul hanya langit tanpa logo/tombol): **terulang di production dengan emulasi HP** (tanpa error konsol; tes E2E lolos karena jam dibekukan & tanpa alur unduh). Telusuri alur production (unduh aset → layar judul sinematik → muat pulau & chunk), temukan kenapa tanah/isi/pemain tidak tampil & logo judul tidak muncul, perbaiki, lalu **E2E alur production** (jam waktu nyata, unduhan, HP) supaya tidak lolos lagi · Ref: 42, 50 · 🟡 mulai 2026-12-10 · temuan: layar judul baru siap ±90 dtk karena semua chunk diunduh dua kali (cache unduhan memakai `?v=<hash file>`, pemuat peta memakai `?v=<versi global>`); masukan lanjutan user: "dunia tampil tapi gelap banget, gak kelihatan sama sekali" (malam 21:40 sejak cahaya ikut jam P2-03) → malam harus tetap jelas terlihat
+- [ ] **P1B-15** **HP terasa berat** (komplain user 2026-12-10: "di HP kenapa berat banget ya, padahal pakai Samsung Note 20 Ultra"): profil otomatis HP = Seimbang (render 1,5× layar ≈ 2300×1080, bayangan 1024, SSAO setengah, MSAA 4×, air refraksi) terlalu berat untuk GPU HP; ukur waktu frame di emulasi HP per tingkat, susun ulang profil HP (DPR, SSAO/MSAA, bayangan, air, kepadatan rumput, batas resolusi dinamis) & default HP, target ≥ 30 fps stabil di HP kelas Note 20; **prinsip user 2026-12-10: "optimal baik di laptop, PC maupun HP, tidak ada lag … tanpa mengurangi kualitas hasil game, gamau dioptimalkan tapi gamenya jadi burik"** → buang pemborosan (resolusi efektif per ukuran layar fisik, efek setengah resolusi + upsample, culling/LOD/batching, kerja per frame, streaming), bukan menurunkan tampilan; bukti frame time sebelum/sesudah di desktop & HP + screenshot pembanding dinilai tidak lebih buruk; E2E/perf HP · Ref: 04 (ADR-039), 42 · komplain: setelah P1B-13
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
 - [x] **P1C-01** Keputusan & dokumen inti versi publik · ADR-043 (publik, kode undangan/redeem, 18+, satu dunia bersama seperti GTA Online, rumah per kawasan, izin masuk rumah, romansa antar pemain, chat & voice bebas + blokir/lapor, jam bersama 1 hari ≈ 1 jam, backoffice), `00`, `AGENTS.md`, `43`, TODO disusun ulang · Ref: 04, 00 · ✅ 2026-12-08 · CI 48084727402 hijau; + P6B backoffice, rencana monetisasi, nama baru (P1C-06)
@@ -283,7 +285,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P5-03** Daftar (kode + email + password + konfirmasi 18+) & login + lupa password + rate limit · Ref: 32, 40
 - [ ] **P5-04** RLS + uji akses (pemain hanya bisa mengubah datanya sendiri) · Ref: 32
 - [ ] **P5-05** Buat karakter pertama kali ala The Sims (nama, bentuk dasar, asal kawasan) tersimpan di akun · Ref: 15, 32
-- [ ] **P5-06** Prototipe **server dunia otoritatif** sesuai hasil riset P1C-04 (deploy otomatis, health check) · Ref: 02, 30
+- [ ] **P5-06** Prototipe **server dunia otoritatif** sesuai hasil riset P1C-04 (deploy otomatis, health check) · Ref: 02, 30 · catatan 2026-12-10: titik awal jam bersama (`TIME.epochMs` = 5 Jan 2026) membuat HUD sudah "Tahun 73"; tetapkan epoch saat dunia dibuka untuk umum (per server) supaya pemain mulai di Tahun 1
 - [ ] **P5-07** Pilih server dunia (daftar server, isi/penuh, gabung server teman) · Ref: 30, 40
 - [ ] **P5-08** Simpan progres pemain & dunia di server (rumah, ladang, inventori, uang) + versi + migrasi · Ref: 32
 - [ ] **P5-09** Kavling rumah per kawasan: pemain baru mendapat rumah di asal kawasannya; kapasitas per server · Ref: 14, 30
