@@ -120,3 +120,4 @@ Saat pindah area layar memudar ke warna malam lalu menampilkan kartu tengah: tek
 - Tutorial bertahap (fitur dijelaskan saat pertama kali dibuka), bukan dump teks di awal.
 - Pesan error ramah & lucu, tidak menyalahkan pemain, dan selalu memberi jalan keluar.
 - Notifikasi bertumpuk maksimal 3, sisanya masuk riwayat.
+- **Ringkasan Hari** (P2-04c): kartu di atas tengah saat pergantian hari 06:00 (bukan layar penuh, karena tidur tidak melompati waktu), hilang sendiri setelah 8 detik atau ditutup dengan ×. Detail `11` §3.
