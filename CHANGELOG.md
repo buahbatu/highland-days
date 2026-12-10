@@ -8,6 +8,7 @@ Kategori: `Ditambah` · `Diubah` · `Diperbaiki` · `Dihapus` · `Docs`
 ## [Unreleased]
 
 ### Diperbaiki
+- **P1B-14** **Dunia langsung tampil di HP setelah unduhan pertama**: service worker kini didaftarkan di awal layar unduh, dan tekstur tanah/permukaan baru dimuat setelah cache aktif, jadi 24 MB tekstur tidak lagi diunduh dua kali pada kunjungan pertama. Akibatnya layar judul tidak lagi "macet" hanya menampilkan langit, dan dunia tidak lagi hitam saat masuk game. Selama dunia disiapkan tampil layar "Menyiapkan dunia…". Genangan cahaya lampu jalan disaring halus (tidak kotak-kotak). E2E kunjungan pertama tanpa unduh ulang.
 - **P1B-12** **Jalan tanah tidak lagi memotong jalan aspal**: setapak tanah yang tersambung ke aspal (atau melintasi paving/batu) kini berhenti rapi di tepi permukaan keras; permukaan alami selalu dicat lebih dulu, aspal/paving/batu/lantai kayu terakhir. Data pulau Bandung & sandbox dipanggang ulang. Unit test + snapshot persimpangan.
 
 ### Ditambah

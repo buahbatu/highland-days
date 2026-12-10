@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 15 | 15 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 75 | 81 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 76 | 81 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 4 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 12 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 12 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **128** | **302** | |
+| **Total** | | | **129** | **302** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-14 Dunia tidak tampil di HP (mulai 2026-12-10)
-**Task berikutnya:** P1B-13 (jendela belang & tekstur rumah berkedip), P1B-15 (HP berat), lalu P2-04b · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
+**Sedang dikerjakan:** P1B-13 Jendela belang & tekstur rumah berkedip (mulai 2026-12-10)
+**Task berikutnya:** P1B-15 (HP berat), lalu P2-04b · **Menunggu pilihan user:** P1B-07c (pola paving), P1B-08 (model karakter), P1B-11c (LOD bangunan)
 
 ---
 
@@ -213,8 +213,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
   - [!] **P1B-11c** **LOD 3 tingkat** bangunan, pohon & prop besar (penuh ≤ 25–30 m, sederhana ≤ 60 m, kartu/impostor di kejauhan) · Ref: 04 (ADR-039) · ⏸️ menunggu pilihan user: diukur, bangunan hanya ±11–34 rb segitiga & LOD bangunan memecah batch gabungan (draw call naik); segitiga sudah ditekan lewat medan per 32 m (P1B-11d). Opsi: (a) batalkan, (b) LOD bangunan hanya bayangan, (c) ganti jadi LOD medan jauh. Rekomendasi: (a)
   - [x] **P1B-11d** **Anggaran per tingkat kualitas** (tabel ADR-039 di config: unduhan inti, tekstur, memori tekstur GPU, draw call, segitiga, bayangan) + tes otomatis FPS, draw call, segitiga & memori per tingkat (Rendah/Seimbang/Tinggi) · Ref: 02 §9, 04 (ADR-039), 50 · ✅ 2026-12-09 · CI 48334126786 hijau; TIER_BUDGET dites per tingkat, medan per 32 m (pusat 327 rb → 167 rb segitiga), Rendah tanpa bayangan, Seimbang bayangan 1024
 - [x] **P1B-12** Jalan tanah tidak memotong jalan aspal (masukan user 2026-12-10: "kalo ada jalan tanah join ke aspal … motong aspal … jalan aspal kampung; harusnya jalan tanah ga motong aspal"): urutan cat permukaan `paintAt` (`src/world/vector/bake.ts`) dibuat berdasarkan prioritas material (tanah/setapak di bawah, aspal/paving/batu selalu di atas) supaya persimpangan berhenti rapi di tepi aspal; unit test + snapshot persimpangan · Ref: 10, 42 · ✅ 2026-12-10 · CI 48434225248 hijau; permukaan alami dicat dulu, aspal/paving/batu/kayu terakhir; pulau & sandbox dipanggang ulang
-- [ ] **P1B-13** Jendela rumah belang-belang / bertabrakan dengan pintu & tekstur rumah berkedip (komplain user 2026-12-10: "jendela rumah ada yg kayak belang2 gt kyk nabrak sm pintu"; "beberapa tekstur rumah itu kayak kedip2"): telusuri semua permukaan rumah yang sebidang (z-fighting: kaca/kusen vs dinding/pintu, lapisan dinding/atap bertumpuk) & bayangan berbintik di dinding (shadow acne/bias); cari rumah & sisi yang kena (dugaan: kaca/kusen jendela bertumpuk dengan pintu atau dinding → z-fighting, makin terlihat sejak kaca menyala malam P2-03), atur ulang penempatan jendela supaya tidak menumpuk pintu (jarak minimum) & beri jarak kaca ke dinding; unit test aturan jarak + snapshot depan rumah siang & malam · Ref: 42 · komplain: dikerjakan setelah P1B-14
-- [~] **P1B-14** **Dunia tidak tampil di HP (production)** (komplain user 2026-12-10, Samsung Note 20 Ultra: "kenapa di hp saya gini padahal download udah 100%" → di game layar hitam, hanya HUD & tombol; "halaman masuknya gini stuck, tapi kalau diklik langsung masuk game" → layar judul hanya langit tanpa logo/tombol): **terulang di production dengan emulasi HP** (tanpa error konsol; tes E2E lolos karena jam dibekukan & tanpa alur unduh). Telusuri alur production (unduh aset → layar judul sinematik → muat pulau & chunk), temukan kenapa tanah/isi/pemain tidak tampil & logo judul tidak muncul, perbaiki, lalu **E2E alur production** (jam waktu nyata, unduhan, HP) supaya tidak lolos lagi · Ref: 42, 50 · 🟡 mulai 2026-12-10 · temuan: layar judul baru siap ±90 dtk karena semua chunk diunduh dua kali (cache unduhan memakai `?v=<hash file>`, pemuat peta memakai `?v=<versi global>`); masukan lanjutan user: "dunia tampil tapi gelap banget, gak kelihatan sama sekali" (malam 21:40 sejak cahaya ikut jam P2-03) → malam harus tetap jelas terlihat
+- [~] **P1B-13** Jendela rumah belang-belang / bertabrakan dengan pintu & tekstur rumah berkedip (komplain user 2026-12-10: "jendela rumah ada yg kayak belang2 gt kyk nabrak sm pintu"; "beberapa tekstur rumah itu kayak kedip2"): telusuri semua permukaan rumah yang sebidang (z-fighting: kaca/kusen vs dinding/pintu, lapisan dinding/atap bertumpuk) & bayangan berbintik di dinding (shadow acne/bias); cari rumah & sisi yang kena (dugaan: kaca/kusen jendela bertumpuk dengan pintu atau dinding → z-fighting, makin terlihat sejak kaca menyala malam P2-03), atur ulang penempatan jendela supaya tidak menumpuk pintu (jarak minimum) & beri jarak kaca ke dinding; unit test aturan jarak + snapshot depan rumah siang & malam · Ref: 42 · 🟡 mulai 2026-12-10
+- [x] **P1B-14** **Dunia tidak tampil di HP (production)** (komplain user 2026-12-10, Samsung Note 20 Ultra: layar judul hanya langit & "stuck", di game layar hitam/gelap) · Ref: 42, 50 · ✅ 2026-12-10 · penyebab: service worker baru didaftarkan setelah unduhan selesai → kunjungan pertama mengunduh ulang 24 MB tekstur tanah/permukaan dari jaringan sebelum dunia bisa dibangun; kini SW didaftarkan di awal & tekstur menunggu cache, layar "Menyiapkan dunia…", genangan lampu disaring halus; E2E kunjungan pertama
 - [ ] **P1B-15** **HP terasa berat** (komplain user 2026-12-10: "di HP kenapa berat banget ya, padahal pakai Samsung Note 20 Ultra"): profil otomatis HP = Seimbang (render 1,5× layar ≈ 2300×1080, bayangan 1024, SSAO setengah, MSAA 4×, air refraksi) terlalu berat untuk GPU HP; ukur waktu frame di emulasi HP per tingkat, susun ulang profil HP (DPR, SSAO/MSAA, bayangan, air, kepadatan rumput, batas resolusi dinamis) & default HP, target ≥ 30 fps stabil di HP kelas Note 20; **prinsip user 2026-12-10: "optimal baik di laptop, PC maupun HP, tidak ada lag … tanpa mengurangi kualitas hasil game, gamau dioptimalkan tapi gamenya jadi burik"** → buang pemborosan (resolusi efektif per ukuran layar fisik, efek setengah resolusi + upsample, culling/LOD/batching, kerja per frame, streaming), bukan menurunkan tampilan; bukti frame time sebelum/sesudah di desktop & HP + screenshot pembanding dinilai tidak lebih buruk; E2E/perf HP · Ref: 04 (ADR-039), 42 · komplain: setelah P1B-13
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
