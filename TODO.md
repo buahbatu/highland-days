@@ -26,7 +26,7 @@
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 14 | ⬜ |
-| P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 10 | ⬜ |
+| P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 11 | ⬜ |
 | P5 | Akun Publik & Server Dunia | v0.3 | 0 | 11 | ⬜ |
 | P6 | Dunia Online Bersama (MMO ringan) | v0.3 | 0 | 13 | ⬜ |
 | P6B | Keamanan, Komunitas & Backoffice | v0.3 | 0 | 9 | ⬜ |
@@ -38,9 +38,9 @@
 | P12 | Kendaraan & Peta Bandung | v0.9 | 0 | 16 | ⬜ |
 | P13 | Properti, Kredit & Pernikahan | v0.10 | 0 | 16 | ⬜ |
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
-| P15 | Festival, Event & Endgame | v0.12 | 0 | 19 | ⬜ |
+| P15 | Festival, Event & Endgame | v0.12 | 0 | 23 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **149** | **348** | |
+| **Total** | | | **149** | **353** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
-**Task berikutnya:** P1B-25b2a (rumah panggung Sunda), P1B-25b2b (kos 2–3 lantai), P1B-25b2c (warung tenda), P1B-27 (papan nama toko), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (semua paving jadi segi lima), P1B-30 (tata kota realistis sekali jalan: jalan bermarka & trotoar, kampung organik tapi tertata), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
+**Sedang dikerjakan:** P1B-25b2a Rumah panggung Sunda (mulai 2026-12-11)
+**Task berikutnya:** P1B-25b2b (kos 2–3 lantai), P1B-25b2c (warung tenda), P1B-27 (papan nama toko), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (semua paving jadi segi lima), P1B-30 (tata kota realistis sekali jalan: jalan bermarka & trotoar, kampung organik tapi tertata), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
 
@@ -235,7 +235,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-25b1** **Gedung khas bagian 1: ruko berderet + minimarket** (bagian 2 dari P1B-25, dipecah karena >400 baris): ruko 2–3 lantai berderet (pintu gulung, pilaster, panel warna per unit, kanopi beton, parapet bertingkat) di kedua sisi jalan besar Cihampelas–Braga saling berhadapan, minimarket kaca etalase (kusen aluminium, pintu ganda, pita fasad, rak di dalam, garis parkir) dekat spawn; varian per unit, tanpa z-fighting, tabrakan, frame time HP dibuktikan, render pembanding · Ref: 10, 42, 14 · mulai 2026-12-11 · ✅ 2026-12-11 · 2 deret ruko + minimarket WargaMart diputar ikut jalan, landasan semen miring ke aspal (komplain user), CI 48762556801 hijau + 19 snapshot Linux
 - [x] **P1B-28** **Semua bangunan menapak tanah dengan halus, tidak patah/cacat** (komplain user 2026-12-11, screenshot parkir WargaMart: "dari tempat parkir market ke jalan bisa gak sih kayak di semen jadi gak patah", "looks nya kayak bangunan plek ketiplek ditaruh diatas tanah", "semua bangunan itu harus halus saat menyentuh tanah, tidak patah2 cacat", "tidak boleh ada gap2 yg tanggung sehingga merusak mata saat dilihat"): audit semua prop bangunan (rumah modular, rumah kampung, gedung lama, kos, warung, pos, masjid, dsb.): (1) tanah di bawah tapak tidak menyembul & tidak ada celah/bangunan melayang di medan miring (alas/plint masuk ke tanah atau medan diratakan generator), (2) teras/carport/halaman menyambung ke jalan/setapak dengan landasan semen miring, bukan anak tangga kotak + rumput, (3) tanpa celah tanggung: jalur rumput/tanah sempit (< ±1,5 m) antara bangunan, pagar, teras & jalan diisi (semen, paving, taman rapi) atau dirapatkan, (4) tes peta otomatis untuk setiap bangunan (medan di bawah lantai, sambungan ke jalan) + snapshot pembanding · Ref: 10, 13 · ✅ 2026-12-11 · segel celah saat bake (`seal.ts`) + landasan semen parkir/selasar; tes grounded semua bangunan; CI 48790779538 hijau + 24 snapshot Linux
 - [x] **P1B-29** **Semak bisa dilewati** (komplain user 2026-12-11, screenshot pemain tertahan semak di padang Bandung: "tanaman ini harusnya bisa dilewatin"): semak tidak lagi menghalangi gerak di semua area (tanpa blok tabrakan), daunnya menyibak/bergoyang saat dilewati pemain (seperti rumput & bunga), pohon, batu besar, pagar & bangunan tetap menghalangi; tes peta (tak ada blok di semak) + E2E berjalan menembus semak · Ref: 10, 42 · ✅ 2026-12-11 · semak jadi prop tanpa tabrakan + shader daun brush tersibak; CI 48802356203 hijau + 6 snapshot Linux
-- [ ] **P1B-25b2a** **Gedung khas bagian 2a: rumah panggung Sunda** (dipecah 2026-12-11 dari P1B-25b2 karena >400 baris): tiang kayu di atas umpak batu, kolong, lantai papan, tangga kayu, dinding bilik anyaman, atap julang ngapak/suhunan panjang, jendela kayu berdaun; varian (ukuran, arah tangga, warna bilik, atap ijuk/genteng) untuk kampung & lereng; menapak tanah (P1B-28), tanpa z-fighting, frame time HP · Ref: 10, 42, 14
+- [~] **P1B-25b2a** **Gedung khas bagian 2a: rumah panggung Sunda** (dipecah 2026-12-11 dari P1B-25b2 karena >400 baris): tiang kayu di atas umpak batu, kolong, lantai papan, tangga kayu, dinding bilik anyaman, atap julang ngapak/suhunan panjang, jendela kayu berdaun; varian (ukuran, arah tangga, warna bilik, atap ijuk/genteng) untuk kampung & lereng; menapak tanah (P1B-28), tanpa z-fighting, frame time HP · Ref: 10, 42, 14 · mulai 2026-12-11
 - [ ] **P1B-25b2b** **Gedung khas bagian 2b: kos 2–3 lantai** (dipecah 2026-12-11 dari P1B-25b2): selasar & railing per lantai, tangga samping, pintu + jendela per kamar, jemuran & AC, varian warna/jumlah kamar dekat kos/kampus · Ref: 10, 42, 14
 - [ ] **P1B-25b2c** **Gedung khas bagian 2c: warung tenda** (dipecah 2026-12-11 dari P1B-25b2): tiang baja, terpal, spanduk, gerobak, bangku panjang; varian di simpang & pantai · Ref: 10, 42, 14
 - [ ] **P1B-23** **Ombak pantai realistis** (permintaan user 2026-12-11: "air pantai bisa dibikin lebih realistis? ada ombaknya, dorongan air sampe ke pasir, dorongannya random kayak ombak asli"): (1) gelombang laut bergulung (Gerstner) yang makin tinggi mendekati pantai lalu pecah berbuih; (2) **sapuan ombak** (swash) berupa lapisan air tipis yang menjalar naik di lereng pasir lalu surut, jangkauan & waktu acak per ombak dan per titik pantai (kadang satu ombak besar), deterministik dari jam dunia sehingga semua pemain melihat ombak yang sama; (3) pasir basah gelap mengilap di bekas sapuan yang mengering pelan + sisa buih di batas sapuan; (4) suara ombak mengikuti sapuan bila sistem audio mendukung; ringan di HP (dihitung di shader, tanpa draw call berat); buktikan screenshot berurutan + frame time · Ref: 10, 42, 50
@@ -302,6 +302,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P4-08** Script `simulate-economy.ts` + balancing awal · Ref: 13, 50
 - [ ] **P4-09** **Pedagang keliling & pasar pagi** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): tukang roti dengan lagunya, bakso tok-tok, sayur keliling lewat depan rumah pada jam tertentu (rute & suara khas, bisa dihentikan untuk beli); **pasar tradisional** buka subuh–jam 9 dengan lapak sayur, ikan, jajanan pasar; alasan pemain keluar rumah & bertemu tetangga · Ref: 13, 18, 41
 - [ ] **P4-10** **Lapak/warung milik pemain** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): pemain menyewa lapak atau membuka warung di rumah, menata etalase (masakan, hasil panen, kerajinan, harga sendiri); **tetap bisa dibeli saat pemilik offline** (transaksi tercatat & aman di server), papan ulasan ramah, anti-curang harga · Ref: 13, 30, 32
+- [ ] **P4-11** **6 jalur karier baru** (keputusan user 2026-12-11, ADR-052): data level 1–10 (jabatan, jam, hari, gaji, syarat promosi) untuk Pemadam & Relawan, Kesehatan, Penerbangan, Media, Teknologi, Musik di `src/content/careers/*.json` (zod) + titik kerja di peta (Pos Damkar, Puskesmas, Bandara Husein, Redaksi, Coworking Dago, panggung Braga) + kerja cepat time-skip dengan event pilihan per jalur; minigame di P15-20 · Ref: 13
 
 **Kriteria selesai P4:** bisa hidup dari bertani **atau** kerja di kafe; kurva uang mendekati target. 🎉 **Rilis v0.2**
 
@@ -530,6 +531,10 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P15-17** **Pasar malam keliling** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): beberapa hari tiap musim datang ke lapangan desa; bianglala, komidi putar, lempar gelang, jajanan (arum manis, jagung bakar, cilok), lampu warna-warni; tempat kencan & nongkrong · Ref: 19, 20
 - [ ] **P15-18** **Event warga: nobar & mati lampu** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): nonton bareng di pos ronda (layar tancap/TV, sorak bersama); event acak mati lampu malam: warga keluar rumah, lilin & senter, langit penuh bintang, ngobrol di teras · Ref: 19
 - [ ] **P15-19** **Kerja bakti Minggu** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): ajakan kerja bakti di papan RT/HP: bersihkan selokan, angkat sampah, rapikan taman; hasilnya **menurunkan risiko & dampak banjir** (P15-13) dan memperindah desa; konsumsi bersama setelahnya · Ref: 19, 21
+- [ ] **P15-20** **Minigame & Lv10 6 karier baru** (ADR-052): padamkan api & evakuasi, rawat pasien, cek pra-terbang & layani penumpang, liputan foto, puzzle debug, ritme panggung; Lv10 jadi pemilik/pemimpin (regu, klinik, maskapai kecil, media, startup, band) · Ref: 13, 20
+- [ ] **P15-21** **Bab cerita karier 11 jalur** (ADR-052): 5–6 quest per jalur (contoh Pemadam: "Api di Pasar Kosambi", tanpa korban) yang membuka promosi, item & gelar; tidak menghapus misi lain · Ref: 13, 19
+- [ ] **P15-22** **Kota Rantau: dunia terpisah** (ADR-052): peta kota tujuan dinas (stasiun, kantor, kos, taman) + instance server sendiri; pindah dunia per pemain, pasangan yang sedang LDR **tidak bisa** masuk, travel/teleport/kunjungan ditolak server + tes keamanan · Ref: 19, 30
+- [ ] **P15-23** **Jalur Hati H4 "Jarak & Rindu" + dinas pilihan** (user 2026-12-11: "meski di game yg sama mereka bener2 gabisa ketemu .. nanti ketemu nya kalo kerjaan itu udah beres"): wajib sekali per pasangan saat Pacaran + tawaran dinas berulang yang butuh persetujuan pasangan; selesai saat daftar tugas dinas 4–6 quest beres (batas lunak, tak pernah gagal); telepon/video call, chat, paket, langit yang sama; quest pasangan yang tinggal; cutscene ketemu lagi di stasiun/bandara + gelar "Setia Menanti"; E2E multiplayer membuktikan pasangan tak bisa bertemu lalu bertemu lagi · Ref: 16, 19, 30
 
 **Kriteria selesai P15:** selalu ada tujuan baru setiap musim dan tahun. 🎉 **Rilis v0.12**
 
@@ -551,6 +556,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ---
 
 ## 💡 Backlog Ide
+- *(dari user 2026-12-11: main job ala Sims + bab LDR "beda dunia", dipilih "Tambah semua 6" & "Dua-duanya")* → sudah jadi task: P4-11, P15-20..23 (ADR-052)
 - *(saran AI 2026-12-11, dipilih user "semuanya sikat")* → sudah jadi task: P3-12, P4-09, P4-10, P6-12, P6-13, P8-15, P9-13, P10-12, P10-13, P12-11, P12-12, P13-14, P15-16..19
 - **Jalur kamera judul pindah ke pulau Bandung** (P1C-06b): setelah pulau terisi bangunan & kebun teh, ganti `src/content/title-flight.json` ke `bandung` dengan rute kebun teh Lembang → curug → sungai → pantai (tes cincin chunk sudah siap).
 *(Ide baru masuk sini dulu, dibahas sebelum masuk fase.)*
