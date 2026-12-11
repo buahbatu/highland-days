@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 17 | 17 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 88 | 95 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 88 | 96 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 13 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 19 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **146** | **341** | |
+| **Total** | | | **146** | **342** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
-**Task berikutnya:** P1B-25b (gedung khas), P1B-27 (papan nama toko), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
+**Sedang dikerjakan:** P1B-25b1 Gedung khas bagian 1: ruko berderet + minimarket (mulai 2026-12-11)
+**Task berikutnya:** P1B-25b2 (rumah panggung, kos, warung tenda), P1B-27 (papan nama toko), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
 
@@ -232,7 +232,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-25a** **Variasi rumah tapak: kit modular + varian per kavling** (bagian 1 dari P1B-25, pertanyaan user 2026-12-11: "model2 rumah juga nanti bakal lebih banyak dan bervariasi kan ya? gak monoton cuma beda warna"): denah kotak/L/dua massa, atap pelana/limasan/miring sepihak/datar, teras dak, balkon besi, carport, pagar besi/tembok + gerbang, kanopi jendela, 4 gaya jendela (nako, kupu-kupu, kaca lebar, krepyak), warna dari palet; dipilih acak terkendali per kavling (benih) sehingga tetangga tidak kembar; tanpa z-fighting (`faces.test.ts`); render pembanding dinilai user dulu; frame time HP dibuktikan · Ref: 10, 42, 14 · mulai 2026-12-11 · render pembanding disetujui user 2026-12-11 ("rumahnya udah oke") · ✅ 2026-12-11 · kit massa (kotak/L/dua massa) + atap miring, teras/balkon/carport, pagar+gerbang, kanopi, 4 jendela; varian benih tanpa kembar; frame time HP setara; CI 48724071312 hijau + 39 snapshot Linux
 - [x] **P1B-26** **Neonbox toko padam di siang hari** (komplain user 2026-12-11, screenshot "Pulsa" jam 14:50: "pulsa kalo pagi kenapa ga mati neonbox nya"): huruf neonbox kini bercahaya tetap (emissive konstan), tidak ikut sistem nyala malam; ikutkan ke `applyGlow` (padam siang, menyala saat senja/malam seperti jendela & lampu), snapshot siang/malam dibandingkan · Ref: 42, 50 · ✅ 2026-12-11 · huruf neonbox ikut `applyGlow` (padam siang, menyala senja/malam), E2E siang=0 malam>0,4, CI 48718504086 hijau
 - [ ] **P1B-27** **Papan nama toko lebih variatif & realistis** (permintaan user 2026-12-11: "bisa gak papan nama2 toko nya itu lebih variatif dan realistis lagi"): ragam bentuk (papan kayu cat, neonbox akrilik, huruf timbul di fasad, spanduk/banner kain, papan berdiri di trotoar, papan menggantung, logo bulat/oval), bahan PBR (akrilik, logam, kayu lapuk, kain berkerut), tulisan & warna dari konten per toko, sedikit kotor/pudar, lampu sorot; tiap toko berbeda; render pembanding dinilai user · Ref: 10, 42
-- [ ] **P1B-25b** **Gedung khas: rumah panggung Sunda, ruko berderet, kos 2–3 lantai, minimarket, warung tenda** (bagian 2 dari P1B-25): bentuk sendiri (bukan kotak + atap), ditempatkan masuk akal di peta (ruko & minimarket di tepi jalan besar, rumah panggung di kampung/lereng, kos dekat kampus), varian per kavling, tanpa z-fighting & frame time HP dibuktikan · Ref: 10, 42, 14
+- [~] **P1B-25b1** **Gedung khas bagian 1: ruko berderet + minimarket** (bagian 2 dari P1B-25, dipecah karena >400 baris): ruko 2–3 lantai berderet (pintu gulung, pilaster, panel warna per unit, kanopi beton, parapet bertingkat) di kedua sisi jalan besar Cihampelas–Braga saling berhadapan, minimarket kaca etalase (kusen aluminium, pintu ganda, pita fasad, rak di dalam, garis parkir) dekat spawn; varian per unit, tanpa z-fighting, tabrakan, frame time HP dibuktikan, render pembanding · Ref: 10, 42, 14 · mulai 2026-12-11
+- [ ] **P1B-25b2** **Gedung khas bagian 2: rumah panggung Sunda, kos 2–3 lantai, warung tenda**: rumah panggung (tiang di atas umpak, lantai papan, tangga kayu, dinding bilik, atap julang) di kampung/lereng, kos bertingkat (selasar & railing, tangga samping, pintu+jendela per kamar) dekat kos/kampus, warung tenda (tiang baja, terpal, spanduk, gerobak, bangku) di simpang & pantai; varian, tanpa z-fighting, frame time HP · Ref: 10, 42, 14
 - [ ] **P1B-23** **Ombak pantai realistis** (permintaan user 2026-12-11: "air pantai bisa dibikin lebih realistis? ada ombaknya, dorongan air sampe ke pasir, dorongannya random kayak ombak asli"): (1) gelombang laut bergulung (Gerstner) yang makin tinggi mendekati pantai lalu pecah berbuih; (2) **sapuan ombak** (swash) berupa lapisan air tipis yang menjalar naik di lereng pasir lalu surut, jangkauan & waktu acak per ombak dan per titik pantai (kadang satu ombak besar), deterministik dari jam dunia sehingga semua pemain melihat ombak yang sama; (3) pasir basah gelap mengilap di bekas sapuan yang mengering pelan + sisa buih di batas sapuan; (4) suara ombak mengikuti sapuan bila sistem audio mendukung; ringan di HP (dihitung di shader, tanpa draw call berat); buktikan screenshot berurutan + frame time · Ref: 10, 42, 50
 
 ## P1C · Rancang Ulang: Game Publik Satu Dunia (ADR-043)
