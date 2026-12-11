@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 16 | 17 | 🟡 |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 85 | 92 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 86 | 92 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 13 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 19 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **142** | **338** | |
+| **Total** | | | **143** | **338** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,7 +70,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-24 Jembatan ikut garis jalan (mulai 2026-12-11)
+**Sedang dikerjakan:** —
 **Task berikutnya:** P0-17 (percepat tes), P1B-25 (variasi rumah), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
@@ -228,7 +228,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-21** **Bagian atas tembok pagar berkedip/bergaris** (komplain user 2026-12-10, screenshot Buahbatu malam): permukaan tutup/genteng tembok pagar bertumpuk (z-fighting) atau bayangan bergaris; cari penyebab & perbaiki tanpa menurunkan tampilan, buktikan dengan screenshot dekat · ✅ 2026-12-10 · tiang 0,30→0,34 m agar tak sebidang dengan tutup bata; unit test bidang bertumpuk + screenshot dekat
 - [x] **P1B-21b** **Tepi bayangan berbintik & berkedip saat bergerak** (komplain user 2026-12-11, crop bangunan biru Buahbatu malam: "ini masih kedip2 nih"): bayangan lembut three (PCF) hanya 5 sampel diputar noise layar (`interleavedGradientNoise(gl_FragCoord)`), pola menempel di layar sehingga berkilau saat kamera/karakter bergerak; ganti sampel tetap lebih rapat (filter keras GPU 3×3/4×4) yang halus & stabil, biaya dicek per tingkat kualitas; screenshot dekat + beberapa frame bergerak sebelum/sesudah; **diperluas** (komplain lanjutan 2026-12-11, crop lis atap gedung biru: "ini masih kedip2 lho", "kerjain yang serius"): z-fighting di semua prop kotak (atap datar pelat ↔ parapet & sudut parapet, kusen jendela, kanopi pintu, AC, lisplang atap perisai, tangga, papan pengumuman, warung, ruangan, sekat) diperbaiki + uji permanen `faces.test.ts` (semua prop & 36 varian gedung wajib nol permukaan sebidang) · Ref: 42, 50 · ✅ 2026-12-11 · 12 tap Vogel tetap + 14 sumber z-fighting dihapus, CI 48655143758 hijau
 - [ ] **P1B-22** **Gerak patah-patah di HP → mulus seperti game pada umumnya** (komplain user 2026-12-10, Note 20 Ultra: "gerak patah2 itu akibat sinyal atau apa", "mitigasinya gimana biar mulus"; bukan jaringan, gerak dihitung lokal): (1) pengukur FPS/frame time `?fps=1` yang bisa dibuka di production + catatan setiap sentakan & penyebabnya (chunk dibangun, shader disusun, GC); (2) semua shader (termasuk varian malam & lampu) disusun di layar loading; (3) pembangunan chunk dicicil dengan jatah waktu per frame; (4) gerak & kamera langkah waktu tetap + interpolasi; (5) frame dikunci stabil (bukan naik-turun), resolusi dinamis menahan frame rata tanpa menurunkan kualitas; (6) tanpa alokasi per frame di jalur panas; buktikan frame time sebelum/sesudah (p95, sentakan >50 ms) di emulasi HP + angka dari HP user · Ref: 42, 50
-- [~] **P1B-24** **Jembatan presisi mengikuti garis jalan** (komplain user 2026-12-11, screenshot jembatan kayu miring terhadap jalan setapak: "kenapa masih banyak jembatan yang tidak presisi sesuai garis jalan"): jembatan otomatis (`autoBridges` di `bake.ts`) selalu lurus sumbu x/y padahal jalan menyeberang miring → jembatan berorientasi bebas (sudut = arah ruas jalan, pusat & panjang dari titik masuk/keluar air + pijakan), model, tinggi pijakan (`bridgeAt`/`deckAt`), pegangan & tabrakan ikut berputar; ujung jembatan menyatu dengan jalan di kedua tepi; uji unit (semua jembatan di semua peta: sumbu jembatan sejajar ruas jalan ≤ 2°, ujung di atas jalan) + E2E berjalan menyeberang jembatan miring + snapshot · Ref: 10, 42 · mulai 2026-12-11
+- [x] **P1B-24** **Jembatan presisi mengikuti garis jalan** (komplain user 2026-12-11, screenshot jembatan kayu miring terhadap jalan setapak: "kenapa masih banyak jembatan yang tidak presisi sesuai garis jalan"): jembatan otomatis (`autoBridges` di `bake.ts`) selalu lurus sumbu x/y padahal jalan menyeberang miring → jembatan berorientasi bebas (sudut = arah ruas jalan, pusat & panjang dari titik masuk/keluar air + pijakan), model, tinggi pijakan (`bridgeAt`/`deckAt`), pegangan & tabrakan ikut berputar; ujung jembatan menyatu dengan jalan di kedua tepi; uji unit (semua jembatan di semua peta: sumbu jembatan sejajar ruas jalan ≤ 2°, ujung di atas jalan) + E2E berjalan menyeberang jembatan miring + snapshot · Ref: 10, 42 · ✅ 2026-12-11 · jembatan berorientasi bebas + bridgeGuide, 4 jembatan diluruskan, uji semua area, CI 48678239575 hijau
 - [ ] **P1B-25** **Variasi model rumah & gedung, bukan cuma beda warna** (pertanyaan user 2026-12-11: "model2 rumah juga nanti bakal lebih banyak dan bervariasi kan ya? gak monoton cuma beda warna"): kini semua gedung = satu kotak + 4 jenis atap; tambah kit modular: denah L/U & dua massa, teras/balkon/carport, pagar depan, kanopi & jendela beragam, rumah panggung Sunda, ruko berderet, kos, minimarket, warung tenda; varian dipilih acak terkendali per kavling (benih) supaya deret rumah tidak kembar; render pembanding dinilai user dulu; tanpa z-fighting (`faces.test.ts`) & frame time HP dibuktikan · Ref: 10, 42, 14
 - [ ] **P1B-23** **Ombak pantai realistis** (permintaan user 2026-12-11: "air pantai bisa dibikin lebih realistis? ada ombaknya, dorongan air sampe ke pasir, dorongannya random kayak ombak asli"): (1) gelombang laut bergulung (Gerstner) yang makin tinggi mendekati pantai lalu pecah berbuih; (2) **sapuan ombak** (swash) berupa lapisan air tipis yang menjalar naik di lereng pasir lalu surut, jangkauan & waktu acak per ombak dan per titik pantai (kadang satu ombak besar), deterministik dari jam dunia sehingga semua pemain melihat ombak yang sama; (3) pasir basah gelap mengilap di bekas sapuan yang mengering pelan + sisa buih di batas sapuan; (4) suara ombak mengikuti sapuan bila sistem audio mendukung; ringan di HP (dihitung di shader, tanpa draw call berat); buktikan screenshot berurutan + frame time · Ref: 10, 42, 50
 
