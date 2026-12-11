@@ -70,9 +70,19 @@ Terbuka per pasangan pemain sesuai tahap hubungan (`16` §4). Tiap bab berisi 2�
 | H1 | Kebetulan yang Disengaja | Kenalan → Teman | Ngopi pertama, foto bareng pertama |
 | H2 | Sore di Dago | PDKT | Jalan sore, kencan, quest romantis |
 | H3 | Nyatain Perasaan | Pacaran | Nembak & jadian 💗 |
-| H4 | Cincin dari Braga | Tunangan | Pilih cincin bersama, lamaran |
-| H5 | Hari Bahagia | Menikah | Urus berkas, anggaran, pernikahan & bulan madu |
-| H6 | Keluarga Kecil | Orang Tua (opsional, `17`) | Anak pertama |
+| H4 | **Jarak & Rindu** | Pacaran (wajib sekali per pasangan, ADR-052) | Salah satu dapat dinas ke **Kota Rantau**: LDR sungguhan sampai tugas dinasnya beres, lalu ketemu lagi di stasiun/bandara |
+| H5 | Cincin dari Braga | Tunangan | Pilih cincin bersama, lamaran |
+| H6 | Hari Bahagia | Menikah | Urus berkas, anggaran, pernikahan & bulan madu |
+| H7 | Keluarga Kecil | Orang Tua (opsional, `17`) | Anak pertama |
+
+### Jarak & Rindu: LDR (ADR-052)
+Pasangan benar-benar **tidak bisa bertemu** selama satu pemain dinas, walau main di game yang sama.
+- **Kota Rantau**: dunia terpisah (peta & instance server sendiri). Pemain yang dinas pindah ke sana; pasangannya tetap di Bandung. Teleport, kunjungan, dan travel ke Kota Rantau **tertutup** bagi pasangannya sampai dinas selesai.
+- **Pemicu**: (1) **H4 wajib sekali** per pasangan, dimulai saat tahap Pacaran setelah keduanya punya karier; yang berangkat dipilih berdua (atau acak kalau tidak sepakat dalam 3 hari game). (2) **Dinas pilihan** berulang: tawaran dari karier (terutama Penerbangan, Teknologi, Media, Agribisnis Lv6+) yang baru bisa diterima kalau pasangan menyetujui di HP.
+- **Selesai = kerjaan beres**, bukan sekadar waktu habis: daftar tugas dinas 4–6 quest (proyek di Kota Rantau, laporan, rapat, kirim hasil). Ada batas lunak 7–14 hari game; lewat batas itu tugas dipermudah, tidak pernah gagal atau dihukum.
+- **Yang tetap bisa**: telepon & video call (P11), chat, kirim paket/surat (sampai besok pagi), foto langit yang sama (bulan/hujan meteor terlihat di kedua dunia), hitung mundur di HP.
+- **Quest pasangan yang tinggal**: rawat kebun & ternak berdua sendirian, rapikan rumah, siapkan kejutan penyambutan.
+- **Ketemu lagi**: cutscene berdua di Stasiun Bandung/Bandara Husein + foto Album + bonus hubungan + gelar "Setia Menanti". Tanpa penurunan poin hubungan selama LDR.
 
 - Momen penting (kenalan, jadian, lamaran) otomatis difoto ke **Album** kedua pemain; foto ini juga bahan "video perjalanan cinta" di resepsi (`16` §4).
 

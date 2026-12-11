@@ -81,6 +81,14 @@ Sistem toko generik dan data-driven (`shops.json`):
 | 🌾 **Agribisnis** | Lembang | Buruh Tani → Mandor → … → Eksportir | Sortir hasil panen |
 | 🧭 **Pariwisata** | Alun-alun | Pemandu → … → Pemilik Agen Wisata | Kuis Bandung |
 | 📚 **Pendidikan** | Kampus/Sekolah | Guru Les → … → Kepala Sekolah | Bantu murid (soal sederhana) |
+| 🚒 **Pemadam & Relawan** | Pos Damkar | Relawan → Petugas → … → Komandan Regu | Padamkan api & evakuasi warga (tanpa korban, ADR-049) |
+| 🩺 **Kesehatan** | Puskesmas/Klinik | Kader Posyandu → Perawat → … → Kepala Puskesmas | Periksa & rawat pasien (gejala → obat) |
+| ✈️ **Penerbangan** | Bandara Husein | Staf Darat → Pramugari/Pramugara → … → Kapten Pilot | Cek pra-terbang, layani penumpang |
+| 📰 **Media** | Kantor Redaksi | Kontributor → Jurnalis → … → Pemimpin Redaksi / Kreator Top | Liputan foto & tulis berita |
+| 💻 **Teknologi** | Coworking Dago | Magang → Programmer → … → Pendiri Startup | Puzzle logika/debug |
+| 🎶 **Musik** | Braga & panggung festival | Pengamen → Band Kafe → … → Bintang Panggung | Ritme (angklung, gitar, kendang) |
+
+Ke-11 jalur memiliki **bab cerita karier** masing-masing (5–6 quest, `19` §3). Beberapa jalur (Penerbangan, Teknologi, Media, Agribisnis Lv6+) sesekali menawarkan **dinas ke Kota Rantau** yang memicu LDR (`19` §3, ADR-052).
 
 ### Contoh tabel (Kuliner)
 | Lv | Jabatan | Jam | Hari | Gaji/shift |
