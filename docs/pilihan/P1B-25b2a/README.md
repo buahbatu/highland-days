@@ -8,4 +8,4 @@ Semua gambar diambil dengan kamera game biasa (tanpa trik kamera) di deret kaki 
 
 Menapak tanah: setiap tiang berdiri di atas umpak batu yang tertanam sedikit di tanah (diuji unit), tanah di bawah tapak diratakan generator, dan celah tanggung di depan rumah terisi halaman tanah (P1B-28).
 
-Ujung halaman tanah masih berakhir di rumput; jaringan gang yang menyambungkannya ke jalan dikerjakan sekali jalan di P1B-30.
+Sejak P1B-25b2b ujung barat halaman tanah tersambung ke gang kos Dago dan jalan raya; perapian jaringan gang menyeluruh dikerjakan sekali jalan di P1B-30.
