@@ -43,11 +43,11 @@ Pak RT memberi daftar **paket (bundle)** yang dikumpulkan **bersama seluruh pema
 Target **100+**, dalam kategori: Bertani, Ternak, Ekonomi, Karier, Hubungan, Keluarga, Eksplorasi, Koleksi, Festival, Rahasia, dan **Berdua** (khusus co-op).
 
 Contoh:
-- "Bucin Level 1": berinteraksi romantis 100 kali
+- "Hati yang Hangat": berinteraksi romantis 100 kali
 - "Juragan Stroberi": jual 1.000 stroberi
 - "Lunas!": lunasi KPR
 - "Kita Sudah Sejauh Ini": main bersama 100 jam
-- "Wkwk": ditolak 10 kali saat mau meluk 😂
+- "Pantang Menyerah": ditolak 10 kali saat mau memeluk
 
 ## 5. Aspirasi
 Lihat `16` §3. Setiap aspirasi punya 4 tingkat, dan tingkat terakhir memberi item/gelar unik.

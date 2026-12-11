@@ -3,7 +3,7 @@
 ## 1. Prinsip
 - Warga punya **jadwal**, **kesukaan**, **ulang tahun**, dan **cerita pribadi** (heart events).
 - **Tidak bisa dipacari** (romansa hanya antar pemain). NPC adalah teman, keluarga, dan komunitas.
-- Dialog memakai bahasa Indonesia santai dengan logat Sunda ("Punten", "Mangga", "Euy", "Atuh").
+- Dialog memakai bahasa Indonesia santai dengan logat Sunda ("Punten", "Mangga", "Euy", "Atuh"). **Tanpa bahasa alay** (keputusan user 2026-12-11): tanpa singkatan gaul berlebihan (wkwk, bucin, anjay, gws), huruf diulang-ulang, atau emoji di teks; santai tapi wajar seperti obrolan warga sungguhan. Teks sistem (misi, hadiah, pencapaian, notifikasi) memakai istilah yang lazim di game: singkat, jelas, konsisten (mis. "Misi Selesai!", "Naik Level!", "Pencapaian Terbuka").
 - **Semua NPC fiksi** (ADR-043): tidak ada NPC yang meniru orang sungguhan, tidak ada keluarga pemain. NPC sama untuk semua pemain di satu server (jadwal & posisi dijalankan server, P6-05), tetapi **pertemanan dengan NPC dihitung per pemain**.
 
 ## 2. Pemeran Awal (placeholder, nama bisa diganti)

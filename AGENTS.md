@@ -80,7 +80,7 @@ Format baris task:
 - **Logika murni terpisah dari Phaser** (`src/systems/*/logic.ts`), wajib ada unit test.
 - **Semua perubahan state lewat Command** (`docs/02-arsitektur.md` §4). Ini wajib supaya multiplayer bisa jalan.
 - **Angka balancing** hanya di `src/config/balance.ts`.
-- **Teks UI & dialog** pakai Bahasa Indonesia (boleh logat Sunda). **Identifier kode** pakai Bahasa Inggris.
+- **Teks UI & dialog** pakai Bahasa Indonesia (boleh logat Sunda), memakai **bahasa yang lazim di game** (Misi, Hadiah, Naik Level, Pencapaian Terbuka; judul singkat & jelas) dan **tanpa bahasa alay** (wkwk, bucin, huruf diulang, emoji di teks). **Identifier kode** pakai Bahasa Inggris.
 - **Tanpa kekerasan, tanpa hukuman berat** (lihat pilar di `docs/00-visi.md`).
 - **Jangan** pakai aset hasil rip dari Harvest Moon/Stardew/Sims. Setiap aset baru wajib dicatat di `CREDITS.md`.
 - **Jangan** commit secret. Semua kunci rahasia lewat env (`.env.local`, Vercel env).
