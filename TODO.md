@@ -20,7 +20,7 @@
 
 | Fase | Nama | Versi | Selesai | Total | Status |
 |---|---|---|---|---|---|
-| P0 | Setup Proyek & Otomasi | v0.1 | 16 | 17 | 🟡 |
+| P0 | Setup Proyek & Otomasi | v0.1 | 17 | 17 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
 | P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 86 | 92 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 19 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **143** | **338** | |
+| **Total** | | | **144** | **338** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,7 +70,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P0-17 Percepat tes tanpa mengurangi cakupan (mulai 2026-12-11)
+**Sedang dikerjakan:** —
 **Task berikutnya:** P1B-25 (variasi rumah), P1B-22 (gerak mulus di HP), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (paving segi lima), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
@@ -92,7 +92,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 - [x] **P0-12** GitHub Actions CI (`verify`) + deploy Preview/Production otomatis + smoke test URL + rollback · Ref: 51, 50 · ✅ 2026-11-23 · CI verify+deploy hijau; production https://highland-days.vercel.app; preview terlindungi + smoke via bypass; baseline Linux; rollback dipasang tapi belum pernah terpicu
 - [x] **P0-13** Jalankan `npm run setup` end-to-end → push pertama → title screen online di Vercel (dibuktikan smoke E2E ke URL production) · Ref: 51 · ✅ 2026-11-23 · setup e2e 12 ok idempotent; 20 commit & run CI oleh akun buahbatu (global tetap satuteknologi-id); CI hijau 0 warning; smoke production 4/4 + screenshot dinilai
 - [x] **P0-16** **Hemat kuota Vercel: aset berat dilayani Cloudflare Pages** (pertanyaan user 2026-12-10: Fast Data Transfer 36 GB / 100 GB per 30 hari; user minta dipindah sekarang, bukan saat rilis): (1) tekstur/model/audio diunggah CI ke proyek Cloudflare Pages `highland-days-aset` (tanpa biaya transfer keluar), game & HTML tetap di Vercel; alamat aset ditanam saat build (`VITE_ASSET_ORIGIN`), service worker ikut menyimpan aset dari asal itu; (2) aset ber-hash `?v=` di-cache 1 tahun `immutable`; (3) smoke test deploy preview hanya desktop, deploy preview dilewati untuk push ringan/hijau; (4) gagal smoke di production → game & aset di-rollback bersama; ADR-047 · Ref: 51, 04, 01 · ✅ 2026-12-11 · aset dari highland-days-aset.pages.dev; smoke preview lolos (header bypass hanya ke Vercel)
-- [~] **P0-17** **Percepat tes tanpa mengurangi cakupan** (permintaan user 2026-12-11: "test kita lumayan lama, ada cara biar lebih cepat tanpa mempengaruhi kualitas?"; ukuran awal: 235 E2E desktop × rata-rata 12 dtk = ±48 menit kerja, ±16 menit dengan 3 worker di i7-2600): (1) satu dunia dipakai bersama per berkas spec (game dibuka sekali, keadaan direset lewat API antar tes; tes tetap sama), target −30–40%; (2) cache browser Playwright + paket sistem di CI (tanpa pasang ulang per bagian, sekaligus bebas gangguan apt); (3) CI dijalankan satu per satu agar tidak saling antre jatah 20 job; (4) merge ke `main` lebih sering agar `e2e:affected` hanya menjalankan spec terdampak; dilarang: mengurangi tes, menurunkan resolusi screenshot, melonggarkan toleransi; buktikan waktu sebelum/sesudah lokal & CI · Ref: 50, 51 · mulai 2026-12-11
+- [x] **P0-17** **Percepat tes tanpa mengurangi cakupan** (permintaan user 2026-12-11: "test kita lumayan lama, ada cara biar lebih cepat tanpa mempengaruhi kualitas?"; ukuran awal: 235 E2E desktop × rata-rata 12 dtk = ±48 menit kerja, ±16 menit dengan 3 worker di i7-2600): (1) satu dunia dipakai bersama per berkas spec (game dibuka sekali, keadaan direset lewat API antar tes; tes tetap sama), target −30–40%; (2) cache browser Playwright + paket sistem di CI (tanpa pasang ulang per bagian, sekaligus bebas gangguan apt); (3) CI dijalankan satu per satu agar tidak saling antre jatah 20 job; (4) merge ke `main` lebih sering agar `e2e:affected` hanya menjalankan spec terdampak; dilarang: mengurangi tes, menurunkan resolusi screenshot, melonggarkan toleransi; buktikan waktu sebelum/sesudah lokal & CI · Ref: 50, 51 · ✅ 2026-12-11 · akar masalah: snapshot goyah selalu diulang karena antrean GPU SwiftShader → batas 3 frame di antrean + freeze menunggu streaming & GPU (ADR-051); CI E2E total 10,3–10,8 rb dtk vs 15,2–16,7 rb (−33–39 %), bagian terlama 939 vs 1258–1567 dtk, tes goyah 5+ → 1 per run, tanpa mengurangi tes; rencana (1)–(4) tidak lagi diperlukan
 
 **Kriteria selesai P0:** `npm run verify` hijau; push ke `main` otomatis memakai akun proyek ini, lolos CI, dan ter-deploy; smoke E2E ke URL production lolos. User hanya mengisi token di `.env.local`.
 
