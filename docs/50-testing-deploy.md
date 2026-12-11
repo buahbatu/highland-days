@@ -110,8 +110,23 @@ Skenario minimal per fase dicantumkan di kriteria selesai fase di `TODO.md`, dan
 
 Diukur otomatis oleh `e2e/perf.spec.ts` (CPU throttling ×4 untuk meniru HP), lalu dilaporkan di akhir fase.
 
+### Pengukur performa `?fps=1` (P1B-22a)
+Bisa dibuka di **Production** (beda dari `?debug=1` yang dikunci): panel kecil di bawah tombol kiri atas berisi FPS & ms rata-rata, **p95** frame time, **kerja** CPU per frame (update + gambar), jumlah **sentakan** (> 50 ms) & yang terlama, serta penyebabnya: **bangun area** (potongan dunia dibangun), **susun shader** (program GPU baru), **lainnya**. Jendela 300 frame terakhir; hitungan sentakan dimulai ulang setiap selesai masuk area (layar loading tidak dihitung). Logika murni `src/debug/perf.ts` (`PerfRecorder`, selalu mencatat, tanpa alokasi per frame), angka `PERF` di `config/graphics.ts`, panel `src/ui/debug/PerfPanel.tsx`, hook tes `__BB__.perf()`.
+
+**Angka dasar 2026-12-12** (sebelum P1B-22b–d; Chromium + GPU laptop, layar Pixel 7 mendatar, Bandung kota, CPU diperlambat ×4 lewat CDP untuk meniru HP menengah; 5 dtk per fase):
+
+| Fase | Tingkat | FPS | ms rata | p95 | kerja CPU/frame | sentakan |
+|---|---|---|---|---|---|---|
+| desktop tanpa perlambatan, jalan 20 dtk | Tinggi | 60 | 16,7 | 16,7 | 7,2 | 17 (area 9, shader 7) |
+| HP ×4 diam | Rendah | 21 | 46,5 | 50 | 29,7 | 11 |
+| HP ×4 jalan | Rendah | 12 | 81,7 | 66,6 | 61,5 | 18 (area 3) |
+| HP ×4 lari | Rendah | 9 | 109,7 | 183,4 | 86,2 | 27 (area 6) |
+| HP ×4 jalan + lari 20 dtk | Seimbang | 10 | 100,2 | 66,8 | 102,5 | 117 (area 7) |
+
+Kesimpulan profil CPU (sampling, dipetakan lewat sourcemap): **beban HP ada di CPU, bukan efek grafis** (tingkat Rendah hampir sama berat dengan Seimbang). Saat bergerak 60–70% waktu habis untuk **membangun mesh tanah potongan area baru di thread utama** (`splatBlend`, `buildTerrain`, `lerpWeights`, `flowField`, `quadBlend`, `shoreSurface`, `touchingQuads`; satu potongan ±0,3–0,4 dtk di ×4). Saat diam ±20% habis untuk **pencarian sumber suara terdekat tiap frame** (`nearest` di `systems/audio/logic.ts`, dipanggil `cueSound`), sisanya `updateMatrixWorld`/`traverse` Three.js. Sasaran P1B-22b: data tanah dipanggang saat `npm run world` atau dibangun di Web Worker + dicicil, sumber suara dicari dengan grid/berkala, tanpa menurunkan tampilan.
+
 ## 7. Mode Debug
-URL `?debug=1` mengaktifkan: overlay FPS, collision, grid, tombol cheat (tambah uang, majukan hari, ganti musim/cuaca, unlock tahap). **Dinonaktifkan** di build produksi kecuali untuk akun A (dev).
+URL `?debug=1` mengaktifkan (untuk angka performa di Production pakai `?fps=1`, §6): overlay FPS, collision, grid, tombol cheat (tambah uang, majukan hari, ganti musim/cuaca, unlock tahap). **Dinonaktifkan** di build produksi kecuali untuk akun A (dev).
 
 **Status (P1-11):** panel kanan atas (FPS & ms rata-rata 0,5 dtk, draw call, segitiga, area, posisi, petak, tinggi; diperbarui 4×/dtk) + overlay 3D yang bisa dinyalakan/dimatikan: **Grid** (garis putih per petak mengikuti tinggi tanah) dan **Kolisi** (kotak tabrakan merah, tepi tebing oranye, tangga kuning, petak air dalam biru, kotak badan pemain kuning). Aktif di dev, build test, & Vercel **Preview**; build **Production** dikunci lewat `__DEBUG_ALLOWED__` (`VERCEL_ENV !== 'production'`, `vite.config.ts`). Pengecualian akun A & tombol cheat menyusul setelah ada login/sistem waktu. Kode: logika murni `src/debug/logic.ts`, overlay `src/debug/overlay.ts`, panel `src/ui/debug/DebugPanel.tsx`, angka `DEBUG` (`config/world.ts`). Hook tes: `__BB__.debug()`.
 
