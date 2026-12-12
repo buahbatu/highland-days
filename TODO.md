@@ -22,7 +22,7 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 17 | 17 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 97 | 107 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 98 | 107 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 15 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 23 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **155** | **360** | |
+| **Total** | | | **156** | **360** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,7 +70,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-22c1 Tes kecepatan perangkat, tingkat awal & Batas FPS (mulai 2026-12-12)
+**Sedang dikerjakan:** P1B-22c2 Penyelamat kualitas otomatis (mulai 2026-12-12)
 **Task berikutnya:** P1B-22c2–e (HP mulus: penyelamat kualitas otomatis, langkah waktu tetap, laporan performa anonim), P1B-27 (papan nama toko), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (semua paving jadi segi lima), P1B-30 (tata kota realistis sekali jalan: jalan bermarka & trotoar, kampung organik tapi tertata), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
@@ -230,8 +230,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-22a** **HP mulus (1/5): pengukur performa di Production** (dipecah 2026-12-12 dari P1B-22 karena >400 baris; komplain user 2026-12-10, Note 20 Ultra: "gerak patah2 itu akibat sinyal atau apa"; laporan tester 2026-12-12: "di HP cukup berat"): `?fps=1` membuka panel kecil di Production (FPS, ms rata-rata, p95, jumlah sentakan >50 ms + penyebab: bangun area, susun shader, lainnya), pencatat sentakan sebagai logika murni + hook tes; angka dasar di emulasi HP (CPU diperlambat ×4) dicatat di `50` §6 sebagai pembanding 22b–22d · Ref: 50 · ✅ 2026-12-12 · panel `?fps=1` + profil CPU: beban HP = bangun mesh tanah saat bergerak & cari suara terdekat tiap frame; CI 48886296714 hijau + 6 snapshot Linux
 - [x] **P1B-22b1** **HP mulus (2a/5): bangun potongan area di Web Worker** (dipecah 2026-12-12 dari P1B-22b karena >400 baris; sasaran utama profil 22a, `50` §6: mesh tanah potongan area dibangun di thread utama saat bergerak = 60–70% CPU di HP ×4): Worker menyimpan salinan data area dari JSON potongan yang sama, menghitung data mesh tanah, bedengan, air & hiasan (fungsi murni yang sudah ada, hasil identik) lalu mengirim typed array (transfer, tanpa salin); thread utama hanya merakit mesh + prop; layar loading tetap menunggu potongan awal; tampilan identik (snapshot tidak berubah); buktikan kerja CPU/frame & sentakan saat berjalan turun (`?fps=1`, HP ×4) · Ref: 50 · ✅ 2026-12-12 · HP ×4 jalan 61,5 → 32 ms/frame, lari 86,2 → 44,8 ms; ADR-053; snapshot tak berubah; CI 48903959511 hijau
 - [x] **P1B-22b2** **HP mulus (2b/5): suara, shader & alokasi** · pencarian sumber suara air terdekat tiap frame (±20% CPU saat diam) → grid spasial/berkala dengan hasil sama; semua shader (siang/malam/lampu, efek tiap tingkat) disusun di layar loading; tanpa alokasi per frame di jalur panas; buktikan p95 & sentakan sebelum/sesudah (22a) · Ref: 42, 50 · ✅ 2026-12-12 · HP ×4 diam 20 → 41, jalan 20 → 37, lari 14 → 33 FPS; objek diam dibekukan (ADR-054); snapshot tak berubah; CI 48916463553 hijau
-- [~] **P1B-22c1** **HP mulus (3a/5): tes kecepatan perangkat, tingkat awal & Batas FPS** (dipecah 2026-12-12 dari P1B-22c karena >400 baris) · tes kecepatan GPU/CPU singkat di layar persiapan sebelum unduhan + nama GPU → tingkat awal (hanya bisa menurunkan; iPhone tak melaporkan RAM), disimpan per GPU; pilihan **Batas FPS** Otomatis/30/60 di Pengaturan (Otomatis: 30 perangkat lemah, 60 HP, tanpa batas PC); tes unit + E2E · Ref: 50, 04 (ADR-055) · mulai 2026-12-12
-- [ ] **P1B-22c2** **HP mulus (3b/5): penyelamat kualitas otomatis** · saat main turun bertahap dari efek termahal yang paling tak terlihat di layar kecil (SSAO → resolusi → kehalusan bayangan → kepadatan hiasan jauh), naik lagi saat stabil; tekstur, model & cahaya tetap; buktikan frame time + screenshot pembanding (tanpa burik) · Ref: 50
+- [x] **P1B-22c1** **HP mulus (3a/5): tes kecepatan perangkat, tingkat awal & Batas FPS** (dipecah 2026-12-12 dari P1B-22c karena >400 baris) · tes kecepatan GPU/CPU singkat di layar persiapan sebelum unduhan + nama GPU → tingkat awal (hanya bisa menurunkan; iPhone tak melaporkan RAM), disimpan per GPU; pilihan **Batas FPS** Otomatis/30/60 di Pengaturan (Otomatis: 30 perangkat lemah, 60 HP, tanpa batas PC); tes unit + E2E · Ref: 50, 04 (ADR-055) · ✅ 2026-12-12 · tes ±0,4 dtk sekali per GPU, hanya menurunkan tingkat; Batas FPS di Pengaturan; 3 snapshot Linux menu grafis; CI 48919496713 hijau
+- [~] **P1B-22c2** **HP mulus (3b/5): penyelamat kualitas otomatis** · saat main turun bertahap dari efek termahal yang paling tak terlihat di layar kecil (SSAO → resolusi → kehalusan bayangan → kepadatan hiasan jauh), naik lagi saat stabil; tekstur, model & cahaya tetap; buktikan frame time + screenshot pembanding (tanpa burik) · Ref: 50 · mulai 2026-12-12
 - [ ] **P1B-22d** **HP mulus (4/5): gerak & kamera langkah waktu tetap + interpolasi** · simulasi gerak dengan langkah tetap, tampilan diinterpolasi, jadi tetap mulus walau frame naik-turun; tes logika + E2E · Ref: 50
 - [ ] **P1B-22e** **HP mulus (5/5): laporan performa anonim** · tiap sesi mengirim ringkasan (FPS rata-rata, p95, sentakan, tingkat kualitas, tipe GPU, area; tanpa data pribadi, bisa dimatikan di Pengaturan) supaya masalah HP tester terlihat tanpa perlu ditanya; ringkasan untuk backoffice (P6B) · Ref: 50, 32
 - [x] **P1B-24** **Jembatan presisi mengikuti garis jalan** (komplain user 2026-12-11, screenshot jembatan kayu miring terhadap jalan setapak: "kenapa masih banyak jembatan yang tidak presisi sesuai garis jalan"): jembatan otomatis (`autoBridges` di `bake.ts`) selalu lurus sumbu x/y padahal jalan menyeberang miring → jembatan berorientasi bebas (sudut = arah ruas jalan, pusat & panjang dari titik masuk/keluar air + pijakan), model, tinggi pijakan (`bridgeAt`/`deckAt`), pegangan & tabrakan ikut berputar; ujung jembatan menyatu dengan jalan di kedua tepi; uji unit (semua jembatan di semua peta: sumbu jembatan sejajar ruas jalan ≤ 2°, ujung di atas jalan) + E2E berjalan menyeberang jembatan miring + snapshot · Ref: 10, 42 · ✅ 2026-12-11 · jembatan berorientasi bebas + bridgeGuide, 4 jembatan diluruskan, uji semua area, CI 48678239575 hijau
