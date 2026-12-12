@@ -22,12 +22,12 @@
 |---|---|---|---|---|---|
 | P0 | Setup Proyek & Otomasi | v0.1 | 17 | 17 | ✅ |
 | P1 | Fondasi Dunia 2.5D & Gerak | v0.1 | 27 | 27 | ✅ |
-| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 99 | 107 | 🟡 |
+| P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 101 | 107 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
 | P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 15 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 11 | ⬜ |
-| P5 | Akun Publik & Server Dunia | v0.3 | 0 | 11 | ⬜ |
+| P5 | Akun Publik & Server Dunia | v0.3 | 1 | 11 | 🟡 |
 | P6 | Dunia Online Bersama (MMO ringan) | v0.3 | 0 | 13 | ⬜ |
 | P6B | Keamanan, Komunitas & Backoffice | v0.3 | 0 | 9 | ⬜ |
 | P7 | Karakter & Outfit | v0.4 | 0 | 9 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 23 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **157** | **360** | |
+| **Total** | | | **160** | **360** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,8 +70,8 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** P1B-22d Gerak langkah waktu tetap + interpolasi (mulai 2026-12-12)
-**Task berikutnya:** P1B-22e (HP mulus: laporan performa anonim), P1B-27 (papan nama toko), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (semua paving jadi segi lima), P1B-30 (tata kota realistis sekali jalan: jalan bermarka & trotoar, kampung organik tapi tertata), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
+**Sedang dikerjakan:** —
+**Task berikutnya:** P1B-27 (papan nama toko), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (semua paving jadi segi lima), P1B-30 (tata kota realistis sekali jalan: jalan bermarka & trotoar, kampung organik tapi tertata), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
 
@@ -232,8 +232,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-22b2** **HP mulus (2b/5): suara, shader & alokasi** · pencarian sumber suara air terdekat tiap frame (±20% CPU saat diam) → grid spasial/berkala dengan hasil sama; semua shader (siang/malam/lampu, efek tiap tingkat) disusun di layar loading; tanpa alokasi per frame di jalur panas; buktikan p95 & sentakan sebelum/sesudah (22a) · Ref: 42, 50 · ✅ 2026-12-12 · HP ×4 diam 20 → 41, jalan 20 → 37, lari 14 → 33 FPS; objek diam dibekukan (ADR-054); snapshot tak berubah; CI 48916463553 hijau
 - [x] **P1B-22c1** **HP mulus (3a/5): tes kecepatan perangkat, tingkat awal & Batas FPS** (dipecah 2026-12-12 dari P1B-22c karena >400 baris) · tes kecepatan GPU/CPU singkat di layar persiapan sebelum unduhan + nama GPU → tingkat awal (hanya bisa menurunkan; iPhone tak melaporkan RAM), disimpan per GPU; pilihan **Batas FPS** Otomatis/30/60 di Pengaturan (Otomatis: 30 perangkat lemah, 60 HP, tanpa batas PC); tes unit + E2E · Ref: 50, 04 (ADR-055) · ✅ 2026-12-12 · tes ±0,4 dtk sekali per GPU, hanya menurunkan tingkat; Batas FPS di Pengaturan; 3 snapshot Linux menu grafis; CI 48919496713 hijau
 - [x] **P1B-22c2** **HP mulus (3b/5): penyelamat kualitas otomatis** · saat main turun bertahap dari efek termahal yang paling tak terlihat di layar kecil (SSAO → resolusi → kehalusan bayangan → kepadatan hiasan jauh), naik lagi saat stabil; tekstur, model & cahaya tetap; buktikan frame time + screenshot pembanding (tanpa burik) · Ref: 50 · ✅ 2026-12-12 · layar besar 16 → 37 (SSAO mati) → 84 FPS, tampilan nyaris sama; ADR-056; snapshot langkah terberat; CI 48922821236 hijau
-- [~] **P1B-22d** **HP mulus (4/5): gerak & kamera langkah waktu tetap + interpolasi** · simulasi gerak dengan langkah tetap, tampilan diinterpolasi, jadi tetap mulus walau frame naik-turun; tes logika + E2E · Ref: 50 · mulai 2026-12-12
-- [ ] **P1B-22e** **HP mulus (5/5): laporan performa anonim** · tiap sesi mengirim ringkasan (FPS rata-rata, p95, sentakan, tingkat kualitas, tipe GPU, area; tanpa data pribadi, bisa dimatikan di Pengaturan) supaya masalah HP tester terlihat tanpa perlu ditanya; ringkasan untuk backoffice (P6B) · Ref: 50, 32
+- [x] **P1B-22d** **HP mulus (4/5): gerak & kamera langkah waktu tetap + interpolasi** · simulasi gerak dengan langkah tetap, tampilan diinterpolasi, jadi tetap mulus walau frame naik-turun; tes logika + E2E · Ref: 50 · ✅ 2026-12-12 · gerak per langkah 1/60 dtk + interpolasi tampilan (ADR-057); CI 48970405312 hijau
+- [x] **P1B-22e** **HP mulus (5/5): laporan performa anonim** · tiap sesi mengirim ringkasan (FPS rata-rata, p95, sentakan, tingkat kualitas, tipe GPU, area; tanpa data pribadi, bisa dimatikan di Pengaturan) supaya masalah HP tester terlihat tanpa perlu ditanya; ringkasan untuk backoffice (P6B) · Ref: 50, 32 · ✅ 2026-12-12 · tabel perf_reports insert-only + view ringkasan, hapus > 90 hari, bisa dimatikan di Pengaturan (ADR-058); CI 48970405312 hijau
 - [x] **P1B-24** **Jembatan presisi mengikuti garis jalan** (komplain user 2026-12-11, screenshot jembatan kayu miring terhadap jalan setapak: "kenapa masih banyak jembatan yang tidak presisi sesuai garis jalan"): jembatan otomatis (`autoBridges` di `bake.ts`) selalu lurus sumbu x/y padahal jalan menyeberang miring → jembatan berorientasi bebas (sudut = arah ruas jalan, pusat & panjang dari titik masuk/keluar air + pijakan), model, tinggi pijakan (`bridgeAt`/`deckAt`), pegangan & tabrakan ikut berputar; ujung jembatan menyatu dengan jalan di kedua tepi; uji unit (semua jembatan di semua peta: sumbu jembatan sejajar ruas jalan ≤ 2°, ujung di atas jalan) + E2E berjalan menyeberang jembatan miring + snapshot · Ref: 10, 42 · ✅ 2026-12-11 · jembatan berorientasi bebas + bridgeGuide, 4 jembatan diluruskan, uji semua area, CI 48678239575 hijau
 - [x] **P1B-25a** **Variasi rumah tapak: kit modular + varian per kavling** (bagian 1 dari P1B-25, pertanyaan user 2026-12-11: "model2 rumah juga nanti bakal lebih banyak dan bervariasi kan ya? gak monoton cuma beda warna"): denah kotak/L/dua massa, atap pelana/limasan/miring sepihak/datar, teras dak, balkon besi, carport, pagar besi/tembok + gerbang, kanopi jendela, 4 gaya jendela (nako, kupu-kupu, kaca lebar, krepyak), warna dari palet; dipilih acak terkendali per kavling (benih) sehingga tetangga tidak kembar; tanpa z-fighting (`faces.test.ts`); render pembanding dinilai user dulu; frame time HP dibuktikan · Ref: 10, 42, 14 · mulai 2026-12-11 · render pembanding disetujui user 2026-12-11 ("rumahnya udah oke") · ✅ 2026-12-11 · kit massa (kotak/L/dua massa) + atap miring, teras/balkon/carport, pagar+gerbang, kanopi, 4 jendela; varian benih tanpa kembar; frame time HP setara; CI 48724071312 hijau + 39 snapshot Linux
 - [x] **P1B-26** **Neonbox toko padam di siang hari** (komplain user 2026-12-11, screenshot "Pulsa" jam 14:50: "pulsa kalo pagi kenapa ga mati neonbox nya"): huruf neonbox kini bercahaya tetap (emissive konstan), tidak ikut sistem nyala malam; ikutkan ke `applyGlow` (padam siang, menyala saat senja/malam seperti jendela & lampu), snapshot siang/malam dibandingkan · Ref: 42, 50 · ✅ 2026-12-11 · huruf neonbox ikut `applyGlow` (padam siang, menyala senja/malam), E2E siang=0 malam>0,4, CI 48718504086 hijau
@@ -316,7 +316,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 ---
 
 ## P5 · Akun Publik & Server Dunia (ADR-043)
-- [ ] **P5-01** Setup Supabase otomatis lewat `npm run setup` (buat project, keys → `.env.local`, `supabase link`, migrasi awal) · Ref: 32, 51
+- [x] **P5-01** Setup Supabase otomatis lewat `npm run setup` (buat project, keys → `.env.local`, `supabase link`, migrasi awal) · Ref: 32, 51 · ✅ 2026-12-12 · dimajukan atas keputusan user untuk P1B-22e; project Singapura, auth daftar ditutup, migrasi 001-002, env Vercel lewat REST API
 - [ ] **P5-02** **Kode undangan & redeem**: tabel kode (batas pakai, kedaluwarsa, pembuat), tukar kode saat daftar, tes · Ref: 32
 - [ ] **P5-03** Daftar (kode + email + password + konfirmasi 18+) & login + lupa password + rate limit · Ref: 32, 40
 - [ ] **P5-04** RLS + uji akses (pemain hanya bisa mengubah datanya sendiri) · Ref: 32
