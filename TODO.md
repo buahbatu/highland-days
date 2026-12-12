@@ -25,7 +25,7 @@
 | P1B | Fondasi Dunia Baru (grafik realistis PBR, medan mulus, pulau) | v0.1 | 96 | 106 | 🟡 |
 | P1C | Rancang Ulang: Game Publik Satu Dunia | v0.1 | 7 | 7 | ✅ |
 | P2 | Waktu, Cuaca & Save Lokal | v0.1 | 7 | 11 | 🟡 |
-| P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 14 | ⬜ |
+| P3 | Pertanian, Ternak & Inventory | v0.2 | 0 | 15 | ⬜ |
 | P4 | Ekonomi, Toko & Karier Dasar | v0.2 | 0 | 11 | ⬜ |
 | P5 | Akun Publik & Server Dunia | v0.3 | 0 | 11 | ⬜ |
 | P6 | Dunia Online Bersama (MMO ringan) | v0.3 | 0 | 13 | ⬜ |
@@ -40,7 +40,7 @@
 | P14 | Keluarga & Anak | v0.11 | 0 | 9 | ⬜ |
 | P15 | Festival, Event & Endgame | v0.12 | 0 | 23 | ⬜ |
 | P16 | Polish & Rilis v1.0 | v1.0 | 0 | 11 | ⬜ |
-| **Total** | | | **154** | **358** | |
+| **Total** | | | **154** | **359** | |
 
 Status: ⬜ belum · 🟡 berjalan · ✅ selesai
 
@@ -70,7 +70,7 @@ AI menulis mode yang disarankan di baris **⏭️ Berikutnya** setiap laporan, d
 | P15 | 🟢 | P15-02 ulang tahun & anniversary (kejutan tersembunyi) |
 | P16 | 🟢 | P16-05 optimasi performa, P16-08 E2E & perf di CI, P16-10 rilis |
 
-**Sedang dikerjakan:** —
+**Sedang dikerjakan:** P1B-22b2 Suara, shader & alokasi (mulai 2026-12-12)
 **Task berikutnya:** P1B-22b2–e (HP mulus: suara/shader/alokasi, kualitas adaptif & 30/60 fps, langkah waktu tetap, laporan performa anonim), P1B-27 (papan nama toko), P1B-23 (ombak pantai realistis), P1B-18 (dermaga), P1B-07c (semua paving jadi segi lima), P1B-30 (tata kota realistis sekali jalan: jalan bermarka & trotoar, kampung organik tapi tertata), P1B-08 (karakter VRoid), P2-06 (efek cuaca)
 
 ---
@@ -229,7 +229,7 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [x] **P1B-21b** **Tepi bayangan berbintik & berkedip saat bergerak** (komplain user 2026-12-11, crop bangunan biru Buahbatu malam: "ini masih kedip2 nih"): bayangan lembut three (PCF) hanya 5 sampel diputar noise layar (`interleavedGradientNoise(gl_FragCoord)`), pola menempel di layar sehingga berkilau saat kamera/karakter bergerak; ganti sampel tetap lebih rapat (filter keras GPU 3×3/4×4) yang halus & stabil, biaya dicek per tingkat kualitas; screenshot dekat + beberapa frame bergerak sebelum/sesudah; **diperluas** (komplain lanjutan 2026-12-11, crop lis atap gedung biru: "ini masih kedip2 lho", "kerjain yang serius"): z-fighting di semua prop kotak (atap datar pelat ↔ parapet & sudut parapet, kusen jendela, kanopi pintu, AC, lisplang atap perisai, tangga, papan pengumuman, warung, ruangan, sekat) diperbaiki + uji permanen `faces.test.ts` (semua prop & 36 varian gedung wajib nol permukaan sebidang) · Ref: 42, 50 · ✅ 2026-12-11 · 12 tap Vogel tetap + 14 sumber z-fighting dihapus, CI 48655143758 hijau
 - [x] **P1B-22a** **HP mulus (1/5): pengukur performa di Production** (dipecah 2026-12-12 dari P1B-22 karena >400 baris; komplain user 2026-12-10, Note 20 Ultra: "gerak patah2 itu akibat sinyal atau apa"; laporan tester 2026-12-12: "di HP cukup berat"): `?fps=1` membuka panel kecil di Production (FPS, ms rata-rata, p95, jumlah sentakan >50 ms + penyebab: bangun area, susun shader, lainnya), pencatat sentakan sebagai logika murni + hook tes; angka dasar di emulasi HP (CPU diperlambat ×4) dicatat di `50` §6 sebagai pembanding 22b–22d · Ref: 50 · ✅ 2026-12-12 · panel `?fps=1` + profil CPU: beban HP = bangun mesh tanah saat bergerak & cari suara terdekat tiap frame; CI 48886296714 hijau + 6 snapshot Linux
 - [x] **P1B-22b1** **HP mulus (2a/5): bangun potongan area di Web Worker** (dipecah 2026-12-12 dari P1B-22b karena >400 baris; sasaran utama profil 22a, `50` §6: mesh tanah potongan area dibangun di thread utama saat bergerak = 60–70% CPU di HP ×4): Worker menyimpan salinan data area dari JSON potongan yang sama, menghitung data mesh tanah, bedengan, air & hiasan (fungsi murni yang sudah ada, hasil identik) lalu mengirim typed array (transfer, tanpa salin); thread utama hanya merakit mesh + prop; layar loading tetap menunggu potongan awal; tampilan identik (snapshot tidak berubah); buktikan kerja CPU/frame & sentakan saat berjalan turun (`?fps=1`, HP ×4) · Ref: 50 · ✅ 2026-12-12 · HP ×4 jalan 61,5 → 32 ms/frame, lari 86,2 → 44,8 ms; ADR-053; snapshot tak berubah; CI 48903959511 hijau
-- [ ] **P1B-22b2** **HP mulus (2b/5): suara, shader & alokasi** · pencarian sumber suara air terdekat tiap frame (±20% CPU saat diam) → grid spasial/berkala dengan hasil sama; semua shader (siang/malam/lampu, efek tiap tingkat) disusun di layar loading; tanpa alokasi per frame di jalur panas; buktikan p95 & sentakan sebelum/sesudah (22a) · Ref: 42, 50
+- [~] **P1B-22b2** **HP mulus (2b/5): suara, shader & alokasi** · pencarian sumber suara air terdekat tiap frame (±20% CPU saat diam) → grid spasial/berkala dengan hasil sama; semua shader (siang/malam/lampu, efek tiap tingkat) disusun di layar loading; tanpa alokasi per frame di jalur panas; buktikan p95 & sentakan sebelum/sesudah (22a) · Ref: 42, 50 · mulai 2026-12-12
 - [ ] **P1B-22c** **HP mulus (3/5): kualitas adaptif & frame stabil** · tes kecepatan 2–3 dtk di layar "Mengunduh aset game" + nama GPU → tingkat awal (bukan hanya RAM/core; iPhone tak melaporkan RAM); penyelamat otomatis turun bertahap dari efek termahal yang paling tak terlihat di layar kecil (SSAO → resolusi → kehalusan bayangan → kepadatan hiasan jauh), naik lagi saat stabil; tekstur, model & cahaya tetap; pilihan **30/60 fps** di Pengaturan (bawaan dari hasil tes) supaya frame rata & HP tidak panas; buktikan frame time + screenshot pembanding (tanpa burik) · Ref: 50
 - [ ] **P1B-22d** **HP mulus (4/5): gerak & kamera langkah waktu tetap + interpolasi** · simulasi gerak dengan langkah tetap, tampilan diinterpolasi, jadi tetap mulus walau frame naik-turun; tes logika + E2E · Ref: 50
 - [ ] **P1B-22e** **HP mulus (5/5): laporan performa anonim** · tiap sesi mengirim ringkasan (FPS rata-rata, p95, sentakan, tingkat kualitas, tipe GPU, area; tanpa data pribadi, bisa dimatikan di Pengaturan) supaya masalah HP tester terlihat tanpa perlu ditanya; ringkasan untuk backoffice (P6B) · Ref: 50, 32
@@ -287,7 +287,8 @@ Rumusan user (2026-11-26): **gameplay HM Back to Nature + The Sims & GTA + grafi
 - [ ] **P3-07** Data `crops.json` minimal 16 tanaman + sprite tahap tumbuh · Ref: 12
 - [ ] **P3-08** Kotak Kirim + penjualan saat Day Tick + ringkasan · Ref: 12, 13
 - [ ] **P3-09** Pupuk & crafting dasar (meja kerja, penyiram otomatis) · Ref: 12, 20
-- [ ] **P3-10** Ternak: kandang ayam & sapi, makan, elus, hati, produk + test; **ayam bertelur** tiap hari: telur bisa **dimasak** atau **dierami** (dimasukkan ke inkubator/dierami induk → menetas jadi anak ayam beberapa hari kemudian), permintaan user · Ref: 12
+- [ ] **P3-10** Ternak: kandang ayam & sapi, **semua hewan bisa dirawat** (makan, elus, sikat, hati; permintaan user 2026-12-12), produk + test; **sapi & kambing diperah susunya** (aksi perah, bukan muncul sendiri); **hewan mamalia bisa bunting & melahirkan** (sapi, kambing, kelinci, kuda, kucing, anjing; permintaan user 2026-12-12): pemain memilih mengawinkan, masa bunting beberapa hari game, anak lahir bisa diberi nama & tumbuh dewasa, dibatasi kapasitas kandang/rumah; **ayam bertelur** tiap hari: telur bisa **dimasak** atau **dierami** (dimasukkan ke inkubator/dierami induk → menetas jadi anak ayam beberapa hari kemudian), permintaan user · Ref: 12
+- [ ] **P3-10b** **Kuda** (permintaan user 2026-12-12: "kuda masukin … bisa di potong rambutnya … bisa jadi kendaraan / ditunggangi"): beli kuda + istal, dirawat (makan, sikat, hati), **bulu/surai dicukur** jadi produk, **ditunggangi sebagai kendaraan** (lebih cepat dari lari, bisa naik berdua dengan pasangan, turun/naik dengan tombol), bisa melahirkan (P3-10); kuda sewa wisata di Lembang & delman kota; model & animasi kuda baru dicatat di CREDITS.md · Ref: 12
 - [ ] **P3-11** Peliharaan (kucing/anjing; pemain memilih jenis & memberi nama sendiri) + mesin olahan dasar (selai, yogurt) · Ref: 12
 - [ ] **P3-11b** **Rumah penuh kucing** (keputusan user 2026-11-25): bisa punya **banyak kucing**; **beli** di pet shop → langsung diberi nama; **bawa pulang kucing kampung** (diberi makan/didekati beberapa hari) → nama baru bisa diberikan setelah **meter Nyaman** penuh (betah di rumah); kucing bisa diberi ikan (P10-01), dielus, tidur di rumah · Ref: 12
 - [ ] **P3-12** **Pohon buah musiman** (saran AI dipilih user 2026-12-11: "semuanya sikat"; pilar hubungan hangat ADR-049): mangga, rambutan, durian, jambu berbuah sesuai musim di kebun & pekarangan; buah bisa dipetik, dimakan, dijual, atau **dibagikan ke tetangga** (tetangga membalas dengan masakan/hadiah, poin kedekatan) · Ref: 12, 16

@@ -83,6 +83,7 @@ Contoh skema:
 | Kotak Kirim | Jual hasil (dibayar malam) | Sejak awal |
 | Kandang ayam | 4 → 8 → 12 ayam | Beli / upgrade |
 | Kandang sapi | 4 → 8 → 12 ternak besar | Beli / upgrade |
+| Istal kuda | 2 → 4 → 6 kuda | Beli / upgrade |
 | Greenhouse | Tanam semua musim | Proyek "Lembang Hijau" |
 | Gudang | Penyimpanan ekstra | Beli |
 | Sumur | Isi penyiram | Sejak awal |
@@ -93,15 +94,19 @@ Contoh skema:
 | Ternak | Produk | Perawatan harian |
 |---|---|---|
 | Ayam | Telur | Kasih makan, elus |
-| Sapi perah | Susu (khas Lembang 🐄) | Kasih makan, elus, sikat |
-| Kambing | Susu kambing | Kasih makan, elus |
+| Sapi perah | Susu (khas Lembang 🐄), **diperah** | Kasih makan, elus, sikat, perah |
+| Kambing | Susu kambing, **diperah** | Kasih makan, elus, perah |
 | Kelinci | Bulu | Kasih makan, elus |
 | Bebek | Telur bebek | Kasih makan, kolam |
+| Kuda | Bulu/surai hasil **cukur**; **tunggangan** | Kasih makan, elus, sikat, cukur |
 
 - Setiap ternak punya **meter sayang (0–10 hati)**. Makin tinggi hatinya, makin bagus kualitas produknya.
 - Ternak bisa diberi nama dan masuk koleksi foto.
 - Lupa memberi makan = hati turun sedikit (tidak ada ternak yang mati).
 - Festival Ternak (Seren Taun): kontes ternak dengan hadiah.
+- **Semua hewan bisa dirawat** (ternak & peliharaan). Susu sapi & kambing didapat lewat aksi **perah**.
+- **Mamalia bisa bunting & melahirkan** (sapi, kambing, kelinci, kuda, kucing, anjing): pemain memilih mengawinkan → masa bunting beberapa hari game → anak lahir, diberi nama, tumbuh dewasa. Dibatasi kapasitas kandang/istal/rumah; ayam & bebek lewat telur yang dierami.
+- **Kuda** bisa **ditunggangi** sebagai kendaraan (lebih cepat dari lari, bisa naik berdua dengan pasangan). Ada kuda sewa wisata di Lembang & delman di kota.
 
 ## 6. Mesin Olahan
 | Mesin | Input → Output | Waktu |
