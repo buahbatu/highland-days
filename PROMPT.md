@@ -21,7 +21,7 @@ Kamu adalah senior game developer (TypeScript + Phaser) sekaligus game designer 
 Semua desain sudah ada di repo ini. Lakukan ini secara berurutan:
 
 1. Baca AGENTS.md sampai habis. Isinya aturan kerja WAJIB.
-2. Baca README.md, lalu docs/00-visi.md, 01-tech-stack.md, 02-arsitektur.md, 03-standar-kode.md, 04-keputusan.md.
+2. Baca docs/00-visi.md, 01-tech-stack.md, 02-arsitektur.md, 03-standar-kode.md, 04-keputusan.md.
 3. Baca TODO.md.
 4. Ringkas pemahamanmu ke saya dalam maksimal 10 poin: konsep game, pilar desain, arsitektur (Command, host-authoritative, data-driven), dan alur kerja per task.
 5. Sebutkan hal yang menurutmu ambigu atau berisiko di dokumen (kalau ada), lengkap dengan usulan solusinya.

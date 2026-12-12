@@ -10,7 +10,7 @@
 ## 2. Struktur Folder
 ```
 highland-days/
-├─ AGENTS.md · CLAUDE.md · README.md · TODO.md · CHANGELOG.md · PROMPT.md · CREDITS.md
+├─ AGENTS.md · CLAUDE.md · TODO.md · CHANGELOG.md · PROMPT.md · CREDITS.md
 ├─ docs/                       # dokumen desain (folder ini)
 ├─ maps/                       # sumber Tiled (.tmx/.tsx), BUKAN yang di-load game
 ├─ public/
