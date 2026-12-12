@@ -5,7 +5,7 @@ Game publik dengan akun wajib, 18+, daftar memakai kode (ADR-043). Supabase meny
 ## 1. Setup Supabase
 1. Project dibuat otomatis lewat `npm run setup` (P5-01), region **Singapore**.
 2. `Project URL` & kunci publik masuk `.env.local`; service role hanya di Vercel env & secrets server dunia.
-3. Semua perubahan skema ditulis sebagai file SQL di `supabase/migrations/NNN_nama.sql` (tidak ada klik manual tanpa catatan).
+3. Semua perubahan skema ditulis sebagai file SQL di `supabase/migrations/NNN_nama.sql` (tidak ada klik manual tanpa catatan). Migrasi `001_fondasi` mencabut hak bawaan `anon`/`authenticated` atas tabel, sequence & function baru di skema `public`: setiap tabel wajib memberi `grant` + RLS secara eksplisit di migrasinya.
 4. Auth **Email + Password** dengan **konfirmasi email**. Sign up langsung dari klien **dimatikan**: pendaftaran hanya lewat function `api/register` yang memeriksa kode (§2).
 5. Paket **Free** selama uji; **Pro** saat rilis publik (backup harian, tidak di-pause, kuota lebih besar).
 
@@ -71,6 +71,11 @@ sanctions(id, user_id, kind text check (kind in ('warning','mute','suspend','ban
 wallet_ledger(id, user_id, currency text check (currency in ('coin','diamond')), delta bigint,
               reason text, source text, by_admin uuid, created_at)            -- semua perubahan diamond & koreksi admin
 admin_audit(id, admin_id, action text, target uuid, detail jsonb, reason text not null, created_at)
+
+-- performa (P1B-22e, ADR-058; anonim, tanpa user_id/IP)
+perf_reports(id, created_at, build, area, tier, relief, fps_cap, gpu, touch, screen, seconds, frames,
+             fps, p95, worst, janks, jank_area, jank_shader, jank_other)   -- dihapus otomatis > 90 hari (pg_cron)
+perf_summary  -- view harian per tingkat/GPU untuk backoffice (P6B), tidak bisa dibaca klien
 ```
 - Uang biasa (koin) tinggal di `player_saves.data`; **diamond** & semua penyesuaian admin dicatat di `wallet_ledger` supaya bisa diaudit dan dikembalikan.
 - `chat_messages` kind `nearby` hanya disimpan untuk keperluan laporan (§6).
@@ -86,6 +91,7 @@ Prinsip: **klien membaca miliknya sendiri, server & function menulis**.
 | `relationships` | baca miliknya | ditulis server dunia (alur `16`) |
 | `chat_messages`, `mailbox` | baca yang dikirim/diterima sendiri, tidak termasuk dari pemain yang diblokir | ditulis server dunia / function |
 | `reports` | buat laporan (insert), baca laporan sendiri | semua (backoffice) |
+| `perf_reports` | **insert saja** (juga `anon`, tanpa akun), tidak bisa membaca | semua (backoffice lewat `perf_summary`) |
 | `invite_codes`, `code_redemptions`, `sanctions`, `wallet_ledger`, `admin_audit`, `admins`, `world_servers` | tidak bisa (kecuali baca `world_servers` & kode undangan miliknya) | semua |
 
 ```sql
@@ -106,7 +112,8 @@ Backoffice (P6B-05) adalah aplikasi terpisah yang memanggil function admin; func
 - **Data minimal**: email, password (dikelola Supabase), tahun lahir + waktu konfirmasi 18+, nama tampilan & karakter. Tanpa nama asli, alamat, nomor HP, atau foto wajah.
 - **Persetujuan** syarat layanan & kebijakan privasi saat daftar (versi yang disetujui dicatat).
 - **Hapus akun** (P6B-06) dari pengaturan: profil & save dihapus, kavling dikembalikan, chat & voice note dianonimkan/dihapus; selesai ≤ 30 hari (ada masa batal 7 hari). **Unduh data saya** dalam JSON.
-- **Masa simpan**: chat dekat 30 hari, pesan pribadi sampai dihapus pemilik/akun, voice note 90 hari, laporan & sanksi 1 tahun setelah selesai, `admin_audit` & `wallet_ledger` 5 tahun (keperluan transaksi).
+- **Laporan performa anonim** (P1B-22e, ADR-058): FPS, p95, sentakan, tingkat grafis, nama GPU, ukuran layar, area & versi build; tanpa akun, ID perangkat, posisi, atau alamat IP (tidak disimpan di tabel). Bisa dimatikan di Pengaturan → Grafis → Laporan performa; dimatikan = data sesi langsung dibuang.
+- **Masa simpan**: laporan performa 90 hari, chat dekat 30 hari, pesan pribadi sampai dihapus pemilik/akun, voice note 90 hari, laporan & sanksi 1 tahun setelah selesai, `admin_audit` & `wallet_ledger` 5 tahun (keperluan transaksi).
 - Data pemain yang diblokir tidak pernah dikirim ke pemblokir (chat, posisi, voice, profil detail).
 
 ## 7. Save Game

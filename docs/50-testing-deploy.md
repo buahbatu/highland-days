@@ -135,6 +135,8 @@ Kesimpulan profil CPU (sampling, dipetakan lewat sourcemap): **beban HP ada di C
 
 **Penyelamat kualitas (P1B-22c2, ADR-056):** `ReliefGovernor` di `GraphicsRuntime` (hanya Otomatis, bukan build tes). Pembanding per langkah, Lembang siang, Tinggi + efek, GTX 1650 pada 3840×2160 (`?fps=1`): langkah 0 penuh 16 FPS / 64 ms; 1 SSAO mati 37 FPS / 27 ms; 2 resolusi 0,9 50 FPS; 3 resolusi 0,8 66 FPS / 15 ms; 4 bayangan 1024 66 FPS; 5 hiasan jauh 60% 66 FPS; 6 resolusi 0,7 84 FPS / 12 ms. Screenshot langkah 0 vs 6 nyaris sama (sedikit kurang tajam & bayangan kontak SSAO hilang); dikunci snapshot `lembang-penyelamat-terberat`. Hook tes: `__BB__.setRelief(n)`, `graphics().relief/reliefLevels`, `lighting().shadowMap/grass`.
 
+**Laporan performa anonim (P1B-22e, ADR-058):** `engine.perf.session` (`SessionStats`, `src/debug/report.ts`) mengumpulkan frame sepanjang sesi; `PerfReporter` (`src/debug/reporter.ts`) mengirim baris ke `perf_reports` saat `visibilitychange`→hidden, `pagehide`, & tiap `PERF_REPORT.everyMs`. Ringkasan per hari ada di view `perf_summary` (Supabase SQL editor / backoffice P6B). Build tes tidak mengirim; hook `perfFeed`, `perfReport`, `sendPerfReport(url)` dipakai E2E dengan alamat palsu yang dicegat.
+
 ## 7. Mode Debug
 URL `?debug=1` mengaktifkan (untuk angka performa di Production pakai `?fps=1`, §6): overlay FPS, collision, grid, tombol cheat (tambah uang, majukan hari, ganti musim/cuaca, unlock tahap). **Dinonaktifkan** di build produksi kecuali untuk akun A (dev).
 
